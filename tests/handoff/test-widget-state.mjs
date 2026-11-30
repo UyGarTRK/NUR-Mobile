@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {mergeWidgetCounts} from '../../src/widgets/widget-state.mjs';
+const entry={id:'device-event',owner:'A',total:3,selection:{id:'free',sessionId:'s1',title:'Serbest Zikir',target:0}};
+let r=mergeWidgetCounts([{sessionId:'s1',count:5}], [entry], 'A');assert.equal(r.history[0].count,8);
+r=mergeWidgetCounts(r.history,[entry],'A');assert.equal(r.history[0].count,8);
+r=mergeWidgetCounts(r.history,[{...entry,total:5}],'A');assert.equal(r.history[0].count,10);
+assert.equal(mergeWidgetCounts(r.history,[{...entry,total:100}],'B').history[0].count,10);
+const other={...entry,id:'second-device',total:2};r=mergeWidgetCounts(r.history,[other],'A');assert.equal(r.history[0].count,12);
+assert.equal(mergeWidgetCounts([], [{...entry,total:-1}],'A').acks.length,0);
+r=mergeWidgetCounts([], [{...entry,total:33,selection:{...entry.selection,target:33}}],'A');assert.equal(r.history[0].status,'completed');
+assert.equal(mergeWidgetCounts(r.history,[{...entry,total:33}],'A').history[0].count,33);
+console.log('PASS: additive counts, duplicate replay, late tap, separate owners/devices, invalid totals, completion.');

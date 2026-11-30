@@ -71,6 +71,7 @@ async function activate(next){
   const stored=newOwner?read(PREFIX+newOwner,{base:{},values:{}}):{base:{},values:read(GUEST,{})};
   validate(stored.base);validate(stored.values);apply(stored.values);base=stored.base;
   if(newOwner)rawSet.call(localStorage,OWNER,newOwner);else rawRemove.call(localStorage,OWNER);
+   window.dispatchEvent(new Event("nur-widget-account-changed"));
  }else base=newOwner?validate(read(PREFIX+newOwner,{base:{}}).base):{};
  user=next;ready=true;pending=null;render();
  if(user?.emailVerified){

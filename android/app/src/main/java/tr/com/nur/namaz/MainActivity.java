@@ -47,6 +47,7 @@ public class MainActivity extends BridgeActivity {
         // no-title theme before that, rather than relying on BridgeActivity's
         // later theme switch after the ActionBar may already exist.
         setTheme(R.style.AppTheme_NoActionBar);
+        registerPlugin(NurWidgetsPlugin.class);
         registerPlugin(NurLocationAccessPlugin.class);
         registerPlugin(NurUpdatesPlugin.class);
         registerPlugin(NurPrayerCardPlugin.class);
@@ -62,6 +63,8 @@ public class MainActivity extends BridgeActivity {
             showIntro();
         }
     }
+
+    @Override protected void onNewIntent(android.content.Intent intent){super.onNewIntent(intent);setIntent(intent);}
 
     // BridgeActivity installs the app theme/window first. Capture that state, not
     // the launch theme, so its setup cannot overwrite the intro's window flags.

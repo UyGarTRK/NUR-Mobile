@@ -1,10 +1,22 @@
 {
-  "baseVersionCode": 123,
+  "baseVersionCode": 124,
   "changes": [
-    "Ekstra menüsüne Oruç Takibi eklendi: günlük tür ve durum kaydı, aylık takvim, notlar ve kişisel bulut eşitlemesi.",
-    "İlmihal girişi ibadet başlıklarına ayrıldı; her başlık kendi konularını açıyor, mevcut içerikler ve kaynaklar korundu."
+    "İlmihal ibadet başlıklarının içindeki konular mevcut tema korunarak kare kart düzenine geçirildi.",
+    "Esmâ-i Hüsnâ detayında sola kaydırarak sonraki, sağa kaydırarak önceki isme geçiş eklendi; dikey kaydırma ve listeye dönüş korundu.",
+    "Mushaf okuyucusunun üst bölümüne 114 sûrenin başlangıç sayfasına hızlı geçiş seçimi eklendi.",
+    "Mushaf okuyucusuna araçları gizleyen ve sayfayı ekrana sığdıran Tam sayfa modu eklendi; dokunarak veya çıkış düğmesiyle normal görünüme dönülebilir.",
+    "Tam sayfa mushaf ölçeği dış arka plan boşluklarını kaldıracak şekilde düzenlendi; en-boy oranı korunuyor, taşan kenarlar kaydırılarak okunabiliyor.",
+    "Android ana ekranına beş NUR widget’ı eklendi: Sıradaki Vakit, Günün Vakitleri, Günün Ayeti, Zikirmatik ve Kaldığın Yerden. Kişiselleştirme bölümünden eklenebilir; zikir sayımı ve okuma kayıtları uygulamayla eşitlenir."
   ],
   "history": [
+    {
+      "versionCode": 124,
+      "versionName": "0.3.13-test",
+      "changes": [
+        "Ekstra menüsüne Oruç Takibi eklendi: günlük tür ve durum kaydı, aylık takvim, notlar ve kişisel bulut eşitlemesi.",
+        "İlmihal girişi ibadet başlıklarına ayrıldı; her başlık kendi konularını açıyor, mevcut içerikler ve kaynaklar korundu."
+      ]
+    },
     {
       "versionCode": 123,
       "versionName": "0.3.12-test",

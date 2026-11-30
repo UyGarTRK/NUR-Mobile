@@ -1,0 +1,6 @@
+gradle.projectsEvaluated {
+ def app=gradle.rootProject.project(':app')
+ app.tasks.register('nurWidgetTestClasspath') {
+  doLast { def t=app.tasks.named('testDebugUnitTest').get(); new File(app.buildDir,'nur-widget-test-classpath.txt').text=t.classpath.files.collect{it.toURI().toASCIIString()}.join('\n') }
+ }
+}
