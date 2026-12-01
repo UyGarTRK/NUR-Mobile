@@ -84,5 +84,9 @@ if(site){
   await cp(resolve(root,"src/site-map"),resolve(output,"prayer-map"),{recursive:true});
 }
 html=await extractMedia(html,output);
+// Warm the Arabic font before surah names render; it is bundled for offline use.
+html=html.replace('</head>','<link rel="preload" href="assets/font-noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n</head>');
 await writeFile(destination,html,"utf8");
 console.log(`${site?"NUR site":"Mobil web"} paketi hazırlandı: ${destination}`);
+
+await cp(resolve(root,"src/quran-design"),resolve(output,"quran-design"),{recursive:true,force:true});

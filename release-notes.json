@@ -1,14 +1,26 @@
 {
-  "baseVersionCode": 124,
+  "baseVersionCode": 125,
   "changes": [
-    "İlmihal ibadet başlıklarının içindeki konular mevcut tema korunarak kare kart düzenine geçirildi.",
-    "Esmâ-i Hüsnâ detayında sola kaydırarak sonraki, sağa kaydırarak önceki isme geçiş eklendi; dikey kaydırma ve listeye dönüş korundu.",
-    "Mushaf okuyucusunun üst bölümüne 114 sûrenin başlangıç sayfasına hızlı geçiş seçimi eklendi.",
-    "Mushaf okuyucusuna araçları gizleyen ve sayfayı ekrana sığdıran Tam sayfa modu eklendi; dokunarak veya çıkış düğmesiyle normal görünüme dönülebilir.",
-    "Tam sayfa mushaf ölçeği dış arka plan boşluklarını kaldıracak şekilde düzenlendi; en-boy oranı korunuyor, taşan kenarlar kaydırılarak okunabiliyor.",
-    "Android ana ekranına beş NUR widget’ı eklendi: Sıradaki Vakit, Günün Vakitleri, Günün Ayeti, Zikirmatik ve Kaldığın Yerden. Kişiselleştirme bölümünden eklenebilir; zikir sayımı ve okuma kayıtları uygulamayla eşitlenir."
+    "Beş ana ekran widget’ının tasarımı seçilen görsele uyarlandı: cami ve hilal, altın süslemeler, tek sırada altı vakit, altın tesbih ve yuvarlak sayaç düğmesi, kitap ikonlu okuma kısayolları. Canlı vakit ve kayıt işlevleri korundu.",
+    "Ezan bildirimlerindeki genel aç/kapat anahtarı kaldırıldı. İlk bildirim izninden sonra ve uygulama açılışında plan Ayarlar ekranına girmeden kurulur; vakit seçimleri ve ön hatırlatma süresi korunur. Ses testi yeniden izin istemez.",
+    "Arapça sûre adları, Esmâ-i Hüsnâ ve diğer Arapça okuma alanları gömülü Noto Naskh Arabic fontuna bağlandı. Font çevrimdışı yüklenir; harf birleşimi ve harekeler korunur.",
+    "Kur’an girişi onaylanan iki sütunlu sûre kartlarıyla yenilendi. Okuma seçenekleri ve açılır meal paneli sûre detayına taşındı; tekli/toplu çevrimdışı indirme korundu. İndirme onayı ekranın ortasında, küçük ekran ve yatay kullanıma uyumlu açılır.",
+    "Konu Fihristi motifli, madalyon ikonlu liste düzenine geçirildi. Kategori seçimi, Türkçe alfabetik gruplama ve harfle hızlı geçiş eklendi; arama, ayet okuma ve konu değiştirme bağlantıları korundu.",
+    "Konu Fihristi 359 başlık ve 15 kategoriye genişletildi; 1.371 farklı ayete ait 2.561 konu–ayet bağlantısı eklendi. Alternatif ad/ayet numarası araması, ilgili konular, kaynak notları ve uygulama içi sûrede okuma geçişi hazırlandı. Uzun listeler 12 ayetlik gruplarla yüklenir."
   ],
   "history": [
+    {
+      "versionCode": 125,
+      "versionName": "0.3.14-test",
+      "changes": [
+        "İlmihal ibadet başlıklarının içindeki konular mevcut tema korunarak kare kart düzenine geçirildi.",
+        "Esmâ-i Hüsnâ detayında sola kaydırarak sonraki, sağa kaydırarak önceki isme geçiş eklendi; dikey kaydırma ve listeye dönüş korundu.",
+        "Mushaf okuyucusunun üst bölümüne 114 sûrenin başlangıç sayfasına hızlı geçiş seçimi eklendi.",
+        "Mushaf okuyucusuna araçları gizleyen ve sayfayı ekrana sığdıran Tam sayfa modu eklendi; dokunarak veya çıkış düğmesiyle normal görünüme dönülebilir.",
+        "Tam sayfa mushaf ölçeği dış arka plan boşluklarını kaldıracak şekilde düzenlendi; en-boy oranı korunuyor, taşan kenarlar kaydırılarak okunabiliyor.",
+        "Android ana ekranına beş NUR widget’ı eklendi: Sıradaki Vakit, Günün Vakitleri, Günün Ayeti, Zikirmatik ve Kaldığın Yerden. Kişiselleştirme bölümünden eklenebilir; zikir sayımı ve okuma kayıtları uygulamayla eşitlenir."
+      ]
+    },
     {
       "versionCode": 124,
       "versionName": "0.3.13-test",

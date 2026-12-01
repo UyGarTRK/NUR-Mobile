@@ -1,3 +1,4 @@
+raise SystemExit("Legacy generator retired: reference artwork layouts are maintained in android/app/src/main/res/layout.")
 from pathlib import Path
 import re,base64
 root=Path.cwd();res=root/'android/app/src/main/res';java=root/'android/app/src/main/java/tr/com/nur/namaz';html=(root/'src/index.html').read_text(encoding='utf-8')
