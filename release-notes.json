@@ -1,14 +1,28 @@
 {
-  "baseVersionCode": 125,
+  "baseVersionCode": 126,
   "changes": [
-    "Beş ana ekran widget’ının tasarımı seçilen görsele uyarlandı: cami ve hilal, altın süslemeler, tek sırada altı vakit, altın tesbih ve yuvarlak sayaç düğmesi, kitap ikonlu okuma kısayolları. Canlı vakit ve kayıt işlevleri korundu.",
-    "Ezan bildirimlerindeki genel aç/kapat anahtarı kaldırıldı. İlk bildirim izninden sonra ve uygulama açılışında plan Ayarlar ekranına girmeden kurulur; vakit seçimleri ve ön hatırlatma süresi korunur. Ses testi yeniden izin istemez.",
-    "Arapça sûre adları, Esmâ-i Hüsnâ ve diğer Arapça okuma alanları gömülü Noto Naskh Arabic fontuna bağlandı. Font çevrimdışı yüklenir; harf birleşimi ve harekeler korunur.",
-    "Kur’an girişi onaylanan iki sütunlu sûre kartlarıyla yenilendi. Okuma seçenekleri ve açılır meal paneli sûre detayına taşındı; tekli/toplu çevrimdışı indirme korundu. İndirme onayı ekranın ortasında, küçük ekran ve yatay kullanıma uyumlu açılır.",
-    "Konu Fihristi motifli, madalyon ikonlu liste düzenine geçirildi. Kategori seçimi, Türkçe alfabetik gruplama ve harfle hızlı geçiş eklendi; arama, ayet okuma ve konu değiştirme bağlantıları korundu.",
-    "Konu Fihristi 359 başlık ve 15 kategoriye genişletildi; 1.371 farklı ayete ait 2.561 konu–ayet bağlantısı eklendi. Alternatif ad/ayet numarası araması, ilgili konular, kaynak notları ve uygulama içi sûrede okuma geçişi hazırlandı. Uzun listeler 12 ayetlik gruplarla yüklenir."
+    "Hadisler bölümüne altı kitabın 34.532 kaynak kaydını içeren çevrimdışı Eser Kütüphanesi eklendi. Kitap bölümü, numara ve metin araması, Türkçe kapsam filtresi ve 12 kayıtlık sayfalama hazırlandı. Kaynakta bulunmayan metinler açıkça işaretlenir; bu sürüm eksiksiz Türkçe külliyat olarak sunulmaz.",
+    "Dualar girişi seçilen madalyonlu liste tasarımına uyarlandı: lacivert-altın ikonlar, kaynak kartları ve açıklamalı konu satırları. Arama, filtreler, dua okuma ve Kur’an bağlantıları korundu; dar ekranlarda tüm konular erişilebilir.",
+    "Uygulamanın görünen adı Salât olarak güncellendi. UyGar Medya yayıncı adı, mevcut hesaplar, kayıtlar ve güncelleme kimliği korundu.",
+    "Kur’an Oku ekranı kitap çerçeveli tasarımla yenilendi. Mobilde alt gezinme paneli ve büyüt/küçült/sığdır düğmeleri kaldırıldı; sûre, sayfa, cüz, kaldığım sayfa ve tam sayfa kontrolleri ile kaydırma ve iki parmakla yakınlaştırma korundu.",
+    "Mushaf normal ve tam sayfa görünümünde oranı bozulmadan kullanılabilir alana bütünüyle sığdırılır. Kenar taşması kaldırıldı, kalan alan ortalandı; ekran dönüşünde ölçek yeniden hesaplanır. İki parmakla yakınlaştırma ve minimum ölçek sınırı korunur.",
+    "Cuma Hutbesi sayfası seçilen kitap çerçeveli tasarıma uyarlandı: lacivert başlık, altın motifler, tam metin düğmesi ve tarih kartları. Otomatik yayın kontrolü, geçmiş hutbeler ve okuma ekranı korundu.",
+    "Cuma Hutbesi tam metin okuyucusu kitap çerçeveli tasarımla yenilendi: altın çiçek motifleri, lacivert başlık levhası ve ferah okuma alanı. Asıl hutbe metni, kaynak bilgileri ve listeye dönüş korundu.",
+    "Kıble ekranı Klasik Altın Pusula tasarımına uyarlandı. Kalibrasyon rehberi ve sensörü yeniden başlatma, hizalanınca tek sesli uyarı ve ses tercihi eklendi. Göreli veya geçersiz sensör verilerinden yön üretilmez."
   ],
   "history": [
+    {
+      "versionCode": 126,
+      "versionName": "0.3.15-test",
+      "changes": [
+        "Beş ana ekran widget’ının tasarımı seçilen görsele uyarlandı: cami ve hilal, altın süslemeler, tek sırada altı vakit, altın tesbih ve yuvarlak sayaç düğmesi, kitap ikonlu okuma kısayolları. Canlı vakit ve kayıt işlevleri korundu.",
+        "Ezan bildirimlerindeki genel aç/kapat anahtarı kaldırıldı. İlk bildirim izninden sonra ve uygulama açılışında plan Ayarlar ekranına girmeden kurulur; vakit seçimleri ve ön hatırlatma süresi korunur. Ses testi yeniden izin istemez.",
+        "Arapça sûre adları, Esmâ-i Hüsnâ ve diğer Arapça okuma alanları gömülü Noto Naskh Arabic fontuna bağlandı. Font çevrimdışı yüklenir; harf birleşimi ve harekeler korunur.",
+        "Kur’an girişi onaylanan iki sütunlu sûre kartlarıyla yenilendi. Okuma seçenekleri ve açılır meal paneli sûre detayına taşındı; tekli/toplu çevrimdışı indirme korundu. İndirme onayı ekranın ortasında, küçük ekran ve yatay kullanıma uyumlu açılır.",
+        "Konu Fihristi motifli, madalyon ikonlu liste düzenine geçirildi. Kategori seçimi, Türkçe alfabetik gruplama ve harfle hızlı geçiş eklendi; arama, ayet okuma ve konu değiştirme bağlantıları korundu.",
+        "Konu Fihristi 359 başlık ve 15 kategoriye genişletildi; 1.371 farklı ayete ait 2.561 konu–ayet bağlantısı eklendi. Alternatif ad/ayet numarası araması, ilgili konular, kaynak notları ve uygulama içi sûrede okuma geçişi hazırlandı. Uzun listeler 12 ayetlik gruplarla yüklenir."
+      ]
+    },
     {
       "versionCode": 125,
       "versionName": "0.3.14-test",

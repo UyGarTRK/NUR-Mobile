@@ -25,7 +25,7 @@ html=html
   .replace(" https://cdn.tailwindcss.com https://cdn.jsdelivr.net","")
   .replace(" https://fonts.googleapis.com","")
   .replace(" https://fonts.gstatic.com","")
-  .replace(/<title>[\s\S]*?<\/title>/i,"<title>NUR</title>");
+  .replace(/<title>[\s\S]*?<\/title>/i,"<title>Salât · Namaz, Kur’an ve İbadet Rehberi</title>");
 
 const audioCatalog=html.match(/<script type="application\/json" id="nur-sound-catalog">([\s\S]*?)<\/script>/);
 if(audioCatalog&&!site){
@@ -84,9 +84,19 @@ if(site){
   await cp(resolve(root,"src/site-map"),resolve(output,"prayer-map"),{recursive:true});
 }
 html=await extractMedia(html,output);
+await cp(resolve(root,"android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"),resolve(assets,"salat-icon.png"));
+html=html.replace('</head>','<link rel="icon" type="image/png" href="assets/salat-icon.png"><link rel="apple-touch-icon" href="assets/salat-icon.png"></head>');
 // Warm the Arabic font before surah names render; it is bundled for offline use.
 html=html.replace('</head>','<link rel="preload" href="assets/font-noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n</head>');
 await writeFile(destination,html,"utf8");
 console.log(`${site?"NUR site":"Mobil web"} paketi hazırlandı: ${destination}`);
 
 await cp(resolve(root,"src/quran-design"),resolve(output,"quran-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/hadith-corpus"),resolve(output,"hadith-corpus"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/dua-design"),resolve(output,"dua-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/sermon-design"),resolve(output,"sermon-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/qibla-design"),resolve(output,"qibla-design"),{recursive:true,force:true});

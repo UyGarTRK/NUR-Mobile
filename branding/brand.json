@@ -1,0 +1,7 @@
+{
+  "displayName": "Salât",
+  "tagline": "Namaz, Kur’an ve İbadet Rehberi",
+  "publisher": "UyGar Medya",
+  "applicationId": "tr.com.nur.namaz",
+  "updateCompatibility": "Existing application ID, signing key, Firebase project, storage keys and NUR-test.apk release URLs are retained."
+}

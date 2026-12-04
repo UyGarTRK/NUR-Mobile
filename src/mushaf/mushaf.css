@@ -32,3 +32,40 @@
 #nur-mushaf #mushaf-full-exit[hidden]{display:none}
 
 #nur-mushaf.is-full-page .mushaf-state:not(:empty){position:absolute;z-index:1;bottom:0;left:0;right:0}
+
+/* Approved concept 4: book frame. Scoped to the Mushaf surface. */
+#nur-mushaf{--mushaf-gold:#b88b36;font-family:'DM Sans',sans-serif;background:#fbf7ed}
+#nur-mushaf .mushaf-header{display:grid;grid-template-columns:1fr 1fr;gap:.7rem .5rem;padding:calc(var(--safe-top,0px) + .55rem) 1rem .4rem;border:0;background:transparent;position:relative;flex-shrink:0}
+#nur-mushaf .mushaf-header:before,#nur-mushaf .mushaf-header:after{content:'';position:absolute;top:calc(var(--safe-top,0px) + .1rem);width:2rem;height:2rem;background:url('../quran-design/corner.svg') top left/contain no-repeat;pointer-events:none}
+#nur-mushaf .mushaf-header:before{left:.2rem}#nur-mushaf .mushaf-header:after{right:.2rem;transform:scaleX(-1)}
+#nur-mushaf .mushaf-header>button{grid-row:1;z-index:1;border-color:var(--mushaf-gold);border-radius:.7rem;padding:.45rem .7rem;display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;background:#fffaf0;min-height:44px}
+#nur-mushaf #mushaf-back{grid-column:1;justify-self:start}
+#nur-mushaf #mushaf-resume{grid-column:2;justify-self:end}
+#nur-mushaf [hidden]{display:none!important}
+#nur-mushaf button svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#nur-mushaf .mushaf-surah-heading{grid-column:1/-1;grid-row:2;position:relative;display:flex;gap:0;margin:.1rem .65rem 0;padding:.15rem 1.5rem .35rem;border:1px solid var(--mushaf-gold);border-radius:.9rem;background:linear-gradient(115deg,#0c2c40,#143b4b);box-shadow:0 0 0 2px #fbf7ed,0 0 0 3px #c7a159;z-index:1}
+#nur-mushaf .mushaf-surah-heading:before,#nur-mushaf .mushaf-surah-heading:after{content:'';position:absolute;top:50%;width:1.65rem;height:1.65rem;background:url('rosette.svg') center/contain no-repeat;transform:translateY(-50%);pointer-events:none}
+#nur-mushaf .mushaf-surah-heading:before{left:-1rem}#nur-mushaf .mushaf-surah-heading:after{right:-1rem}
+#nur-mushaf #mushaf-surah{max-width:100%;width:100%;min-height:40px;text-align:center;text-align-last:center;background:transparent;color:#fff7e5;border:0;border-radius:.35rem;font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.2;padding:.2rem .1rem;font-weight:700}
+#nur-mushaf #mushaf-surah option{color:#102f40;background:#fffaf0}
+#nur-mushaf .mushaf-header small{font-family:'Playfair Display',serif;font-style:italic;font-size:.75rem;color:#f6e8ca;line-height:1.3}
+#nur-mushaf .mushaf-book{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;margin:0 .45rem;border:1px solid var(--mushaf-gold);border-radius:1rem 1rem .55rem .55rem;padding:.3rem;background:#fffaf0;box-shadow:inset 0 0 0 2px #fbf7ed,inset 0 0 0 3px #d4b776}
+#nur-mushaf .mushaf-toolbar{display:grid;grid-template-columns:1fr .8fr 1.15fr;flex-shrink:0;gap:0;margin:.15rem .15rem .4rem;padding:.15rem;border:1px solid var(--mushaf-gold);border-radius:.75rem;background:#fcf7e9;min-width:0}
+#nur-mushaf .mushaf-toolbar label{min-width:0;justify-content:center;gap:.1rem;font-size:.78rem;padding:0 .2rem;border-right:1px solid #d9c48e}
+#nur-mushaf .mushaf-toolbar select{min-width:0;width:auto;max-width:4.3rem;border:0;background:transparent;padding:.3rem .1rem;font-size:.85rem;font-weight:700}
+#nur-mushaf #mushaf-full{display:flex;justify-content:center;align-items:center;gap:.3rem;border:0;background:transparent;padding:.3rem .2rem;font-size:.78rem;white-space:nowrap}
+#nur-mushaf .mushaf-viewport{border-radius:.15rem;background:#fff4d5}
+#nur-mushaf .mushaf-book:before,#nur-mushaf .mushaf-book:after{content:'';position:absolute;bottom:0;width:1.7rem;height:1.7rem;z-index:1;background:url('../quran-design/corner.svg') top left/contain no-repeat;pointer-events:none}
+#nur-mushaf .mushaf-book:before{left:0;transform:scaleY(-1)}#nur-mushaf .mushaf-book:after{right:0;transform:scale(-1)}
+#nur-mushaf.is-full-page .mushaf-book:before,#nur-mushaf.is-full-page .mushaf-book:after{display:none}
+/* Loading feedback must not change the measured reading area. */
+#nur-mushaf .mushaf-state:not(:empty){position:absolute;z-index:3;top:50%;left:.5rem;right:.5rem;bottom:auto;border-radius:.5rem;pointer-events:none}
+#nur-mushaf #mushaf-retry{position:absolute;z-index:4;top:calc(50% + 3rem);left:50%;transform:translateX(-50%)}
+#nur-mushaf.is-full-page{max-width:none}
+#nur-mushaf .mushaf-source{flex-shrink:0;padding:.35rem .65rem calc(.35rem + var(--safe-bottom,0px));font-family:'Playfair Display',serif;color:#85652d;font-size:.62rem}
+#nur-mushaf .mushaf-nav,#nur-mushaf .mushaf-desktop-zoom{display:none}
+#nur-mushaf.is-full-page .mushaf-header{display:none}
+#nur-mushaf.is-full-page .mushaf-book{margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+#nur-mushaf.is-full-page .mushaf-toolbar{display:none}
+@media(max-width:360px){#nur-mushaf .mushaf-header{padding-inline:.65rem;gap:.55rem}#nur-mushaf .mushaf-toolbar label,#nur-mushaf #mushaf-full{font-size:.7rem}#nur-mushaf .mushaf-toolbar select{max-width:3.7rem;font-size:.78rem}#nur-mushaf .mushaf-source{font-size:.55rem}}
+@media(max-height:500px) and (orientation:landscape){#nur-mushaf .mushaf-header{grid-template-columns:auto minmax(100px,1fr) auto;gap:.6rem;padding-block:calc(var(--safe-top,0px) + .25rem) .3rem}#nur-mushaf .mushaf-surah-heading{grid-row:1;grid-column:2;margin:0 .3rem;padding-block:0}#nur-mushaf #mushaf-resume{grid-column:3}#nur-mushaf .mushaf-header small{display:none}#nur-mushaf #mushaf-surah{font-size:1rem}}

@@ -1,0 +1,10 @@
+#hadith-corpus-controls{margin:1rem 0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#hadith-corpus-controls label{display:grid;gap:.4rem;min-width:0}
+#hadith-corpus-controls input,#hadith-corpus-controls select{width:100%;min-width:0;max-width:100%;padding:.8rem;border:1px solid #d9c58c;border-radius:14px;background:var(--card,#fffdf7);color:inherit;font:inherit}
+.hadith-corpus-pages{display:flex;justify-content:space-between;gap:1rem;margin:1rem 0}
+.hadith-corpus-pages button:disabled{opacity:.45;cursor:default}
+#hadith-record-list [data-corpus-id] .hadith-text{white-space:pre-line;overflow-wrap:anywhere}
+#hadith-record-list [data-corpus-id] .hadith-arabic-text{white-space:pre-line;overflow-wrap:anywhere;font-family:'Noto Naskh Arabic',serif}
+#hadith-records{scroll-margin-top:5rem}
+
+#hadith-reading-view.is-corpus #hadith-topic-jump{display:none!important}

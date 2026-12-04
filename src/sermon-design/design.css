@@ -1,0 +1,73 @@
+/* Selected book-frame design. Scoped to the sermon page only. */
+#sermon-page{--sermon-gold:#bc8a32;--sermon-ink:#12364a;}
+#sermon-page .page-heading{margin-bottom:1rem;}
+#sermon-page .quran-title-panel{border:0;border-radius:0;background:transparent url('plaque.svg') center/100% 100% no-repeat;box-shadow:none;padding:2rem 1rem;min-height:0;}
+#sermon-page .quran-title-panel::before,#sermon-page .quran-title-panel::after{display:none;}
+#sermon-page .quran-title-eyebrow{color:#efd18a;font-size:.62rem;letter-spacing:.18em;}
+#sermon-page .quran-title-line{gap:.6rem;}
+#sermon-page .quran-title-line::before,#sermon-page .quran-title-line::after{display:none;}
+#sermon-page .quran-title-copy{width:100%;min-width:0;}
+#sermon-page .quran-title-line h2{color:#fff9e9;font-size:clamp(1.35rem,6.2vw,2.1rem);line-height:1.3;white-space:nowrap;}
+#sermon-page .quran-title-rosette{color:#e4ba60;font-size:1.35rem;}
+#sermon-page .quran-title-badge{display:none;}
+#sermon-page .sermon-shell{gap:1.8rem;}
+#sermon-page .sermon-current{padding:2.4rem 1.5rem 1.6rem;border:3px double var(--sermon-gold);outline:1px solid #dcc18a;outline-offset:4px;border-radius:1rem;background:linear-gradient(115deg,#fffaf0,#fcf7ee 55%,#fff9eb);box-shadow:0 12px 24px #7f5e1720;margin:5px;}
+#sermon-page .sermon-current::before,#sermon-page .sermon-current::after{content:"";position:absolute;inset:5px;pointer-events:none;background:url('corner.svg') top left/48px 48px no-repeat;}
+#sermon-page .sermon-current::after{transform:rotate(180deg);}
+#sermon-page .sermon-minbar{display:block;height:66px;width:58px;background:url('minbar.svg') center/contain no-repeat;position:absolute;top:16px;right:13px;opacity:.7;pointer-events:none;}
+#sermon-page .sermon-current-label{position:relative;z-index:1;max-width:calc(100% - 42px);border:1px solid #c6963c;border-radius:5px;background:linear-gradient(90deg,#f9ebc7,#f3d891,#f9ebc7);font-family:"Playfair Display",serif;font-size:.65rem;line-height:1.5;padding:.4rem .5rem;letter-spacing:.035em;color:#715018;}
+#sermon-page .sermon-current-label svg{flex-shrink:0;}
+#sermon-page .sermon-current h3{margin:1.7rem 0 .8rem;text-align:center;font-size:clamp(1.5rem,6.4vw,2rem);line-height:1.3;color:var(--sermon-ink);overflow-wrap:break-word;}
+#sermon-page .sermon-current .sermon-meta{justify-content:center;font-size:.72rem;gap:.5rem .8rem;}
+#sermon-page .sermon-body{margin-top:1.3rem;padding-top:1.2rem;border-color:#c9a85d;color:#3e4d56;font-size:.88rem;}
+#sermon-page .sermon-body::before{content:"❖";position:absolute;top:-.75em;left:50%;transform:translateX(-50%);background:#fcf7ee;color:#b58028;padding:0 .4rem;}
+#sermon-page .sermon-read-link{min-height:44px;justify-content:center;padding:.6rem 1rem;border:3px double #d6aa50;border-radius:.9rem;background:linear-gradient(110deg,#0d3041,#194658,#0b2939);color:#fff9eb;font-family:"Playfair Display",serif;font-size:1.1rem;font-weight:700;gap:.6rem;box-shadow:0 4px 8px #76531a22;}
+#sermon-page .sermon-current>.sermon-read-link{display:flex;width:100%;margin-top:1.2rem;}
+#sermon-page .sermon-read-link svg{width:1.1rem;height:1.1rem;color:#eac16b;}
+#sermon-page .sermon-source-note{padding:.4rem 0;background:transparent;font-size:.72rem;justify-content:center;}
+#sermon-page .sermon-sync-row{justify-content:center;font-size:.62rem;}
+#sermon-page .sermon-archive{padding:0;border:0;background:transparent;}
+#sermon-page .sermon-archive-heading{position:relative;padding:0 .2rem 1rem;margin-bottom:1rem;border-bottom:1px solid #c9a85d;}
+#sermon-page .sermon-archive-heading::after{content:"❖";position:absolute;bottom:-.7em;left:50%;transform:translateX(-50%);color:#b58028;background:var(--bg,#fbf7ed);padding:0 .45rem;}
+#sermon-page .sermon-archive-heading h3{font-size:1.45rem;}
+#sermon-page .sermon-archive-heading p{display:none;}
+#sermon-page .sermon-archive-count{background:linear-gradient(135deg,#ffeac1,#f3d28e);color:#624112;font-family:"Playfair Display",serif;font-size:1.1rem;}
+#sermon-page .sermon-list{gap:.75rem;}
+#sermon-page .sermon-item{background:#fffaf0;border-color:#dcc18e;border-radius:.85rem;}
+#sermon-page .sermon-item summary{grid-template-columns:2.7rem minmax(0,1fr) 1rem;padding:.7rem;gap:.75rem;min-height:80px;}
+#sermon-page .sermon-date-tile{width:2.7rem;min-height:3.15rem;border:3px double #f9e3a9;border-radius:.35rem;background:linear-gradient(120deg,#e9be68,#d8a443,#f0ce7d);color:#624112;box-shadow:0 2px 4px #9b742533;font-family:"Playfair Display",serif;}
+#sermon-page .sermon-date-tile strong{font-size:1.4rem;}
+#sermon-page .sermon-date-tile span{font-size:.65rem;}
+#sermon-page .sermon-item-copy strong{font-family:"Playfair Display",serif;font-size:1rem;line-height:1.35;overflow-wrap:break-word;}
+#sermon-page .sermon-item-copy span{font-size:.68rem;}
+#sermon-page .sermon-item-body{padding:.7rem 1rem 1rem;}
+#sermon-page button:focus-visible,#sermon-page summary:focus-visible{outline:2px solid #b78322;outline-offset:3px;}
+@media(max-width:350px){#sermon-page .sermon-current{padding:2rem 1rem 1.3rem;}#sermon-page .quran-title-line{gap:.3rem;}#sermon-page .quran-title-rosette{font-size:1rem;}}
+
+/* Full-text reader: selected concept 1, one continuous scrollable book page. */
+body.sermon-reading #next-prayer-card,body.sermon-reading #nur-assistant{display:none!important;}
+#sermon-page .sermon-reader{padding:calc(.6rem + var(--safe-top)) .6rem calc(.8rem + var(--safe-bottom));background:#fbf7ed;}
+#sermon-page .sermon-reader-article{position:relative;margin:0;padding:1rem 1.15rem 2.4rem;border:5px double #bb8a33;border-radius:0;background:linear-gradient(105deg,#fffaf1,#fcf7ed 65%,#fffaf1);box-shadow:inset 0 0 0 3px #fbf4e2,inset 0 0 0 4px #d3ae61;min-height:calc(100% - 1px);}
+#sermon-page .sermon-reader-top{position:relative;display:flex;margin:0;padding:0 0 1rem;border:0;background:transparent;backdrop-filter:none;z-index:1;}
+#sermon-page .sermon-reader-close{width:auto;min-height:44px;height:auto;gap:.45rem;padding:.3rem .5rem;border:0;border-radius:.4rem;background:transparent;color:#173754;font-size:.9rem;}
+#sermon-page .sermon-reader-close svg{width:1.2rem;height:1.2rem;flex-shrink:0;}
+#sermon-page .sermon-reader-corner{position:absolute;width:62px;height:62px;background:url('reader-corner.svg') center/contain no-repeat;pointer-events:none;}
+#sermon-page .corner-tl{top:4px;left:4px;}
+#sermon-page .corner-tr{top:4px;right:4px;transform:scaleX(-1);}
+#sermon-page .corner-bl{bottom:4px;left:4px;transform:scaleY(-1);}
+#sermon-page .corner-br{bottom:4px;right:4px;transform:scale(-1);}
+#sermon-page .sermon-reader-eyebrow{display:flex;align-items:center;justify-content:center;gap:.7rem;margin:.3rem 0 .25rem;color:#a47120;font-family:"Playfair Display",serif;font-size:.85rem;letter-spacing:.13em;text-align:center;}
+#sermon-page .sermon-reader-eyebrow::before,#sermon-page .sermon-reader-eyebrow::after{content:"";height:1px;background:#b78b3a;flex:0 1 1.6rem;}
+#sermon-page .sermon-reader-plaque{background:url('plaque.svg') center/100% 100% no-repeat;padding:2.3rem 1.5rem;}
+#sermon-page .sermon-reader-plaque h2{margin:0;color:#fff9ed;font-family:"Playfair Display",serif;font-size:clamp(1.35rem,6vw,1.9rem);line-height:1.35;text-align:center;overflow-wrap:break-word;}
+#sermon-page #sermon-reader-meta{margin:.65rem 0 0;}
+#sermon-page #sermon-reader-meta .sermon-meta{font-size:.78rem;line-height:1.6;color:#44535c;}
+#sermon-page .sermon-reader-divider{display:flex;align-items:center;gap:.7rem;color:#b5842b;margin:1.2rem .6rem;}
+#sermon-page .sermon-reader-divider::before,#sermon-page .sermon-reader-divider::after{content:"";flex:1;height:1px;background:#c39a50;}
+#sermon-page .sermon-reader-divider span{font-size:1.25rem;}
+#sermon-page .sermon-full-text{margin:0;padding:0;border:0;color:#273b49;font-size:1rem;line-height:1.85;text-align:start;overflow-wrap:break-word;}
+#sermon-page .sermon-full-text p{margin:0 0 1.15rem;}
+#sermon-page .sermon-full-text .sermon-address{font-family:"Playfair Display",serif;font-size:1.15rem;font-weight:700;color:#14374c;line-height:1.5;margin:1.25rem 0 .55rem;}
+#sermon-page .sermon-full-text .sermon-footnote{font-size:.8rem;line-height:1.75;}
+#sermon-page .sermon-reader-source{position:relative;margin:1.4rem .8rem 0;padding:1rem 0 0;border-top:1px solid #c29a53;font-family:"Playfair Display",serif;font-style:italic;font-size:.82rem;line-height:1.6;text-align:center;}
+@media(max-width:350px){#sermon-page .sermon-reader-article{padding:.85rem .85rem 2.3rem;}#sermon-page .sermon-reader-plaque{padding:2rem 1.1rem;}#sermon-page .sermon-reader-corner{width:48px;height:48px;}}

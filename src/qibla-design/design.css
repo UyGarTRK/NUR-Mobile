@@ -1,0 +1,39 @@
+#qibla-page .qibla-card{border:1px solid #caa65b;background:#fcf7ed url('../sermon-design/reader-corner.svg') top left/65px no-repeat;border-radius:1rem;padding:1rem;}
+#qibla-page .qibla-title-panel{background:transparent url('../sermon-design/plaque.svg') center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;padding:1.8rem 1rem;}
+#qibla-page .qibla-title-panel::before,#qibla-page .qibla-title-panel::after{display:none;}
+#qibla-page .quran-title-line::before,#qibla-page .quran-title-line::after{display:none;}
+#qibla-page .qibla-intro{font-size:.8rem;line-height:1.6;color:#5c6266;text-align:center;}
+#qibla-page .qibla-compass-wrap{width:min(100%,20rem);margin:1.4rem auto;}
+#qibla-page .qibla-compass{background:url('ring.svg') center/100% 100% no-repeat;border:0;overflow:visible;box-shadow:0 9px 18px #89622225;}
+#qibla-page .qibla-compass::before{inset:12%;opacity:.85;background:repeating-conic-gradient(#8c6424 0 1deg,transparent 1deg 6deg);}
+#qibla-page .qibla-direction{color:#173754;font-family:"Playfair Display",serif;font-size:1.25rem;}
+#qibla-page .qibla-dial{background:url('ticks.svg') center/100% 100% no-repeat;}
+#qibla-page .qibla-compass::before{display:none;}
+#qibla-page .qibla-direction.north{top:17%;color:#173754;}
+#qibla-page .qibla-direction.south{bottom:17%;}
+#qibla-page .qibla-direction.east{right:17%;}
+#qibla-page .qibla-direction.west{left:17%;}
+#qibla-page .qibla-dial::before{content:"";position:absolute;left:47%;top:25%;width:6%;height:50%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(#14374c 50%,#d6b46a 50%);}
+#qibla-page .qibla-center-pin{width:1.8rem;height:1.8rem;border:3px double #fff0ba;background:#b68a35;}
+#qibla-page .qibla-center-pin::after{content:"❖";position:absolute;inset:0;display:grid;place-items:center;color:#fff1c0;font-size:1rem;}
+#qibla-page .qibla-kaaba-marker{--qibla-orbit-radius:calc(min(63vw,16rem) * .5);}
+#qibla-page .qibla-phone-pointer{top:2%;}
+#qibla-page .qibla-compass.is-aligned{box-shadow:0 0 0 3px #d8ae50,0 0 25px #d8ae5060;}
+#qibla-page .qibla-reading{background:#fffaf0;border-color:#c7a15b;}
+#qibla-page .qibla-reading strong{font-family:"Playfair Display",serif;font-size:1.55rem;}
+#qibla-page #compass-status{border:3px double #c49a49;border-radius:.8rem;background:#153b4d;color:#fff6de;padding:.7rem;font-size:.82rem;min-height:3rem;}
+#qibla-page .qibla-control{display:flex;align-items:center;gap:.8rem;width:100%;margin-top:.8rem;padding:.85rem;border:3px double #caa65b;border-radius:.9rem;background:#173b4c;color:#fff5dc;text-align:left;cursor:pointer;}
+#qibla-page .qibla-control>svg{width:1.7rem;height:1.7rem;flex-shrink:0;color:#d9b566;}
+#qibla-page .qibla-control span{flex:1;min-width:0;}
+#qibla-page .qibla-control strong{display:block;font-family:"Playfair Display",serif;font-size:1rem;}
+#qibla-page .qibla-control small{display:block;margin-top:.25rem;font-size:.72rem;line-height:1.5;}
+#qibla-page .qibla-sound{background:#fff9eb;color:#173754;}
+#qibla-page .qibla-sound input{width:1.4rem;height:1.4rem;accent-color:#173754;flex-shrink:0;}
+#qibla-page .qibla-start-button{min-height:44px;background:#efd9a6;color:#173754;border:1px solid #c39b50;border-radius:.7rem;}
+#qibla-calibration{width:min(90vw,420px);max-height:85dvh;overflow:auto;margin:auto;padding:1.5rem;border:3px double #bc8a32;border-radius:1rem;background:#fcf7ed;color:#173754;}
+#qibla-calibration::backdrop{background:#071e30a8;}
+#qibla-calibration h3{font-family:"Playfair Display",serif;font-size:1.4rem;margin:.6rem 1.2rem;}
+#qibla-calibration p{font-size:.9rem;line-height:1.75;margin:.8rem 0;}
+#qibla-calibration-close{float:right;min-width:44px;min-height:44px;font-size:1.5rem;background:transparent;border:0;}
+#qibla-calibration .qibla-eight{font-size:5rem;line-height:1.1;text-align:center;color:#b98b37;}
+#qibla-restart{min-height:48px;width:100%;padding:.8rem;background:#173754;color:#fff7e3;border:2px solid #be9649;border-radius:.7rem;}

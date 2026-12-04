@@ -19,7 +19,7 @@ final class NurWidgetArtwork {
             text(canvas,prayer.location,250,50,350,26,CREAM,false,false,false);
             text(canvas,prayer.next==null?"Sıradaki Vakit":prayer.next.optString("label"),42,166,259,68,CREAM,true,false,false);
             text(canvas,prayer.next==null?"—":prayer.next.optString("time"),336,166,234,68,CREAM,true,false,false);
-            if(prayer.next==null)text(canvas,"Güncel vakitler için NUR’u açın",44,211,470,25,CREAM,false,false,false);
+            if(prayer.next==null)text(canvas,"Güncel vakitler için Salât’ı açın",44,211,470,25,CREAM,false,false,false);
             float progress=0;long previous=0;if(prayer.today!=null)for(int i=0;i<6;i++){long at=prayer.today.optJSONObject(i).optLong("at");if(at<=now)previous=Math.max(previous,at);}
             if(previous>0&&prayer.nextAt>previous)progress=Math.max(0,Math.min(1,(float)(now-previous)/(prayer.nextAt-previous)));
             p.setColor(0x554f748a);canvas.drawRoundRect(new RectF(45,231,485,247),8,8,p);p.setColor(GOLD);if(progress>0)canvas.drawRoundRect(new RectF(45,231,45+440*progress,247),8,8,p);

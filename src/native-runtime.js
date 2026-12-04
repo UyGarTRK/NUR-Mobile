@@ -17,7 +17,7 @@
     const order=['agenda-back','education-jump-close','hadith-topic-jump-close','story-close','monthly-prayer-close','quran-tafsir-back','education-reader-back','quran-topic-reader-back','quran-reader-back','sermon-reader-close','dua-reader-back','hadith-scholar-back','hadith-reading-back','history-reader-back','siyer-reader-back','mufassir-reader-back','tasbihat-reader-back','esma-reader-back','quran-intro-back','education-course-back','hadith-source-back','settings-back'];
     for(const id of order){const button=document.getElementById(id);if(visible(button)){button.click();return;}}
     if(window.NurAppBridge&&!window.NurAppBridge.isHome()){window.NurAppBridge.navigate({page:'home'});return;}
-    if(confirm('NUR uygulamasından çıkılsın mı?'))app?.exitApp();
+    if(confirm('Salât uygulamasından çıkılsın mı?'))app?.exitApp();
   }
   app?.addListener('backButton',back);
   function keyboardLayout(){const viewport=window.visualViewport;if(!viewport)return;document.documentElement.style.setProperty('--vh',viewport.height/100+'px');}

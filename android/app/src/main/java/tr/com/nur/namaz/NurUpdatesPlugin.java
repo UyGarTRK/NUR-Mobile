@@ -88,7 +88,7 @@ public class NurUpdatesPlugin extends Plugin {
     private void offerWhenActive() {
         if (!active || pendingOffer == null || downloading || getActivity().isFinishing()) return;
         Update update = pendingOffer; pendingOffer = null;
-        dialog = new AlertDialog.Builder(getActivity()).setTitle("Yeni NUR sürümü hazır")
+        dialog = new AlertDialog.Builder(getActivity()).setTitle("Yeni Salât sürümü hazır")
                 .setMessage(update.name + " (" + update.code + ")\n\nGüncellemeyi şimdi indirmek ister misiniz? Mevcut ayarlarınız korunur.")
                 .setNegativeButton("Daha sonra", (d, w) -> {})
                 .setPositiveButton("Güncelle", (d, w) -> download(update)).create();
@@ -129,7 +129,7 @@ public class NurUpdatesPlugin extends Plugin {
 
     private void download(Update update) {
         downloading = true; cancelled = false; readyApk = null; readyUpdate = null;
-        dialog = new AlertDialog.Builder(getActivity()).setTitle("NUR güncellemesi")
+        dialog = new AlertDialog.Builder(getActivity()).setTitle("Salât güncellemesi")
                 .setMessage("İndiriliyor… %0").setNegativeButton("İptal", (d, w) -> cancelled = true).create();
         dialog.setCancelable(false); dialog.show();
         worker.execute(() -> {
@@ -178,14 +178,14 @@ public class NurUpdatesPlugin extends Plugin {
                 || code(candidate) != update.code || !NurUpdatePolicy.newer(code(candidate), code(current))) throw new IOException("APK sürümü eşleşmiyor.");
         Signature[] a = signers(current), b = signers(candidate);
         if (a == null || b == null || a.length != 1 || b.length != 1 || !Arrays.equals(a[0].toByteArray(), b[0].toByteArray()))
-            throw new IOException("NUR imzası eşleşmiyor.");
+            throw new IOException("Salât imzası eşleşmiyor.");
     }
 
     private void installOrAskPermission() {
         if (readyApk == null || !active || waitingForPermission || (dialog != null && dialog.isShowing())) return;
         if (Build.VERSION.SDK_INT >= 26 && !getContext().getPackageManager().canRequestPackageInstalls()) {
             dialog = new AlertDialog.Builder(getActivity()).setTitle("Güncelleme izni")
-                    .setMessage("Android ayarlarında NUR için ‘Bu kaynaktan izin ver’ seçeneğini açın. Geri döndüğünüzde kurulum ekranı açılır.")
+                    .setMessage("Android ayarlarında Salât için ‘Bu kaynaktan izin ver’ seçeneğini açın. Geri döndüğünüzde kurulum ekranı açılır.")
                     .setNegativeButton("Daha sonra", (d, w) -> { readyApk = null; readyUpdate = null; })
                     .setPositiveButton("Ayarları aç", (d, w) -> {
                         try { waitingForPermission = true; getActivity().startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getContext().getPackageName()))); }
@@ -206,7 +206,7 @@ public class NurUpdatesPlugin extends Plugin {
                         Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", file);
                         Intent intent = new Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive");
                         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                        intent.setClipData(ClipData.newRawUri("NUR güncellemesi", uri));
+                        intent.setClipData(ClipData.newRawUri("Salât güncellemesi", uri));
                         getActivity().startActivity(intent);
                     } catch (Exception e) { error("Android kurulum ekranı açılamadı. Güncellemeyi yeniden deneyin."); }
                 });
@@ -215,7 +215,7 @@ public class NurUpdatesPlugin extends Plugin {
     }
 
     private void dismiss() { if (dialog != null) { dialog.dismiss(); dialog = null; } }
-    private void error(String message) { if (active && !getActivity().isFinishing()) { dialog = new AlertDialog.Builder(getActivity()).setTitle("NUR güncellemesi").setMessage(message).setPositiveButton("Tamam", null).show(); } }
+    private void error(String message) { if (active && !getActivity().isFinishing()) { dialog = new AlertDialog.Builder(getActivity()).setTitle("Salât güncellemesi").setMessage(message).setPositiveButton("Tamam", null).show(); } }
     private void resolve(PluginCall call, String state) { JSObject out = new JSObject(); out.put("state", state); call.resolve(out); }
 
     @Override protected void handleOnPause() { active = false; }

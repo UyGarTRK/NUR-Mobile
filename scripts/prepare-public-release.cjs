@@ -28,6 +28,6 @@ fs.mkdirSync('public-release', {recursive:true});
 fs.copyFileSync(apk, 'public-release/NUR-test.apk');
 fs.writeFileSync('public-release/nur-update.json', JSON.stringify(metadata, null, 2)+'\n');
 fs.writeFileSync('public-release/nur-release-history.json',JSON.stringify(history,null,2)+'\n');
-fs.writeFileSync('public-release/notes.txt', `NUR ${versionName} (${versionCode}) — telefon testi sürümü.\n\n${current.changes.map(text=>'- '+text).join('\n')}\n\nMevcut uygulamayı kaldırmadan Android onayıyla kurabilirsiniz.\n\nKaynak: ${process.env.GITHUB_SHA}\nAPK SHA-256: ${metadata.sha256}\n`);
-fs.appendFileSync(process.env.GITHUB_ENV, `NUR_RELEASE_TAG=${tag}\nNUR_RELEASE_TITLE=NUR ${versionName} (${versionCode})\n`);
+fs.writeFileSync('public-release/notes.txt', `Salât ${versionName} (${versionCode}) — telefon testi sürümü.\n\n${current.changes.map(text=>'- '+text).join('\n')}\n\nMevcut uygulamayı kaldırmadan Android onayıyla kurabilirsiniz.\n\nKaynak: ${process.env.GITHUB_SHA}\nAPK SHA-256: ${metadata.sha256}\n`);
+fs.appendFileSync(process.env.GITHUB_ENV, `NUR_RELEASE_TAG=${tag}\nNUR_RELEASE_TITLE=Salât ${versionName} (${versionCode})\n`);
 console.log(`Prepared ${tag}: ${metadata.sha256}`);

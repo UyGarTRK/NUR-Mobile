@@ -19,7 +19,7 @@ async function setup({native=true, configured=true, check=async()=>({state:'curr
   const t=await setup();assert.match(t.elements['nur-update-version'].textContent,/0\.3\.2-test \(5\)/);
   await t.timers[0]();assert.equal(t.calls[0].interactive,false);
   await t.elements['nur-check-updates'].click();assert.equal(t.calls[1].interactive,true);
-  assert.match(t.elements['nur-update-status'].textContent,/Güncel NUR/);
+  assert.match(t.elements['nur-update-status'].textContent,/Güncel Salât/);
   const available=await setup({check:async()=>({state:'available'})});
   await available.timers[0]();assert.match(available.elements['nur-update-status'].textContent,/Yeni sürüm hazır/);
   assert.doesNotMatch(source,/sign_in_required|Google hesabı|test hesabı/);

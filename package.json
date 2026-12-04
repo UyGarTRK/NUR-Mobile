@@ -2,7 +2,7 @@
   "name": "nur-namaz-uygulamasi",
   "version": "0.3.0",
   "private": true,
-  "description": "NUR Namaz Uygulaması Android ve iOS mobil kabuğu",
+  "description": "Salât · Namaz, Kur’an ve İbadet Rehberi",
   "scripts": {
     "prepare:web": "node scripts/prepare-web.mjs && tailwindcss -c tailwind.config.cjs -i styles/tailwind.input.css -o www/assets/tailwind.css --minify",
     "sync": "node scripts/patch-prayer-alarms.cjs && npm run prepare:web && cap sync",
