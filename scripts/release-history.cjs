@@ -19,7 +19,7 @@ async function createHistory(){
   const versionName=fs.readFileSync(path.join(root,'android/app/build.gradle'),'utf8').match(/versionName\s+"([^"]+)"/)?.[1];
   async function json(url){
     for(let attempt=0;attempt<3;attempt++){
-      try{const res=await fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-store'});
+      try{const res=await fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-store',headers:{Accept:'application/vnd.github+json',...(process.env.GH_TOKEN&&new URL(url).origin==='https://api.github.com'?{Authorization:'Bearer '+process.env.GH_TOKEN}:{})}});
         if(!res.ok){const error=Error('Sürüm geçmişi alınamadı: '+res.status);error.retryable=res.status===429||res.status>=500;throw error;}
         return await res.json();
       }catch(error){if(attempt===2||error.retryable===false||error instanceof SyntaxError)throw error;await new Promise(resolve=>setTimeout(resolve,1500*(attempt+1)));}

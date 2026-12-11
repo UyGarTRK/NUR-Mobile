@@ -52,6 +52,8 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Mobil web dosyalarını Android'e aktar
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run sync
 
       - name: Sûre tanıtımlarını doğrula
