@@ -1,16 +1,35 @@
 {
-  "baseVersionCode": 126,
+  "baseVersionCode": 127,
   "changes": [
-    "Hadisler bölümüne altı kitabın 34.532 kaynak kaydını içeren çevrimdışı Eser Kütüphanesi eklendi. Kitap bölümü, numara ve metin araması, Türkçe kapsam filtresi ve 12 kayıtlık sayfalama hazırlandı. Kaynakta bulunmayan metinler açıkça işaretlenir; bu sürüm eksiksiz Türkçe külliyat olarak sunulmaz.",
-    "Dualar girişi seçilen madalyonlu liste tasarımına uyarlandı: lacivert-altın ikonlar, kaynak kartları ve açıklamalı konu satırları. Arama, filtreler, dua okuma ve Kur’an bağlantıları korundu; dar ekranlarda tüm konular erişilebilir.",
-    "Uygulamanın görünen adı Salât olarak güncellendi. UyGar Medya yayıncı adı, mevcut hesaplar, kayıtlar ve güncelleme kimliği korundu.",
-    "Kur’an Oku ekranı kitap çerçeveli tasarımla yenilendi. Mobilde alt gezinme paneli ve büyüt/küçült/sığdır düğmeleri kaldırıldı; sûre, sayfa, cüz, kaldığım sayfa ve tam sayfa kontrolleri ile kaydırma ve iki parmakla yakınlaştırma korundu.",
-    "Mushaf normal ve tam sayfa görünümünde oranı bozulmadan kullanılabilir alana bütünüyle sığdırılır. Kenar taşması kaldırıldı, kalan alan ortalandı; ekran dönüşünde ölçek yeniden hesaplanır. İki parmakla yakınlaştırma ve minimum ölçek sınırı korunur.",
-    "Cuma Hutbesi sayfası seçilen kitap çerçeveli tasarıma uyarlandı: lacivert başlık, altın motifler, tam metin düğmesi ve tarih kartları. Otomatik yayın kontrolü, geçmiş hutbeler ve okuma ekranı korundu.",
-    "Cuma Hutbesi tam metin okuyucusu kitap çerçeveli tasarımla yenilendi: altın çiçek motifleri, lacivert başlık levhası ve ferah okuma alanı. Asıl hutbe metni, kaynak bilgileri ve listeye dönüş korundu.",
-    "Kıble ekranı Klasik Altın Pusula tasarımına uyarlandı. Kalibrasyon rehberi ve sensörü yeniden başlatma, hizalanınca tek sesli uyarı ve ses tercihi eklendi. Göreli veya geçersiz sensör verilerinden yön üretilmez."
+    "Esmâ-i Hüsnâ liste ve detay ekranları madalyonlu tasarımla yenilendi. İsim/anlam araması, 99 isim, kaynak açıklamaları ve sağa-sola geçiş korundu.",
+    "Zikirmatik Sade Krem tasarımıyla yenilendi: ince altın sayaç halkası, hedef ilerlemesi, günlük/aylık özetler ve kayıt kartları. Artırma, azaltma, sıfırlama ve kaldığı yerden devam etme korundu.",
+    "Hicri Takvim Madalyonlu Tarih tasarımına uyarlandı: madalyonlu gün kartı, lacivert ay başlığı ve altın çerçeveli takvim. Tarih seçimi, ay geçişleri ve dini/resmî günler korundu.",
+    "Dini Günler bölümü altın çizgili ve madalyonlu Zaman Çizelgesi tasarımına uyarlandı. Dini/resmî gün sekmeleri, tarihler ve açıklamalar korundu; geçmiş gün açıklaması açılırken üst grubun kapanması düzeltildi.",
+    "Dualar bölümüne 63 yeni Kur’an kaynaklı dua, sığınma ve yakarış kaydı eklendi. Kur’an kayıtları 18’den 81’e, toplam kütüphane 300’den 363’e çıktı. Arapça metin, yaklaşık okunuş, anlam özeti, kıssa bağlamı ve uygulama içi ayet bağlantıları çevrimdışı hazırlandı; tasarım korundu.",
+    "İslâm Tarihi’ne 56 kaynaklı madde eklendi: 14 isim, 11 lider, 10 devlet, 8 savaş, 8 kavram/kurum ve 5 olay. Sekiz dönem anlatımı korundu; kategori seçimi, Türkçe arama, kronolojik/alfabetik sıralama ve ilgili maddeler arasında geçiş eklendi. İçerikler çevrimdışı okunur.",
+    "İslam Tarihi seçilen Kartlı Kütüphane tasarımına uyarlandı: altın simgeli kategori kartları, iki sütunlu içerikler, motifli başlık ve kronolojik/alfabetik seçimler. Arama, dönem anlatımları ve kaynak bağlantıları korundu.",
+    "İslam Tarihi okuma ekranları Tarih Atlası tasarımına uyarlandı: altın çizgili bölüm akışı, tarih madalyonu, kaynak kartları ve konularla eşleştirilen altı çevrimdışı temsilî görsel. Mevcut 56 madde ve sekiz dönem anlatımının metinleri ile gezinme bağlantıları korundu.",
+    "İslam Müfessirleri kütüphanesi 10 kişiden 24 müfessir ve dört mezhep imamına genişletildi. 56 yeni eser tanıtımı, kaynak bağlantıları ve imamlar için başlıklandırılmış biyografiler eklendi. Ortak eser, nisbet ve sonraki derleme ayrımları belirtildi; isim/eser araması ve dar ekran uyumu geliştirildi.",
+    "Müfessir ve mezhep imamı okuyucuları Madalyonlu Biyografi tasarımına uyarlandı. Kitap-kalem madalyonu, Hayatı/Yöntemi/Eserleri sekmeleri ve açılır eser açıklamaları eklendi; biyografiler ve kaynaklar korundu.",
+    "İslam Tarihi araması başlık ve içerik seçenekleriyle geliştirildi. Sekiz dönem anlatımı aramaya dahil edildi; çok kelimeli arama, Türkçe harf toleransı, kısa metin önizlemesi ve aramayı temizleme eklendi. Kategori seçimi, sıralama ve geri dönüşte arama korunur.",
+    "İslam Tarihi’ne Türk-İslâm Tarihi başlığı eklendi. İlgili 28 madde ve Selçuklu/Osmanlı dönem anlatımları bir araya getirildi; konu türü filtresi ve mevcut arama korundu. Karahanlılar, Gazneliler, Anadolu Selçukluları, Anadolu beylikleri, Ahmed Yesevî, Yunus Emre, Yûsuf Has Hâcib, Kâşgarlı Mahmud, Talas Savaşı ve Ahîlik için kaynaklı özetler eklendi.",
+    "Ortak sayfa başlıkları Klasik Madalyon tasarımına uyarlandı: lacivert zemin, altın çerçeve ve merkez madalyon. Sayfa isimleri ve üst açıklamalar korundu; uzun başlıkların dar ekran uyumu düzenlendi."
   ],
   "history": [
+    {
+      "versionCode": 127,
+      "versionName": "0.3.16-test",
+      "changes": [
+        "Hadisler bölümüne altı kitabın 34.532 kaynak kaydını içeren çevrimdışı Eser Kütüphanesi eklendi. Kitap bölümü, numara ve metin araması, Türkçe kapsam filtresi ve 12 kayıtlık sayfalama hazırlandı. Kaynakta bulunmayan metinler açıkça işaretlenir; bu sürüm eksiksiz Türkçe külliyat olarak sunulmaz.",
+        "Dualar girişi seçilen madalyonlu liste tasarımına uyarlandı: lacivert-altın ikonlar, kaynak kartları ve açıklamalı konu satırları. Arama, filtreler, dua okuma ve Kur’an bağlantıları korundu; dar ekranlarda tüm konular erişilebilir.",
+        "Uygulamanın görünen adı Salât olarak güncellendi. UyGar Medya yayıncı adı, mevcut hesaplar, kayıtlar ve güncelleme kimliği korundu.",
+        "Kur’an Oku ekranı kitap çerçeveli tasarımla yenilendi. Mobilde alt gezinme paneli ve büyüt/küçült/sığdır düğmeleri kaldırıldı; sûre, sayfa, cüz, kaldığım sayfa ve tam sayfa kontrolleri ile kaydırma ve iki parmakla yakınlaştırma korundu.",
+        "Mushaf normal ve tam sayfa görünümünde oranı bozulmadan kullanılabilir alana bütünüyle sığdırılır. Kenar taşması kaldırıldı, kalan alan ortalandı; ekran dönüşünde ölçek yeniden hesaplanır. İki parmakla yakınlaştırma ve minimum ölçek sınırı korunur.",
+        "Cuma Hutbesi sayfası seçilen kitap çerçeveli tasarıma uyarlandı: lacivert başlık, altın motifler, tam metin düğmesi ve tarih kartları. Otomatik yayın kontrolü, geçmiş hutbeler ve okuma ekranı korundu.",
+        "Cuma Hutbesi tam metin okuyucusu kitap çerçeveli tasarımla yenilendi: altın çiçek motifleri, lacivert başlık levhası ve ferah okuma alanı. Asıl hutbe metni, kaynak bilgileri ve listeye dönüş korundu.",
+        "Kıble ekranı Klasik Altın Pusula tasarımına uyarlandı. Kalibrasyon rehberi ve sensörü yeniden başlatma, hizalanınca tek sesli uyarı ve ses tercihi eklendi. Göreli veya geçersiz sensör verilerinden yön üretilmez."
+      ]
+    },
     {
       "versionCode": 126,
       "versionName": "0.3.15-test",

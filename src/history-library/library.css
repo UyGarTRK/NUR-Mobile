@@ -1,0 +1,106 @@
+#islam-history-page .hl-controls{padding:1rem;border:1px solid #dfcfad;border-radius:1.1rem;background:#fffdf8;margin-bottom:1rem;}
+#islam-history-page .hl-controls h3{font-family:"Playfair Display",serif;font-size:1.25rem;margin:0;color:#173754;}
+#islam-history-page .hl-controls p{color:#6f7781;font-size:.78rem;line-height:1.6;}
+#islam-history-page .hl-search{display:grid;gap:.4rem;color:#173754;font-size:.78rem;}
+#islam-history-page .hl-search input{width:100%;min-width:0;min-height:44px;padding:.7rem;border:1px solid #d9bd83;border-radius:.7rem;background:#fffaf0;font:inherit;color:#173754;}
+#islam-history-page .hl-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.8rem;}
+#islam-history-page .hl-categories button,#islam-history-page .hl-related button,#islam-history-page .hl-reader-actions button{min-height:44px;border:1px solid #d9bd83;border-radius:.7rem;padding:.55rem .65rem;background:#fbf7ed;color:#173754;font-size:.75rem;line-height:1.4;cursor:pointer;}
+#islam-history-page .hl-categories button[aria-pressed=true]{background:#173754;color:#fffaf0;border-color:#c99a43;}
+#islam-history-page .hl-sort{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.8rem;font-size:.72rem;}
+#islam-history-page .hl-sort select{min-height:44px;border:1px solid #dfcfad;border-radius:.5rem;background:#fffaf0;color:#173754;padding:.4rem;font:inherit;}
+#islam-history-page .hl-grid{display:grid;gap:.6rem;}
+#islam-history-page .hl-card{width:100%;grid-template-columns:minmax(0,1fr) auto;text-align:left;}
+#islam-history-page .hl-card .history-era-copy{min-width:0;}
+#islam-history-page .hl-card strong{overflow-wrap:break-word;}
+#islam-history-page .hl-reader-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem;}
+#islam-history-page #hl-reader .history-article{padding:1rem;border:1px solid #dfcfad;border-radius:1rem;background:#fffdf8;}
+#islam-history-page #hl-reader h3{font-family:"Playfair Display",serif;font-size:1.45rem;line-height:1.4;}
+#islam-history-page #hl-reader h4{font-family:"Playfair Display",serif;font-size:1.05rem;margin:1.1rem 0 .5rem;color:#173754;}
+#islam-history-page #hl-reader p{font-size:.86rem;line-height:1.8;}
+#islam-history-page #hl-reader .hl-meta{font-size:.72rem;color:#8c6828;}
+#islam-history-page .hl-sources{border-top:1px solid #e3d7c1;margin-top:1rem;}
+#islam-history-page .hl-sources a{display:block;overflow-wrap:anywhere;color:#806024;min-height:44px;font-size:.8rem;padding:.5rem 0;text-decoration:underline;}
+#islam-history-page .hl-related{display:flex;flex-wrap:wrap;gap:.4rem;}
+#islam-history-page #history-library[hidden],#islam-history-page #hl-reader[hidden],#islam-history-page .hl-grid[hidden],#islam-history-page .history-shell [hidden]{display:none!important;}
+@media(min-width:760px){#islam-history-page .hl-categories{grid-template-columns:repeat(4,minmax(0,1fr));}#islam-history-page .hl-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* Kartlı Kütüphane — selected concept 4. */
+#islam-history-page .quran-title-panel{position:relative;min-height:0;padding:1.6rem 1rem 1rem;background:#fbf7ed;border:0;box-shadow:none;border-radius:0;}
+#islam-history-page .quran-title-panel::before,#islam-history-page .quran-title-panel::after{content:"";position:absolute;inset:0;width:100%;height:100%;border:0;transform:none;opacity:1;background:url('../sermon-design/reader-corner.svg') top left/50px no-repeat;pointer-events:none;}
+#islam-history-page .quran-title-panel::after{transform:scaleX(-1);}
+#islam-history-page .quran-title-line h2{color:#12364a;text-shadow:none;font-size:clamp(1.65rem,7vw,2.4rem);white-space:nowrap;}
+#islam-history-page .quran-title-eyebrow{color:#946923;}
+#islam-history-page .quran-title-badge{display:none;}
+#islam-history-page .hl-controls{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+#islam-history-page .hl-search{position:relative;}
+#islam-history-page .hl-search::before{content:'⌕';position:absolute;left:.8rem;top:.45rem;font-size:1.5rem;color:#9c742b;pointer-events:none;}
+#islam-history-page .hl-search input{border-radius:2rem;padding:.8rem .8rem .8rem 2.3rem;box-shadow:0 3px 7px #795b1810;}
+#islam-history-page .hl-search-label,#islam-history-page .hl-native-sort{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;}
+#islam-history-page .hl-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:1rem;}
+#islam-history-page .hl-categories button{display:flex;align-items:center;text-align:left;gap:.45rem;min-width:0;min-height:72px;padding:.65rem .5rem;border-color:#c4a15d;border-radius:.8rem;background:linear-gradient(130deg,#fffdf7,#f8efdf);box-shadow:0 3px 5px #86652220;font-family:"Playfair Display",serif;font-size:.92rem;}
+#islam-history-page .hl-categories button[aria-pressed=true]{background:linear-gradient(120deg,#173f53,#092b3c);color:#fff8e7;}
+#islam-history-page .hl-categories button>span{min-width:0;}
+#islam-history-page .hl-categories small{display:block;font-family:"DM Sans",sans-serif;font-size:.6rem;margin-top:.2rem;opacity:.8;}
+#islam-history-page .hl-category-icon{width:34px;height:40px;flex:0 0 34px;filter:drop-shadow(0 2px 1px #78531940);}
+#islam-history-page .hl-sort{justify-content:center;margin:1.1rem 0 .5rem;gap:.5rem;}
+#islam-history-page .hl-sort-buttons{display:flex;gap:.45rem;}
+#islam-history-page .hl-sort-buttons button{min-height:44px;padding:.5rem 1rem;border:1px solid #bb913d;border-radius:2rem;background:#fff9ee;color:#12364a;font-family:"Playfair Display",serif;font-size:.95rem;cursor:pointer;}
+#islam-history-page .hl-sort-buttons button[aria-pressed=true]{background:#12364a;color:#fff9ee;box-shadow:0 2px 4px #74551c30;}
+#islam-history-page .hl-sort-buttons button:disabled{opacity:.5;cursor:default;}
+#islam-history-page #hl-count{flex-basis:100%;text-align:center;color:#816633;font-size:.65rem;}
+#islam-history-page .hl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+#islam-history-page .hl-card{position:relative;display:block;min-width:0;min-height:145px;padding:.85rem 1.1rem 1.2rem .8rem;border:1px solid #bf964c;border-radius:.9rem;background:linear-gradient(135deg,#fffdf7,#f8efdf);box-shadow:0 4px 6px #8c682820,inset 0 -3px #efdcb2;}
+#islam-history-page .hl-card::before{display:none;}
+#islam-history-page .hl-card::after{content:"";position:absolute;bottom:3px;left:25%;width:50%;height:25px;background:url('skyline.svg') center bottom/contain no-repeat;opacity:.4;pointer-events:none;}
+#islam-history-page .hl-card .history-era-copy small{color:#956b25;font-size:.6rem;letter-spacing:.08em;}
+#islam-history-page .hl-card .history-era-copy strong{font-family:"Playfair Display",serif;font-size:1.12rem;line-height:1.35;margin-top:.35rem;word-break:normal;}
+#islam-history-page .hl-card .history-era-copy p{font-size:.66rem;line-height:1.5;color:#173754;margin:.35rem 0 0;}
+#islam-history-page .hl-card .history-era-state{position:absolute;right:.35rem;top:45%;background:none;color:#ac7d25;padding:0;font-size:1.5rem;}
+#islam-history-page .hl-grid>p{grid-column:1/-1;}
+@media(max-width:350px){#islam-history-page .hl-categories button{font-size:.82rem;gap:.25rem;padding:.5rem .35rem;}#islam-history-page .hl-category-icon{width:27px;flex-basis:27px;}#islam-history-page .hl-card .history-era-copy strong{font-size:1rem;}}
+/* Tarih Atlası: only Islamic History readers. */
+#islam-history-page #hl-reader{max-width:640px;margin-inline:auto;}
+#islam-history-page #hl-reader .history-article{position:relative;padding:1.3rem 1rem;border:1px solid #bf964c;border-radius:1.1rem;background:#fbf7ed url('../sermon-design/reader-corner.svg') top right/48px no-repeat;box-shadow:0 4px 12px #80602415;}
+#islam-history-page #hl-reader .history-article-kicker{display:block;text-align:center;color:#926923;}
+#islam-history-page #hl-reader h3{text-align:center;font-size:clamp(1.65rem,7vw,2.2rem);margin:.6rem 0;overflow-wrap:break-word;}
+#islam-history-page #hl-reader .hl-meta{text-align:center;color:#806024;margin-bottom:1rem;}
+#islam-history-page .ha-figure{margin:1rem 0;}
+#islam-history-page .ha-figure img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid #bd913b;padding:3px;border-radius:1.2rem;background:#fbf7ed;}
+#islam-history-page .ha-figure figcaption{font-size:.65rem;line-height:1.5;color:#776d5b;text-align:center;margin:.35rem .25rem;}
+#islam-history-page .ha-date{display:flex;align-items:center;gap:.6rem;justify-content:center;margin:1.1rem 0;}
+#islam-history-page .ha-date::before,#islam-history-page .ha-date::after{content:'';height:1px;background:#ba903d;flex:1;}
+#islam-history-page .ha-date span{max-width:80%;border:1px solid #bb913d;outline:1px solid #d4b571;outline-offset:3px;background:#12364a;color:#fff7e5;border-radius:1.2rem;padding:.5rem .9rem;text-align:center;font-family:'Playfair Display',serif;line-height:1.5;font-size:.9rem;}
+#islam-history-page .ha-timeline{border-left:1px solid #b88e3f;margin-left:.4rem;padding-left:1rem;}
+#islam-history-page .ha-chapter{position:relative;margin:0 0 1rem;padding:.85rem;border:1px solid #dfcba5;border-radius:.65rem;background:linear-gradient(120deg,#fffdf8,#faf3e7);}
+#islam-history-page .ha-chapter::before{content:'';position:absolute;width:12px;height:12px;top:1.2rem;left:calc(-1rem - 7px);border:2px solid #a87a26;border-radius:50%;background:#fbf7ed;}
+#islam-history-page #hl-reader .ha-chapter h4{margin:0 0 .55rem;}
+#islam-history-page #hl-reader .ha-chapter p{margin:0;line-height:1.85;}
+#islam-history-page #hl-reader .hl-sources{padding:.8rem;border:1px solid #d5b67a;border-radius:.7rem;background:#fff9ed;}
+#islam-history-page #hl-reader .hl-sources h4{margin-top:0;}
+#islam-history-page .hl-reader-actions button,#islam-history-page .hl-related button{border-color:#bd964b;background:#fff9ed;color:#12364a;}
+#islam-history-page .hl-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+#islam-history-page .hl-related button{text-align:left;overflow-wrap:anywhere;}
+#islam-history-page .history-reader{background:#fbf7ed;}
+#islam-history-page .history-reader-bar{background:#fbf7ed;color:#12364a;border-bottom:1px solid #d9c49a;box-shadow:none;backdrop-filter:none;}
+#islam-history-page .history-reader-bar small{color:#876322;}
+#islam-history-page .history-reader-back{color:#12364a;border-color:#bc944a;}
+#islam-history-page .history-reader-hero{padding:1rem;border:1px solid #c49d53;border-radius:1rem;background:#fbf7ed url('../sermon-design/reader-corner.svg') top right/45px no-repeat;color:#12364a;box-shadow:none;text-align:center;}
+#islam-history-page .history-reader-hero::after{display:none;}
+#islam-history-page .history-reader-hero small{display:inline-block;padding:.4rem .8rem;border-radius:1rem;background:#12364a;color:#fff7e5;letter-spacing:.03em;}
+#islam-history-page .history-reader-hero h2{font-size:1.7rem;line-height:1.35;}
+#islam-history-page .history-reader-hero p{color:#495b67;line-height:1.8;}
+#islam-history-page .history-reader-body>.history-article,#islam-history-page #history-dynamic-content>.history-article{position:relative;margin:1rem 0 1rem 1rem;padding:1rem;border:1px solid #ddc79f;border-radius:.7rem;background:#fffaf1;box-shadow:none;}
+#islam-history-page .history-reader-body>.history-article::before,#islam-history-page #history-dynamic-content>.history-article::before{content:'';position:absolute;left:-1rem;top:-1rem;bottom:-1.1rem;width:1px;background:#bd964b;}
+#islam-history-page .history-reader-body>.history-article::after,#islam-history-page #history-dynamic-content>.history-article::after{content:'';position:absolute;left:calc(-1rem - 5px);top:1.2rem;width:11px;height:11px;border:2px solid #a87a26;border-radius:50%;background:#fbf7ed;}
+#islam-history-page .history-sources{border:1px solid #d4b77c;background:#fff9ed;border-radius:.7rem;}
+@media(max-width:350px){#islam-history-page #hl-reader .history-article{padding:1rem .65rem;}#islam-history-page .ha-chapter{padding:.7rem;}#islam-history-page .hl-related{grid-template-columns:1fr;}}
+#islam-history-page .hl-search-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin:.65rem 0;color:#806024;font-size:.72rem;}
+#islam-history-page .hl-search-tools label{display:flex;align-items:center;gap:.5rem;}
+#islam-history-page .hl-search-tools select,#islam-history-page .hl-search-tools button{min-height:44px;padding:.4rem .6rem;border:1px solid #d9bd83;border-radius:.65rem;background:#fff9ed;color:#173754;font:inherit;}
+#islam-history-page .hl-search-tools [hidden]{display:none!important;}
+#islam-history-page .hl-card .hl-search-excerpt{font-family:'DM Sans',sans-serif;font-size:.7rem;line-height:1.65;color:#58616a;letter-spacing:0;margin-bottom:.5rem;}
+#islam-history-page .hl-collection{padding:1rem;border:1px solid #d3b473;border-radius:1rem;background:#fff9ed;margin:0 0 1rem;}
+#islam-history-page .hl-collection[hidden]{display:none!important;}
+#islam-history-page .hl-collection h3{font-family:'Playfair Display',serif;font-size:1.35rem;color:#12364a;margin:0 0 .4rem;}
+#islam-history-page .hl-collection p{font-size:.78rem;line-height:1.7;color:#66717d;margin-bottom:.7rem;}
+#islam-history-page .hl-collection label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;color:#806024;font-size:.78rem;}
+#islam-history-page .hl-collection select{max-width:100%;min-height:44px;padding:.5rem;border:1px solid #d9bd83;border-radius:.6rem;background:#fffdf8;color:#173754;font:inherit;}

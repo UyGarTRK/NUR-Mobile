@@ -1,0 +1,36 @@
+#mufassir-reader{background:#fbf7ed;padding-bottom:calc(28px + var(--safe-bottom));}
+#mufassir-reader .mufassir-reader-head{position:relative;top:auto;background:transparent;backdrop-filter:none;justify-content:space-between;}
+#mufassir-reader .mufassir-reader-head>div{display:none;}
+#mufassir-reader .mufassir-reader-back{display:flex;gap:.5rem;width:auto;min-height:44px;padding:.4rem .6rem;border:0;background:transparent;font-size:.83rem;color:#12364a;}
+#mufassir-reader .mufassir-reader-head::after{content:'';width:55px;height:45px;background:url('../sermon-design/reader-corner.svg') top right/contain no-repeat;}
+#mufassir-reader .mufassir-profile{border:0;border-radius:0;padding:0;background:transparent;box-shadow:none;}
+#mufassir-reader .mb-hero{text-align:center;padding:.25rem .4rem .7rem;}
+#mufassir-reader .mb-medallion{width:clamp(125px,36vw,165px);aspect-ratio:1;margin:0 auto .65rem;background:url('book-quill.svg') center/65% no-repeat,url('../esma-design/medallion.svg') center/contain no-repeat;}
+#mufassir-reader #mufassir-reader-title{font-family:'Playfair Display',serif;color:#12364a;font-size:clamp(1.6rem,6.8vw,2.05rem);line-height:1.3;margin:0 0 .5rem;overflow-wrap:break-word;}
+#mufassir-reader .mufassir-profile-top{display:block;}
+#mufassir-reader #mufassir-reader-monogram{display:none;}
+#mufassir-reader #mufassir-reader-fullname{font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;line-height:1.5;color:#6c665a;}
+#mufassir-reader #mufassir-reader-life{display:inline-block;margin:.7rem 0 .2rem;padding:.4rem .8rem;border:1px solid #c6a15a;border-radius:.7rem;color:#12364a;font-size:.75rem;line-height:1.5;background:#fff9ed;}
+#mufassir-reader .mufassir-reader-tags{justify-content:center;margin-top:.4rem;}
+#mufassir-reader .mufassir-reader-tags span{background:transparent;color:#12364a;font-weight:500;padding:.2rem .35rem;}
+#mufassir-reader .mb-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:.5rem 0 1rem;}
+#mufassir-reader .mb-tabs button{min-height:44px;border:1px solid #c9aa6f;border-radius:2rem;background:#fff8ea;color:#12364a;font:500 .84rem 'DM Sans',sans-serif;padding:.45rem .3rem;cursor:pointer;}
+#mufassir-reader .mb-tabs button[aria-selected=true]{background:#12364a;color:#fffaf0;border-color:#12364a;}
+#mufassir-reader .mb-panel{border:1px solid #e0cfaf;border-radius:1rem;padding:1rem;margin-top:0;background:linear-gradient(130deg,#fffdf8,#faf3e7);}
+#mufassir-reader .mb-panel[hidden]{display:none!important;}
+#mufassir-reader .mufassir-reader-section h5{font-family:'Playfair Display',serif;font-size:1.1rem;line-height:1.4;letter-spacing:0;color:#12364a;font-weight:700;}
+#mufassir-reader .mb-panel>h5{padding-bottom:.5rem;border-bottom:1px solid #e7d8b8;}
+#mufassir-reader .mufassir-reader-section p{font-family:'DM Sans',sans-serif;line-height:1.85;font-size:.86rem;}
+#mufassir-reader .mufassir-importance{padding:.5rem 0;border:0;background:transparent;}
+#mufassir-reader .mufassir-work{padding:0;border-color:#d5b477;background:#fff9ed;box-shadow:0 3px 7px #8365220d;}
+#mufassir-reader .mufassir-work summary{display:flex;align-items:center;gap:.65rem;padding:.7rem;cursor:pointer;list-style:none;min-height:64px;}
+#mufassir-reader .mufassir-work summary::-webkit-details-marker{display:none;}
+#mufassir-reader .mufassir-work summary::before{content:'';width:42px;height:42px;flex:0 0 42px;background:url('book-quill.svg') center/65% no-repeat,url('../esma-design/medallion.svg') center/contain no-repeat;}
+#mufassir-reader .mufassir-work summary::after{content:'›';margin-left:auto;color:#a2782c;font-size:1.5rem;}
+#mufassir-reader .mufassir-work details[open] summary::after{transform:rotate(90deg);}
+#mufassir-reader .mufassir-work-head{display:block;min-width:0;}
+#mufassir-reader .mufassir-work strong{font-family:'Playfair Display',serif;font-size:1rem;line-height:1.4;display:block;}
+#mufassir-reader .mufassir-work em{display:block;background:transparent;padding:.2rem 0 0;color:#705b35;font-size:.7rem;font-weight:500;}
+#mufassir-reader .mufassir-work p{padding:.5rem .85rem .85rem;margin:0;font-size:.8rem;border-top:1px solid #eadbc1;}
+#mufassir-reader #mufassir-record-sources{padding:.8rem;border:1px solid #d9bf8b;border-radius:.8rem;background:#fff9ed;}
+#mufassir-reader button:focus-visible,#mufassir-reader summary:focus-visible{outline:2px solid #b28430;outline-offset:3px;}

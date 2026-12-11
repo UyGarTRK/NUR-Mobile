@@ -1,0 +1,42 @@
+/* Selected medallion library/detail. Other sections and navigation are untouched. */
+#esma-page .quran-title-panel{background:#12364a url('../sermon-design/reader-corner.svg') top left/70px no-repeat;border:3px double #c9a254;border-radius:1.2rem 1.2rem .4rem .4rem;padding:1.65rem .75rem;box-shadow:0 8px 18px #70521b18;}
+#esma-page .quran-title-panel::before{display:none;}
+#esma-page .quran-title-panel::after{content:"";position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;background:url('../sermon-design/reader-corner.svg') top left/70px no-repeat;transform:scaleX(-1);pointer-events:none;opacity:1;}
+#esma-page .quran-title-line::before,#esma-page .quran-title-line::after{display:none;}
+#esma-page .quran-title-line h2{font-size:clamp(1.45rem,6.5vw,2rem);white-space:nowrap;}
+#esma-page .quran-title-badge{display:none;}
+#esma-page .esma-intro{padding:.3rem .3rem .6rem;background:transparent;color:#173754;border:0;border-radius:0;box-shadow:none;text-align:center;overflow:visible;}
+#esma-page .esma-intro::after,#esma-page .esma-intro>small{display:none;}
+#esma-page .esma-intro h3{font-size:1rem;font-style:italic;line-height:1.5;}
+#esma-page .esma-intro-details summary{color:#8e692d;font-size:.7rem;cursor:pointer;}
+#esma-page .esma-intro-details p{color:#5d6264;font-size:.76rem;line-height:1.7;padding:.6rem;}
+#esma-page .esma-toolbar{position:relative;top:auto;grid-template-columns:1fr;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;gap:.8rem;}
+#esma-page .esma-search{border-color:#b58b3d;border-radius:2rem;padding:.8rem 1rem;background:#fffaf0;}
+#esma-page .esma-search input{font-size:.85rem;min-height:24px;}
+#esma-page .esma-count{display:flex;justify-content:center;align-items:center;gap:1rem;background:transparent;font-family:"Playfair Display",serif;font-size:1rem;color:#173754;}
+#esma-page .esma-count::before,#esma-page .esma-count::after{content:"";width:3rem;height:1px;background:#c4a15b;}
+#esma-page #esma-grid{grid-template-columns:minmax(0,1fr);gap:.8rem;}
+#esma-page #esma-grid .esma-card{position:relative;grid-template-columns:2.5rem minmax(0,1fr) minmax(4.3rem,29%);grid-template-rows:auto;height:auto;min-height:5.3rem;padding:.7rem .65rem;gap:.55rem;border:1px solid #bd954a;border-radius:.35rem;background:linear-gradient(110deg,#fffaf0,#fcf7ed);box-shadow:inset 0 0 0 3px #fffaf0,inset 0 0 0 4px #e9d8ad;overflow:visible;}
+#esma-page #esma-grid .esma-card-number{width:2.5rem;height:2.5rem;background:url('medallion.svg') center/contain no-repeat;border:0;border-radius:0;color:#624a22;font-family:"Playfair Display",serif;font-size:.95rem;font-weight:700;}
+#esma-page #esma-grid .esma-card::after{display:none;}
+#esma-page #esma-grid .esma-card-copy{gap:.2rem;}
+#esma-page #esma-grid .esma-card-copy strong{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:.95rem;line-height:1.35;overflow-wrap:break-word;}
+#esma-page #esma-grid .esma-card-copy small{display:block;overflow:visible;-webkit-line-clamp:unset;font-size:.72rem;line-height:1.5;color:#535b61;}
+#esma-page #esma-grid .esma-card-arabic{grid-column:auto;grid-row:auto;justify-self:stretch;text-align:center;font-family:"Noto Naskh Arabic",serif;font-size:1.45rem;line-height:1.8;color:#15374b;white-space:normal;overflow:visible;overflow-wrap:normal;word-break:normal;}
+#esma-page .esma-reader-head{position:relative;grid-template-columns:auto minmax(0,1fr);border:0;background:transparent;box-shadow:none;padding:.5rem 0;backdrop-filter:none;}
+#esma-page .esma-reader-head>div{text-align:right;}
+#esma-page .esma-reader-back{width:auto;min-height:44px;display:flex;gap:.4rem;padding:.4rem .6rem;background:#fff9eb;border-color:#d1b574;font-size:.8rem;}
+#esma-page .esma-reader-back svg{width:1rem;}
+#esma-page .esma-reader-card{padding:1rem .85rem;border:1px solid #c4a157;border-radius:.6rem;background:#fff9ed;box-shadow:inset 0 0 0 4px #fff9ed,inset 0 0 0 5px #e7d5ad;overflow:visible;}
+#esma-page .esma-reader-card::after{display:none;}
+#esma-page .esma-reader-order{display:block;width:max-content;margin:0 0 .4rem auto;background:transparent;color:#173754;font-size:.8rem;}
+#esma-page .esma-medallion{display:grid;place-items:center;width:min(100%,18rem);aspect-ratio:1;margin:0 auto;background:url('medallion.svg') center/contain no-repeat;padding:18%;box-sizing:border-box;}
+#esma-page .esma-reader-arabic{margin:0;min-width:0;width:100%;font-family:"Noto Naskh Arabic",serif;font-size:clamp(2rem,10vw,3.2rem);line-height:1.8;overflow-wrap:normal;word-break:normal;}
+#esma-page .esma-reader-name{margin:.6rem 0 0;padding:1.3rem 1rem;background:url('../sermon-design/plaque.svg') center/100% 100% no-repeat;color:#fff8e9;font-size:1.5rem;line-height:1.4;}
+#esma-page .esma-reader-meaning{background:transparent;font-family:"Playfair Display",serif;font-style:italic;font-size:1rem;color:#173754;line-height:1.65;}
+#esma-page .esma-reader-context{border:1px solid #caa557;padding:1rem;font-size:.85rem;line-height:1.8;text-align:center;color:#364954;}
+#esma-page .esma-reader-note{border:0;background:transparent;font-size:.75rem;line-height:1.7;color:#616163;}
+#esma-page .esma-swipe-hint{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:1rem 0 .3rem;font-size:.7rem;line-height:1.6;color:#786437;}
+#esma-page .esma-swipe-hint span{font-size:1.8rem;color:#af7f2a;}
+#esma-page button:focus-visible,#esma-page summary:focus-visible{outline:2px solid #b78935;outline-offset:3px;}
+@media(max-width:350px){#esma-page #esma-grid .esma-card{grid-template-columns:2rem minmax(0,1fr) minmax(4rem,29%);gap:.4rem;padding:.65rem .5rem;}#esma-page #esma-grid .esma-card-number{width:2rem;height:2rem;}#esma-page #esma-grid .esma-card-arabic{font-size:1.25rem;}}

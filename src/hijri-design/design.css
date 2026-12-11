@@ -1,0 +1,51 @@
+/* Madalyonlu Tarih — calendar calculations and event controls remain unchanged. */
+#hijri-page{color:#12364a;}
+#hijri-page .quran-title-panel{background:#fcf7ed;border:0;box-shadow:none;border-radius:0;min-height:0;padding:1.5rem 2.2rem 1rem;}
+#hijri-page .quran-title-panel::before,#hijri-page .quran-title-panel::after{content:"";position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;transform:none;background:url('../sermon-design/reader-corner.svg') top left/48px no-repeat;pointer-events:none;opacity:1;}
+#hijri-page .quran-title-panel::after{transform:scaleX(-1);}
+#hijri-page .quran-title-eyebrow{color:#9c7026;}
+#hijri-page .quran-title-line h2{color:#12364a;font-size:clamp(1.65rem,7vw,2.25rem);}
+#hijri-page .quran-title-badge{display:none;}
+#hijri-page .quran-title-rosette{color:#b48836;}
+#hijri-page .quran-title-copy{width:100%;}
+#hijri-page .quran-title-line{gap:.4rem;}
+#hijri-page .quran-title-line h2{white-space:nowrap;text-shadow:none;}
+#hijri-page .quran-title-line::before,#hijri-page .quran-title-line::after{width:1rem;flex:1;}
+#hijri-page .hc-selectors{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:.4rem;}
+#hijri-page .hc-today{grid-column:auto;}
+#hijri-page .hc-gregorian-picker{grid-template-columns:minmax(0,1fr) auto;gap:.4rem;}
+#hijri-page .hc-date-apply{grid-column:auto;}
+#hijri-page .hc-shell{max-width:720px;margin-inline:auto;padding:0;background:transparent;border:0;box-shadow:none;}
+#hijri-page .hc-selected-card{grid-template-columns:clamp(68px,22vw,108px) minmax(0,1fr);gap:.7rem;padding:.85rem .65rem;background:#fffaf0;border:1px solid #c29a50;box-shadow:0 5px 14px #89621a10;}
+#hijri-page .hc-selected-number{grid-column:1;grid-row:1;display:grid;place-items:center;aspect-ratio:1;background:url('../esma-design/medallion.svg') center/contain no-repeat;color:#12364a;font-size:clamp(1.8rem,8vw,2.8rem);}
+#hijri-page .hc-selected-copy{grid-column:2;grid-row:1;border-left:1px solid #d3b577;padding-left:.7rem;}
+#hijri-page .hc-eyebrow{color:#93641f;font-size:.58rem;letter-spacing:.1em;}
+#hijri-page .hc-selected-title{color:#12364a;font-size:clamp(1rem,4.5vw,1.55rem);line-height:1.4;overflow-wrap:normal;}
+#hijri-page .hc-selected-gregorian{color:#62665f;font-size:.72rem;}
+#hijri-page .hc-selected-help{color:#8a723e;font-size:.6rem;line-height:1.5;}
+#hijri-page .hc-toolbar{border:1px solid #bb913d;border-radius:.8rem;background:linear-gradient(110deg,#102d43,#174452,#102d43);padding:.3rem;gap:.25rem;}
+#hijri-page .hc-month-title{color:#fff9ec;font-size:1.18rem;}
+#hijri-page .hc-arrow{min-height:44px;background:transparent;border:0;color:#fff8e7;box-shadow:none;}
+#hijri-page .hc-field>span{color:#46535b;}
+#hijri-page .hc-select,#hijri-page .hc-date-input{border-color:#c4a15d;background:#fffaf0;min-height:44px;}
+#hijri-page .hc-select{font-family:"Playfair Display",serif;font-size:.85rem;}
+#hijri-page .hc-today{min-height:44px;background:linear-gradient(120deg,#d8b66b,#b17b24);color:#fffaf0;border-color:#b18431;font-family:"Playfair Display",serif;font-size:.9rem;}
+#hijri-page .hc-gregorian-picker{background:#fffaf0;border-color:#d1b272;}
+#hijri-page .hc-date-apply{min-height:44px;background:#123a4b;border-color:#123a4b;}
+#hijri-page .hc-calendar-frame{padding:.5rem;border-color:#bd913d;background:#fffaf0;box-shadow:none;}
+#hijri-page .hc-weekdays{background:linear-gradient(110deg,#102d43,#174452);border-radius:.55rem;}
+#hijri-page .hc-weekdays span{font-family:"Playfair Display",serif;font-size:.72rem;font-weight:700;}
+#hijri-page .hc-grid{background:transparent;gap:.25rem;padding:.5rem 0;}
+#hijri-page .hc-day,#hijri-page .hc-blank{min-height:3.7rem;background:transparent;}
+#hijri-page .hc-day{border-radius:.7rem;gap:.2rem;}
+#hijri-page .hc-hijri-number{display:grid;place-items:center;width:min(100%,2.6rem);aspect-ratio:1;border:1px solid #d4b16d;border-radius:50%;background:#fcf4e5;color:#12364a;font-family:"Playfair Display",serif;font-size:1.15rem;font-weight:600;}
+#hijri-page .hc-day.is-selected{background:transparent;box-shadow:none;}
+#hijri-page .hc-day.is-selected .hc-hijri-number{background:#123a4b;color:#fff8e7;border:2px solid #b88a32;box-shadow:0 0 0 2px #ead5a4;}
+#hijri-page .hc-day.is-today:not(.is-selected) .hc-hijri-number{background:#f2dfb0;border-color:#9b7024;}
+#hijri-page .hc-day:hover{background:#f3e7cf;}
+#hijri-page .hc-religious-panel,#hijri-page .hc-all-days{border-color:#c6a264;background:#fffaf0;}
+#hijri-page .hc-religious-heading{font-family:"Playfair Display",serif;font-size:.95rem;line-height:1.45;}
+#hijri-page .hc-all-days>summary{min-height:54px;font-family:"Playfair Display",serif;font-size:.9rem;line-height:1.4;}
+#hijri-page .hc-all-days>summary>span>svg{box-sizing:content-box;flex:none;padding:.55rem;background:url('../esma-design/medallion.svg') center/contain no-repeat;color:#a57521;width:1rem;height:1rem;}
+#hijri-page .hc-religious-link{background:#fcf6e9;}
+@media(max-width:360px){#hijri-page .hc-selected-card{gap:.4rem;padding:.65rem .4rem;}#hijri-page .hc-selected-copy{padding-left:.45rem;}#hijri-page .hc-calendar-frame{padding:.35rem;}#hijri-page .hc-grid{gap:.15rem;}#hijri-page .hc-gregorian-date{font-size:.45rem;}#hijri-page .hc-all-days>summary{font-size:.8rem;}}

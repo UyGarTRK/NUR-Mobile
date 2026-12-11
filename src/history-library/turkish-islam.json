@@ -1,0 +1,359 @@
+{
+  "records": [
+    {
+      "id": "karahanlilar",
+      "kind": "states",
+      "title": "Karahanlılar",
+      "date": "X–XIII. yüzyıllar",
+      "sortYear": 950,
+      "region": "Türkistan ve Mâverâünnehir",
+      "summary": "Karahanlılar, Türk topluluklarının İslâmlaşması ve Türkçe İslâmî kültürün gelişmesinde önemli bir hanedandır. Satuk Buğra Han ve haleflerinin dönemleri bu dönüşümle ilişkilendirilir. Hanedanın farklı kolları ve merkezleri bulunduğu için tarihi tek bir şehir üzerinden okunamaz.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Karahanlılar, Türk topluluklarının İslâmlaşması ve Türkçe İslâmî kültürün gelişmesinde önemli bir hanedandır. Satuk Buğra Han ve haleflerinin dönemleri bu dönüşümle ilişkilendirilir. Hanedanın farklı kolları ve merkezleri bulunduğu için tarihi tek bir şehir üzerinden okunamaz."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Kâşgar, Balasagun ve Mâverâünnehir çevrelerindeki ilim ve şehir hayatı kültürel üretimi destekledi. Kutadgu Bilig ve Dîvânü lugāti’t-Türk bu tarihî ortamı anlamaya yardımcı olur. Türklerin İslâmiyet’i benimsemesi bütün topluluklarda aynı anda gerçekleşen tek bir olay değildir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Karahanlılar",
+          "url": "https://islamansiklopedisi.org.tr/karahanlilar"
+        }
+      ],
+      "related": [
+        "yusuf-has-hacib",
+        "kasgarli-mahmud",
+        "selcuklular"
+      ]
+    },
+    {
+      "id": "gazneliler",
+      "kind": "states",
+      "title": "Gazneliler",
+      "date": "963–1186",
+      "sortYear": 963,
+      "region": "Gazne, Horasan ve Kuzey Hindistan",
+      "summary": "Gazne merkezli hanedan, Türk askerî yönetici çevrelerinden doğdu; Sebük Tegin ve Mahmud dönemlerinde güçlendi. Horasan ve Kuzey Hindistan’daki mücadeleler siyasî tarihinin önemli parçalarıdır.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Gazne merkezli hanedan, Türk askerî yönetici çevrelerinden doğdu; Sebük Tegin ve Mahmud dönemlerinde güçlendi. Horasan ve Kuzey Hindistan’daki mücadeleler siyasî tarihinin önemli parçalarıdır."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Saray ve şehir çevrelerinde Farsça edebiyat ile farklı ilim dalları gelişti. Bîrûnî’nin çalışmaları dönemin ilmî hareketliliğini gösterir. Gazneli yönetimi, farklı dilleri ve toplulukları bir araya getiren bir siyasî yapı olarak değerlendirilmelidir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Gazneliler",
+          "url": "https://islamansiklopedisi.org.tr/gazneliler"
+        }
+      ],
+      "related": [
+        "biruni",
+        "selcuklular"
+      ]
+    },
+    {
+      "id": "anadolu-selcuklulari",
+      "kind": "states",
+      "title": "Anadolu Selçukluları",
+      "date": "XI–XIV. yüzyıllar",
+      "sortYear": 1075,
+      "region": "Anadolu; İznik ve Konya",
+      "summary": "Anadolu Selçuklu yönetimi, Kutalmışoğlu Süleyman Şah’ın faaliyetleriyle şekillendi. İznik ve daha sonra Konya siyasî merkezler oldu. Haçlı seferleri, Bizans’la ilişkiler ve komşu güçlerle mücadeleler devletin gelişimini etkiledi.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Anadolu Selçuklu yönetimi, Kutalmışoğlu Süleyman Şah’ın faaliyetleriyle şekillendi. İznik ve daha sonra Konya siyasî merkezler oldu. Haçlı seferleri, Bizans’la ilişkiler ve komşu güçlerle mücadeleler devletin gelişimini etkiledi."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Ticaret yolları, kervansaraylar, medreseler ve şehir imarı önemli bir miras bıraktı. Kösedağ yenilgisinden sonra Moğol baskısı arttı; Anadolu’daki siyasî düzen zamanla beylikler çevresinde yeniden şekillendi."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Anadolu Selçukluları",
+          "url": "https://islamansiklopedisi.org.tr/selcuklular"
+        }
+      ],
+      "related": [
+        "selcuklular",
+        "malazgirt",
+        "anadolu-beylikleri",
+        "ahilik"
+      ]
+    },
+    {
+      "id": "anadolu-beylikleri",
+      "kind": "states",
+      "title": "Anadolu Beylikleri",
+      "date": "XI–XVI. yüzyıllar",
+      "sortYear": 1080,
+      "region": "Anadolu",
+      "summary": "Anadolu beylikleri tek bir dönemde kurulmuş tek bir devlet değildir. Malazgirt sonrasında oluşan ilk beyliklerle Selçuklu otoritesinin zayıflaması sırasında güçlenen sonraki beylikler farklı tarihî şartlarda ortaya çıktı.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Anadolu beylikleri tek bir dönemde kurulmuş tek bir devlet değildir. Malazgirt sonrasında oluşan ilk beyliklerle Selçuklu otoritesinin zayıflaması sırasında güçlenen sonraki beylikler farklı tarihî şartlarda ortaya çıktı."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Dânişmendliler, Artuklular, Karamanoğulları, Germiyanoğulları ve Aydınoğulları gibi yönetimler şehirleşme, mimari, ticaret ve Türkçe eser üretiminde iz bıraktı. Osmanlıların genişlemesiyle bu siyasî yapıların çoğu farklı zamanlarda Osmanlı yönetimine katıldı."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Anadolu Beylikleri",
+          "url": "https://islamansiklopedisi.org.tr/anadolu-beylikleri"
+        }
+      ],
+      "related": [
+        "anadolu-selcuklulari",
+        "osmanlilar",
+        "yunus-emre"
+      ]
+    },
+    {
+      "id": "ahmed-yesevi",
+      "kind": "people",
+      "title": "Ahmed Yesevî",
+      "date": "ö. 1166 · Yaygın kabul",
+      "sortYear": 1166,
+      "region": "Sayram ve Yesi çevresi",
+      "summary": "Ahmed Yesevî, Türkistan’daki tasavvuf geleneğinin önemli isimlerindendir. Hayatına dair bilgiler menkıbelerle iç içe aktarıldığından her ayrıntıyı kesin biyografik bilgi kabul etmemek gerekir.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Ahmed Yesevî, Türkistan’daki tasavvuf geleneğinin önemli isimlerindendir. Hayatına dair bilgiler menkıbelerle iç içe aktarıldığından her ayrıntıyı kesin biyografik bilgi kabul etmemek gerekir."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Hikmet adı verilen şiirlerle dinî ve ahlâkî öğretinin Türkçe anlatımı Yesevî geleneğinin belirgin yönüdür. Dîvân-ı Hikmet’in eldeki nüshaları zaman içinde oluşmuş bir aktarımı yansıtır; bütün şiirlerin doğrudan kendisine aidiyeti aynı kesinlikte değildir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Ahmed Yesevî",
+          "url": "https://islamansiklopedisi.org.tr/ahmed-yesevi"
+        }
+      ],
+      "related": [
+        "yunus-emre",
+        "karahanlilar"
+      ]
+    },
+    {
+      "id": "yunus-emre",
+      "kind": "people",
+      "title": "Yunus Emre",
+      "date": "XIII–XIV. yüzyıllar",
+      "sortYear": 1300,
+      "region": "Anadolu",
+      "summary": "Yunus Emre, Anadolu’da Türkçe tasavvuf şiirinin güçlü temsilcilerindendir. Hayatı, yaşadığı yerler ve mezarı hakkında farklı rivayetler vardır. Eserlerinin dilini ve düşüncesini tarihî çevresi içinde okumak önemlidir.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Yunus Emre, Anadolu’da Türkçe tasavvuf şiirinin güçlü temsilcilerindendir. Hayatı, yaşadığı yerler ve mezarı hakkında farklı rivayetler vardır. Eserlerinin dilini ve düşüncesini tarihî çevresi içinde okumak önemlidir."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Dîvan’ı ve Risâletü’n-nushiyye, ahlâk, insanın kendini tanıması ve tasavvufî eğitim konularını işler. Sonraki yüzyıllarda Yunus mahlasını kullanan şairlerin bulunması, şiirlerin aidiyetinde dikkatli olmayı gerektirir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Yunus Emre",
+          "url": "https://islamansiklopedisi.org.tr/yunus-emre"
+        }
+      ],
+      "related": [
+        "ahmed-yesevi",
+        "anadolu-beylikleri"
+      ]
+    },
+    {
+      "id": "yusuf-has-hacib",
+      "kind": "people",
+      "title": "Yûsuf Has Hâcib",
+      "date": "XI. yüzyıl · 1069–1070",
+      "sortYear": 1069,
+      "region": "Balasagun ve Kâşgar",
+      "summary": "Yûsuf Has Hâcib hakkında bilgiler büyük ölçüde Kutadgu Bilig ve ona eklenen girişlerden gelir. Balasagun’la bağlantılı müellif, eserini Kâşgar’da tamamlayıp Karahanlı hükümdarına sundu.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Yûsuf Has Hâcib hakkında bilgiler büyük ölçüde Kutadgu Bilig ve ona eklenen girişlerden gelir. Balasagun’la bağlantılı müellif, eserini Kâşgar’da tamamlayıp Karahanlı hükümdarına sundu."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Kutadgu Bilig, yönetim, adalet, akıl ve ahlâk meselelerini temsilî şahısların konuşmalarıyla işler. Bir hükümdar listesi veya olay kroniğinden çok, iyi yönetim ve insan hayatı üzerine düşünce eseridir; Türkçe İslâmî edebiyatın önemli kaynaklarındandır."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Yûsuf Has Hâcib",
+          "url": "https://islamansiklopedisi.org.tr/kutadgu-bilig"
+        }
+      ],
+      "related": [
+        "karahanlilar",
+        "kasgarli-mahmud"
+      ]
+    },
+    {
+      "id": "kasgarli-mahmud",
+      "kind": "people",
+      "title": "Kâşgarlı Mahmud",
+      "date": "XI. yüzyıl",
+      "sortYear": 1074,
+      "region": "Türkistan ve Bağdat",
+      "summary": "Kâşgarlı Mahmud, Türk dillerinin söz varlığını ve kültürünü Arapça açıklamalarla aktaran Dîvânü lugāti’t-Türk’ün müellifidir. Doğum ve ölüm tarihleri kesin biçimde bilinmez; hayatının ayrıntıları sınırlı kaynaklardan çıkarılır.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Kâşgarlı Mahmud, Türk dillerinin söz varlığını ve kültürünü Arapça açıklamalarla aktaran Dîvânü lugāti’t-Türk’ün müellifidir. Doğum ve ölüm tarihleri kesin biçimde bilinmez; hayatının ayrıntıları sınırlı kaynaklardan çıkarılır."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Eseri kelimelerin yanında şiir, atasözü, boy adları ve coğrafî bilgiler içerir. Bu sebeple yalnız sözlük değil, dönemin dil ve kültür hayatını anlamaya yarayan temel bir kaynaktır. Eserdeki dünya haritası da tarihî coğrafya açısından dikkat çekicidir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Kâşgarlı Mahmud",
+          "url": "https://islamansiklopedisi.org.tr/kasgarli-mahmud"
+        }
+      ],
+      "related": [
+        "karahanlilar",
+        "yusuf-has-hacib"
+      ]
+    },
+    {
+      "id": "talas",
+      "kind": "battles",
+      "title": "Talas Savaşı",
+      "date": "751",
+      "sortYear": 751,
+      "region": "Talas vadisi; Orta Asya",
+      "summary": "751’de Talas çevresinde Abbâsî kuvvetleriyle Tang Çin ordusu karşılaştı. Karlukların savaşın seyrindeki rolü ve bölgesel güç rekabeti, olayı Orta Asya tarihi açısından önemli kılar.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "751’de Talas çevresinde Abbâsî kuvvetleriyle Tang Çin ordusu karşılaştı. Karlukların savaşın seyrindeki rolü ve bölgesel güç rekabeti, olayı Orta Asya tarihi açısından önemli kılar."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Savaş Türkler ile Müslümanlar arasındaki ilişkilerin geliştiği daha geniş bir sürecin parçasıdır. Bütün Türk topluluklarının bu savaşın hemen ardından Müslüman olduğunu söylemek doğru değildir; dinî dönüşüm farklı bölgelerde uzun zamana yayıldı."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Talas Savaşı",
+          "url": "https://islamansiklopedisi.org.tr/talas-savasi"
+        }
+      ],
+      "related": [
+        "abbasiler",
+        "karahanlilar"
+      ]
+    },
+    {
+      "id": "ahilik",
+      "kind": "concepts",
+      "title": "Ahîlik ve Esnaf Kültürü",
+      "date": "XIII. yüzyıldan itibaren",
+      "sortYear": 1200,
+      "region": "Anadolu",
+      "summary": "Ahîlik, Anadolu’da fütüvvet anlayışıyla ilişkili dinî, ahlâkî ve meslekî dayanışma çevrelerini ifade eder. Ahî Evran bu geleneğin tanınmış isimlerinden biridir. Meslek öğrenimi, yardımlaşma ve davranış ilkeleri birlikte ele alınır.",
+      "collections": [
+        "turkish"
+      ],
+      "sections": [
+        {
+          "title": "Tarihî çerçeve",
+          "text": "Ahîlik, Anadolu’da fütüvvet anlayışıyla ilişkili dinî, ahlâkî ve meslekî dayanışma çevrelerini ifade eder. Ahî Evran bu geleneğin tanınmış isimlerinden biridir. Meslek öğrenimi, yardımlaşma ve davranış ilkeleri birlikte ele alınır."
+        },
+        {
+          "title": "Kültürel miras ve değerlendirme",
+          "text": "Şehir hayatı ve esnaf örgütlenmesindeki etkisi zamanla değişmiştir. Ahîlik ile daha sonraki bütün lonca uygulamalarını hiçbir fark gözetmeden aynı yapı saymak yerine dönem ve bölge farklılıklarını dikkate almak gerekir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Ahîlik ve Esnaf Kültürü",
+          "url": "https://islamansiklopedisi.org.tr/ahilik"
+        }
+      ],
+      "related": [
+        "anadolu-selcuklulari",
+        "osmanlilar",
+        "vakif"
+      ]
+    }
+  ],
+  "members": [
+    "selcuklular",
+    "osmanlilar",
+    "baburluler",
+    "memlukler",
+    "safeviler",
+    "alparslan",
+    "nizamulmulk",
+    "fatih",
+    "ekber",
+    "malazgirt",
+    "istanbul-1453",
+    "aynicalut",
+    "medrese",
+    "vakif",
+    "ikta",
+    "harizmi",
+    "biruni",
+    "ibn-sina",
+    "karahanlilar",
+    "gazneliler",
+    "anadolu-selcuklulari",
+    "anadolu-beylikleri",
+    "ahmed-yesevi",
+    "yunus-emre",
+    "yusuf-has-hacib",
+    "kasgarli-mahmud",
+    "talas",
+    "ahilik"
+  ]
+}

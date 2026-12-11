@@ -1,0 +1,36 @@
+/* Zaman Çizelgesi: scoped presentation, original dates and event text retained. */
+#religious-days-page .quran-title-panel{background:#12364a url('../sermon-design/plaque.svg') center/100% 100% no-repeat;border:0;box-shadow:none;padding:1.5rem 1rem;}
+#religious-days-page .quran-title-panel::before,#religious-days-page .quran-title-panel::after{display:none;}
+#religious-days-page .quran-title-badge{display:none;}
+#religious-days-page .quran-title-line h2{color:#fff8e7;text-shadow:none;}
+#religious-days-page .rd-shell{max-width:720px;margin-inline:auto;gap:1rem;}
+#religious-days-page .rd-tabs{padding:3px;border:1px solid #b88c38;background:#fff9ed;border-radius:1rem;gap:0;}
+#religious-days-page .rd-tab{min-height:44px;border-radius:.8rem;font-family:"Playfair Display",serif;font-size:1rem;color:#12364a;}
+#religious-days-page .rd-tab.is-active{background:linear-gradient(110deg,#102d43,#174452);color:#fff8e7;box-shadow:inset 0 0 0 1px #d3ae60;}
+#religious-days-page .rd-intro{padding:1rem .65rem;text-align:center;background:transparent;border:0;border-top:1px solid #d3b577;border-bottom:1px solid #d3b577;border-radius:0;color:#12364a;}
+#religious-days-page .rd-intro::after{display:none;}
+#religious-days-page .rd-intro h3{font-family:"Playfair Display",serif;font-size:1.35rem;line-height:1.4;}
+#religious-days-page .rd-intro p{color:#58636b;font-size:.75rem;line-height:1.65;}
+#religious-days-page .rd-list{position:relative;gap:.75rem;padding-left:2.1rem;}
+#religious-days-page .rd-list::before{content:"";position:absolute;top:2.8rem;bottom:2rem;left:.9rem;width:3px;background:linear-gradient(90deg,#b7882d,#f4df9d,#b7882d);pointer-events:none;}
+#religious-days-page .rd-timeline-label{position:relative;z-index:1;margin-left:-2.1rem;padding:.55rem .65rem;border-block:1px solid #c7a15c;background:#fbf7ed;flex-wrap:wrap;color:#12364a;font-family:"Playfair Display",serif;font-size:.8rem;}
+#religious-days-page .rd-timeline-label span:last-child{color:#8c6828;font-size:.7rem;}
+#religious-days-page .rd-item{position:relative;overflow:visible;background:#fffaf0;border:1px solid #d5bf96;border-radius:.8rem;box-shadow:0 3px 10px #7650170b;}
+#religious-days-page .rd-item::before{content:"✦";position:absolute;left:-2.12rem;top:1.1rem;display:grid;place-items:center;width:1.8rem;height:1.8rem;border:2px double #c79d48;border-radius:50%;background:#12364a;color:#edcc7e;font-size:1.2rem;box-shadow:0 0 0 3px #fbf7ed;pointer-events:none;}
+#religious-days-page .rd-item.is-next{border-color:#b88a32;box-shadow:0 4px 12px #9c722018;}
+#religious-days-page .rd-item summary{grid-template-columns:2.2rem minmax(0,1fr) 1rem;gap:.5rem;padding:.8rem .6rem;min-height:72px;}
+#religious-days-page .rd-date{width:2.2rem;min-height:2.5rem;background:#f2e5c9;color:#76531a;border:1px solid #d3b577;border-radius:.5rem;}
+#religious-days-page .rd-date strong{font-family:"Playfair Display",serif;font-size:1.15rem;}
+#religious-days-page .rd-date span{font-size:.48rem;}
+#religious-days-page .rd-copy strong{font-family:"Playfair Display",serif;font-size:1.05rem;line-height:1.4;overflow-wrap:normal;}
+#religious-days-page .rd-copy span{font-size:.66rem;line-height:1.5;}
+#religious-days-page .rd-next-badge{background:#a47a2e;}
+#religious-days-page .rd-chevron{color:#a47a2e;}
+#religious-days-page .rd-body{padding:.85rem .8rem;color:#385366;background:#fffaf0;border-radius:0 0 .8rem .8rem;}
+#religious-days-page .rd-calendar-note{background:#f4ead4;color:#755b2b;}
+#religious-days-page .rd-past-group{position:relative;background:#fbf7ed;border-color:#d5bf96;}
+#religious-days-page .rd-past-group>summary{min-height:48px;font-size:.75rem;}
+#religious-days-page .rd-past-list{padding:.65rem;}
+#religious-days-page .rd-past-list .rd-item::before{display:none;}
+#religious-days-page .rd-item summary:focus-visible,#religious-days-page .rd-past-group>summary:focus-visible{outline:2px solid #b88a32;outline-offset:3px;border-radius:.7rem;}
+@media(max-width:360px){#religious-days-page .rd-item summary{grid-template-columns:1.9rem minmax(0,1fr) .8rem;gap:.4rem;padding:.7rem .45rem;}#religious-days-page .rd-date{width:1.9rem;}#religious-days-page .rd-copy strong{font-size:.95rem;}#religious-days-page .rd-copy span{font-size:.6rem;}}

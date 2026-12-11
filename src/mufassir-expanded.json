@@ -1,0 +1,1138 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "records": [
+    {
+      "id": "begavi",
+      "name": "Begavî",
+      "fullname": "Ebû Muhammed Hüseyin b. Mes‘ûd el-Begavî",
+      "monogram": "ب",
+      "life": "ö. 1122 · Horasan",
+      "period": "Hicrî V–VI. yüzyıl",
+      "approaches": [
+        "rivayet"
+      ],
+      "tags": [
+        "Rivayet tefsiri"
+      ],
+      "summary": "Hadis birikimini Meâlimü’t-tenzîl’de Kur’an yorumuyla buluşturan Şâfiî âlimi.",
+      "bio": [
+        "Horasan’ın Bağşûr yöresine nisbetle tanınır. Çocukluğu hakkında bilgiler sınırlıdır. Fıkıh, hadis ve tefsir alanlarında yetişti; Merverrûz ilim çevresinde çalıştı.",
+        "Tefsirinde önceki rivayet birikiminden yararlanır. Sa‘lebî’nin eserindeki malzemeyi seçerek aktarırken dil, kıraat ve fıkıh açıklamalarına da yer verir."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve eğitimi",
+          "text": "Horasan’ın Bağşûr yöresine nisbetle tanınır. Çocukluğu hakkında bilgiler sınırlıdır. Fıkıh, hadis ve tefsir alanlarında yetişti; Merverrûz ilim çevresinde çalıştı."
+        },
+        {
+          "title": "İlmî yaklaşımı",
+          "text": "Tefsirinde önceki rivayet birikiminden yararlanır. Sa‘lebî’nin eserindeki malzemeyi seçerek aktarırken dil, kıraat ve fıkıh açıklamalarına da yer verir."
+        }
+      ],
+      "importance": "Hadis merkezli öğretimi ve tefsiri sonraki eğitim geleneğinde etkili oldu. Eserlerinde yer alan her rivayet aynı sıhhat derecesinde değerlendirilmez.",
+      "works": [
+        {
+          "id": "begavi-1",
+          "title": "Meâlimü’t-tenzîl",
+          "type": "Tefsir",
+          "description": "Rivayet ağırlıklı Kur’an tefsiri."
+        },
+        {
+          "id": "begavi-2",
+          "title": "Şerhu’s-sünne",
+          "type": "Hadis",
+          "description": "Hadisleri fıkhî açıklamalarla ele alır."
+        },
+        {
+          "id": "begavi-3",
+          "title": "Mesâbîhu’s-sünne",
+          "type": "Hadis",
+          "description": "Konularına göre düzenlenmiş hadis seçkisi."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Begavî",
+          "url": "https://islamansiklopedisi.org.tr/begavi-ferra"
+        }
+      ]
+    },
+    {
+      "id": "nesefi",
+      "name": "Ebü’l-Berekât en-Nesefî",
+      "fullname": "Abdullah b. Ahmed en-Nesefî",
+      "monogram": "ن",
+      "life": "ö. 1310 · Mâverâünnehir",
+      "period": "Hicrî VII–VIII. yüzyıl",
+      "approaches": [
+        "dirayet",
+        "ahkam"
+      ],
+      "tags": [
+        "Dirayet",
+        "Ahkâm tefsiri"
+      ],
+      "summary": "Medârikü’t-tenzîl’in müellifi; Hanefî fıkhı ve usulünde etkili bir isim.",
+      "bio": [
+        "Nesef nisbesiyle tanınan âlim, Hanefî öğretim çevresinde yetişti. Fıkıh, usul, akaid ve tefsirde ders kitabı niteliği kazanan çalışmalar hazırladı.",
+        "Kısa ve düzenli anlatımıyla dil açıklamalarını, itikadî değerlendirmeyi ve fıkhî birikimi bir araya getirdi. Akaid metninin sahibi Ömer en-Nesefî ile karıştırılmamalıdır."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Nesef nisbesiyle tanınan âlim, Hanefî öğretim çevresinde yetişti. Fıkıh, usul, akaid ve tefsirde ders kitabı niteliği kazanan çalışmalar hazırladı."
+        },
+        {
+          "title": "Yöntemi",
+          "text": "Kısa ve düzenli anlatımıyla dil açıklamalarını, itikadî değerlendirmeyi ve fıkhî birikimi bir araya getirdi. Akaid metninin sahibi Ömer en-Nesefî ile karıştırılmamalıdır."
+        }
+      ],
+      "importance": "Eserleri klasik sonrası Hanefî eğitiminde geniş bir şerh ve hâşiye literatürüne kaynaklık etti.",
+      "works": [
+        {
+          "id": "nesefi-1",
+          "title": "Medârikü’t-tenzîl ve hakāiku’t-te’vîl",
+          "type": "Tefsir",
+          "description": "Dil ve dinî ilimleri birleştiren özlü tefsir."
+        },
+        {
+          "id": "nesefi-2",
+          "title": "Kenzü’d-dekāik",
+          "type": "Fıkıh",
+          "description": "Hanefî mezhebinin temel muhtasarlarından."
+        },
+        {
+          "id": "nesefi-3",
+          "title": "Menârü’l-envâr",
+          "type": "Usul",
+          "description": "Fıkıh usulüne giriş metni."
+        },
+        {
+          "id": "nesefi-4",
+          "title": "el-Umde",
+          "type": "Akaid",
+          "description": "İnanç esaslarını özetleyen eser."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Ebü’l-Berekât en-Nesefî",
+          "url": "https://islamansiklopedisi.org.tr/nesefi-ebul-berekat"
+        }
+      ]
+    },
+    {
+      "id": "ebussuud",
+      "name": "Ebüssuûd Efendi",
+      "fullname": "Ebüssuûd Mehmed Efendi",
+      "monogram": "م",
+      "life": "1490–1574 · Osmanlı coğrafyası",
+      "period": "Hicrî IX–X. yüzyıl",
+      "approaches": [
+        "language",
+        "ahkam"
+      ],
+      "tags": [
+        "Dil ve belâgat",
+        "Ahkâm tefsiri"
+      ],
+      "summary": "İrşâdü’l-akli’s-selîm’in müellifi, Osmanlı şeyhülislâmı ve hukukçu.",
+      "bio": [
+        "İlk eğitiminde babası etkili oldu. Müderrislik, kadılık ve kazaskerlik görevlerinden sonra şeyhülislâmlığa yükseldi. Kanûnî ve II. Selim dönemlerinde görev yaptı.",
+        "Kur’an’ın ifade inceliklerine ve âyetler arası ilişkilere önem verdi. Fetvaları, Osmanlı hukuk uygulaması ile Hanefî birikiminin ilişkisini incelemek için de kaynak niteliğindedir."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve görevleri",
+          "text": "İlk eğitiminde babası etkili oldu. Müderrislik, kadılık ve kazaskerlik görevlerinden sonra şeyhülislâmlığa yükseldi. Kanûnî ve II. Selim dönemlerinde görev yaptı."
+        },
+        {
+          "title": "Tefsir ve hukuk",
+          "text": "Kur’an’ın ifade inceliklerine ve âyetler arası ilişkilere önem verdi. Fetvaları, Osmanlı hukuk uygulaması ile Hanefî birikiminin ilişkisini incelemek için de kaynak niteliğindedir."
+        }
+      ],
+      "importance": "Tefsiri Osmanlı ilim dünyasında büyük itibar gördü; dili ve belâgatı öne çıkaran klasik geleneği sürdürdü.",
+      "works": [
+        {
+          "id": "ebussuud-1",
+          "title": "İrşâdü’l-akli’s-selîm",
+          "type": "Tefsir",
+          "description": "Kur’an’ın anlam ve anlatım inceliklerini açıklayan Arapça tefsir."
+        },
+        {
+          "id": "ebussuud-2",
+          "title": "Fetva mecmuaları",
+          "type": "Fıkıh · Derleme",
+          "description": "Fetvaları farklı derleyicilerce toplanmıştır; tek bir müellif nüshası gibi değerlendirilmez."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Ebüssuûd Efendi",
+          "url": "https://islamansiklopedisi.org.tr/ebussuud-efendi"
+        }
+      ]
+    },
+    {
+      "id": "suyuti",
+      "name": "Celâleddîn es-Süyûtî",
+      "fullname": "Abdurrahman b. Ebû Bekir es-Süyûtî",
+      "monogram": "س",
+      "life": "1445–1505 · Kahire",
+      "period": "Hicrî IX–X. yüzyıl",
+      "approaches": [
+        "rivayet",
+        "language"
+      ],
+      "tags": [
+        "Rivayet tefsiri",
+        "Dil ve belâgat"
+      ],
+      "summary": "Kur’an ilimleri, hadis ve dil alanlarında çok sayıda eser veren Mısırlı âlim.",
+      "bio": [
+        "Kahire’de doğdu. Erken yaşta babasını kaybetti; dönemin âlimlerinden tefsir, hadis, fıkıh ve dil dersleri aldı. Hayatının önemli bölümünü öğretim ve telife ayırdı.",
+        "Rivayetleri derlemeye ve Kur’an ilimlerini sınıflandırmaya önem verdi. Mahallî’nin tamamlayamadığı tefsirin kalan bölümünü yazdı; eser iki Celâleddin’e nisbetle Celâleyn diye tanındı."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve öğrenimi",
+          "text": "Kahire’de doğdu. Erken yaşta babasını kaybetti; dönemin âlimlerinden tefsir, hadis, fıkıh ve dil dersleri aldı. Hayatının önemli bölümünü öğretim ve telife ayırdı."
+        },
+        {
+          "title": "Tefsir çalışmaları",
+          "text": "Rivayetleri derlemeye ve Kur’an ilimlerini sınıflandırmaya önem verdi. Mahallî’nin tamamlayamadığı tefsirin kalan bölümünü yazdı; eser iki Celâleddin’e nisbetle Celâleyn diye tanındı."
+        }
+      ],
+      "importance": "Derlemeleri çok sayıda önceki kaynağın sonraki okuyuculara ulaşmasını sağladı. Nakledilen rivayetlerin sıhhati ayrıca değerlendirilmelidir.",
+      "works": [
+        {
+          "id": "suyuti-1",
+          "title": "ed-Dürrü’l-mensûr",
+          "type": "Tefsir",
+          "description": "Rivayet malzemesini bir araya getirir."
+        },
+        {
+          "id": "suyuti-2",
+          "title": "el-İtkān fî ulûmi’l-Kur’ân",
+          "type": "Kur’an ilimleri",
+          "description": "Kur’an ilimlerinin kapsamlı tasnifi."
+        },
+        {
+          "id": "suyuti-3",
+          "title": "Tefsîrü’l-Celâleyn",
+          "type": "Ortak tefsir",
+          "description": "Mahallî’nin başladığı eserin tamamlanması."
+        },
+        {
+          "id": "suyuti-4",
+          "title": "Tedrîbü’r-râvî",
+          "type": "Hadis usulü",
+          "description": "Hadis usulü üzerine şerh."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Celâleddîn es-Süyûtî",
+          "url": "https://islamansiklopedisi.org.tr/suyuti"
+        }
+      ]
+    },
+    {
+      "id": "mahalli",
+      "name": "Celâleddîn el-Mahallî",
+      "fullname": "Muhammed b. Ahmed el-Mahallî",
+      "monogram": "م",
+      "life": "1389–1459 · Kahire",
+      "period": "Hicrî VIII–IX. yüzyıl",
+      "approaches": [
+        "dirayet",
+        "language"
+      ],
+      "tags": [
+        "Dirayet",
+        "Dil ve belâgat"
+      ],
+      "summary": "Celâleyn tefsirini başlatan Şâfiî fakihi ve müfessir.",
+      "bio": [
+        "Kahire’de yetişti; farklı ilim çevrelerinden fıkıh, kelâm ve dil dersleri aldı. Ticaretle geçimini sağlarken medreselerde ders verdi.",
+        "Özlü anlatımıyla tanınır. Tefsirini tamamlayamadan vefat etti; eksik kısmı Süyûtî yazdı. Bu yüzden Celâleyn yalnız bir müellifin eseri değildir."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Kahire’de yetişti; farklı ilim çevrelerinden fıkıh, kelâm ve dil dersleri aldı. Ticaretle geçimini sağlarken medreselerde ders verdi."
+        },
+        {
+          "title": "Yazım tarzı",
+          "text": "Özlü anlatımıyla tanınır. Tefsirini tamamlayamadan vefat etti; eksik kısmı Süyûtî yazdı. Bu yüzden Celâleyn yalnız bir müellifin eseri değildir."
+        }
+      ],
+      "importance": "Tefsir ve usul şerhleri medrese öğretiminde uzun süre okundu.",
+      "works": [
+        {
+          "id": "mahalli-1",
+          "title": "Tefsîrü’l-Celâleyn",
+          "type": "Ortak tefsir",
+          "description": "Mahallî’nin yazdığı bölüm Süyûtî tarafından tamamlanmıştır."
+        },
+        {
+          "id": "mahalli-2",
+          "title": "Şerhu Cem‘i’l-cevâmi‘",
+          "type": "Usul",
+          "description": "Sübkî’nin fıkıh usulü metninin şerhi."
+        },
+        {
+          "id": "mahalli-3",
+          "title": "Şerhu’l-Varakāt",
+          "type": "Usul",
+          "description": "Cüveynî’nin usul risâlesini açıklar."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Celâleddîn el-Mahallî",
+          "url": "https://islamansiklopedisi.org.tr/mahalli"
+        }
+      ]
+    },
+    {
+      "id": "ibn-atiyye",
+      "name": "İbn Atıyye el-Endelüsî",
+      "fullname": "Abdülhak b. Gālib el-Endelüsî",
+      "monogram": "ع",
+      "life": "ö. 1147 · Gırnata ve Meriye",
+      "period": "Hicrî V–VI. yüzyıl",
+      "approaches": [
+        "dirayet",
+        "language"
+      ],
+      "tags": [
+        "Dirayet",
+        "Dil ve belâgat"
+      ],
+      "summary": "el-Muharrerü’l-vecîz ile tanınan Endülüslü müfessir ve kadı.",
+      "bio": [
+        "Gırnata’nın ilim ortamında yetişti; babasından ve başka hocalardan ders aldı. Kadılık görevi de yürüttü.",
+        "Rivayetleri eleştirel biçimde değerlendirir; kıraat ve dil tahlillerine önem verir. Ahkâm yorumlarında Mâlikî birikimini kullanırken farklı görüşleri de karşılaştırır."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Gırnata’nın ilim ortamında yetişti; babasından ve başka hocalardan ders aldı. Kadılık görevi de yürüttü."
+        },
+        {
+          "title": "Tefsir yöntemi",
+          "text": "Rivayetleri eleştirel biçimde değerlendirir; kıraat ve dil tahlillerine önem verir. Ahkâm yorumlarında Mâlikî birikimini kullanırken farklı görüşleri de karşılaştırır."
+        }
+      ],
+      "importance": "Endülüs tefsir geleneğinin önemli kaynaklarından biri oldu; sonraki müfessirler dil ve rivayet değerlendirmelerinden yararlandı.",
+      "works": [
+        {
+          "id": "ibn-atiyye-1",
+          "title": "el-Muharrerü’l-vecîz",
+          "type": "Tefsir",
+          "description": "Rivayet ve dirayeti birleştiren kapsamlı tefsir."
+        },
+        {
+          "id": "ibn-atiyye-2",
+          "title": "el-Fihrist",
+          "type": "İlmî biyografi",
+          "description": "Hocaları ve onlardan aldığı ilmî birikime dair kayıtlar."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · İbn Atıyye el-Endelüsî",
+          "url": "https://islamansiklopedisi.org.tr/ibn-atiyye-el-endelusi"
+        }
+      ]
+    },
+    {
+      "id": "vahidi",
+      "name": "Vâhidî",
+      "fullname": "Ali b. Ahmed en-Nîsâbûrî",
+      "monogram": "و",
+      "life": "ö. 1076 · Nîşâbur",
+      "period": "Hicrî V. yüzyıl",
+      "approaches": [
+        "rivayet",
+        "language"
+      ],
+      "tags": [
+        "Rivayet tefsiri",
+        "Dil ve belâgat"
+      ],
+      "summary": "Nüzûl sebepleri ve farklı hacimlerdeki tefsirleriyle tanınan âlim.",
+      "bio": [
+        "Nîşâbur’da yetişti. Hadis, kıraat ve Arap dili öğrenimi gördü; tefsirde Sa‘lebî’nin öğrencisi oldu.",
+        "Dil açıklamalarıyla rivayetleri birlikte kullandı. Kapsamı farklı üç tefsir hazırlaması, farklı okuyucu ihtiyaçlarına cevap verme çabasını gösterir."
+      ],
+      "biographySections": [
+        {
+          "title": "Eğitimi",
+          "text": "Nîşâbur’da yetişti. Hadis, kıraat ve Arap dili öğrenimi gördü; tefsirde Sa‘lebî’nin öğrencisi oldu."
+        },
+        {
+          "title": "Çalışmaları",
+          "text": "Dil açıklamalarıyla rivayetleri birlikte kullandı. Kapsamı farklı üç tefsir hazırlaması, farklı okuyucu ihtiyaçlarına cevap verme çabasını gösterir."
+        }
+      ],
+      "importance": "Esbâb-ı nüzûl literatürünün tanınmış temsilcilerindendir. Eserdeki rivayetler, âyetin anlamını tek bir olaya indirgemeden ve sıhhatleri gözetilerek okunur.",
+      "works": [
+        {
+          "id": "vahidi-1",
+          "title": "Esbâbü’n-nüzûl",
+          "type": "Kur’an ilimleri",
+          "description": "Âyetlerin inişiyle ilişkilendirilen rivayetler."
+        },
+        {
+          "id": "vahidi-2",
+          "title": "el-Basît",
+          "type": "Tefsir",
+          "description": "Geniş açıklamalı tefsir."
+        },
+        {
+          "id": "vahidi-3",
+          "title": "el-Vasît",
+          "type": "Tefsir",
+          "description": "Orta hacimli tefsir."
+        },
+        {
+          "id": "vahidi-4",
+          "title": "el-Vecîz",
+          "type": "Tefsir",
+          "description": "Kısa açıklamalı tefsir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Vâhidî",
+          "url": "https://islamansiklopedisi.org.tr/vahidi--mufessir"
+        }
+      ]
+    },
+    {
+      "id": "salebi",
+      "name": "Sa‘lebî",
+      "fullname": "Ahmed b. Muhammed es-Sa‘lebî",
+      "monogram": "ث",
+      "life": "ö. 1035 · Nîşâbur",
+      "period": "Hicrî IV–V. yüzyıl",
+      "approaches": [
+        "rivayet"
+      ],
+      "tags": [
+        "Rivayet tefsiri"
+      ],
+      "summary": "Nîşâbur tefsir çevresinin önemli isimlerinden, Vâhidî’nin hocası.",
+      "bio": [
+        "Doğum tarihi kesin değildir. Nîşâbur’da tefsir, kıraat ve dil alanlarında çalıştı; sonraki müfessirleri etkileyen geniş bir rivayet birikimi topladı.",
+        "Kur’an kıssalarına, kıraate ve dil açıklamalarına yer verir. Eserlerindeki bazı rivayetler ve İsrâiliyat malzemesi sonraki âlimlerin eleştirisine konu olmuştur."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Doğum tarihi kesin değildir. Nîşâbur’da tefsir, kıraat ve dil alanlarında çalıştı; sonraki müfessirleri etkileyen geniş bir rivayet birikimi topladı."
+        },
+        {
+          "title": "Kaynak yaklaşımı",
+          "text": "Kur’an kıssalarına, kıraate ve dil açıklamalarına yer verir. Eserlerindeki bazı rivayetler ve İsrâiliyat malzemesi sonraki âlimlerin eleştirisine konu olmuştur."
+        }
+      ],
+      "importance": "Tefsir tarihi bakımından etkili bir kaynaktır; anlatılarının tamamı sahih hadis veya doğrudan Kur’an bilgisi sayılmaz.",
+      "works": [
+        {
+          "id": "salebi-1",
+          "title": "el-Keşf ve’l-beyân",
+          "type": "Tefsir",
+          "description": "Rivayet ve açıklamaları birleştiren tefsir."
+        },
+        {
+          "id": "salebi-2",
+          "title": "Arâisü’l-mecâlis",
+          "type": "Kıssalar",
+          "description": "Peygamber kıssaları derlemesi; rivayetlerin kaynak ve sıhhat ayrımı gerekir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Sa‘lebî",
+          "url": "https://islamansiklopedisi.org.tr/salebi"
+        }
+      ]
+    },
+    {
+      "id": "maverdi",
+      "name": "Mâverdî",
+      "fullname": "Ali b. Muhammed el-Mâverdî",
+      "monogram": "م",
+      "life": "974–1058 · Basra ve Bağdat",
+      "period": "Hicrî IV–V. yüzyıl",
+      "approaches": [
+        "dirayet",
+        "ahkam"
+      ],
+      "tags": [
+        "Dirayet",
+        "Ahkâm tefsiri"
+      ],
+      "summary": "Tefsir, fıkıh ve yönetim düşüncesini birlikte ele alan Şâfiî âlimi.",
+      "bio": [
+        "Basra’da yetişti; Bağdat ilim çevresinde çalıştı. Kadılık ve siyasî arabuluculuk görevlerinde bulundu.",
+        "Tefsirinde farklı açıklamaları düzenli biçimde sıralar. Dil, kıraat ve hukuk bilgisini Kur’an yorumuna taşır."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Basra’da yetişti; Bağdat ilim çevresinde çalıştı. Kadılık ve siyasî arabuluculuk görevlerinde bulundu."
+        },
+        {
+          "title": "Yöntemi",
+          "text": "Tefsirinde farklı açıklamaları düzenli biçimde sıralar. Dil, kıraat ve hukuk bilgisini Kur’an yorumuna taşır."
+        }
+      ],
+      "importance": "Hem tefsir birikiminin aktarılmasında hem İslâm kamu hukuku literatüründe etkili oldu.",
+      "works": [
+        {
+          "id": "maverdi-1",
+          "title": "en-Nüket ve’l-uyûn",
+          "type": "Tefsir",
+          "description": "Âyetlere dair yorumları ve görüş ayrılıklarını toplar."
+        },
+        {
+          "id": "maverdi-2",
+          "title": "el-Ahkâmü’s-sultâniyye",
+          "type": "Kamu hukuku",
+          "description": "Yönetim ve kamu görevlerini ele alır."
+        },
+        {
+          "id": "maverdi-3",
+          "title": "el-Hâvi’l-kebîr",
+          "type": "Fıkıh",
+          "description": "Geniş Şâfiî fıkıh eseri."
+        },
+        {
+          "id": "maverdi-4",
+          "title": "Edebü’d-dünyâ ve’d-dîn",
+          "type": "Ahlâk",
+          "description": "Dinî ve toplumsal hayatın ahlâkî boyutları."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Mâverdî",
+          "url": "https://islamansiklopedisi.org.tr/maverdi"
+        }
+      ]
+    },
+    {
+      "id": "cessas",
+      "name": "Cessâs",
+      "fullname": "Ebû Bekir Ahmed b. Ali er-Râzî",
+      "monogram": "ج",
+      "life": "917–981 · Rey ve Bağdat",
+      "period": "Hicrî IV. yüzyıl",
+      "approaches": [
+        "ahkam"
+      ],
+      "tags": [
+        "Ahkâm tefsiri"
+      ],
+      "summary": "Hanefî ahkâm tefsiri ve fıkıh usulünün önemli temsilcisi.",
+      "bio": [
+        "Rey’de doğdu; Bağdat’ta Hanefî fıkhı öğrendi. Kerhî’nin ilmî çevresinde yetişti ve öğretim faaliyetini sürdürdü.",
+        "Hüküm içeren âyetleri fıkıh usulüyle inceler; delilleri ve mezhepler arasındaki görüş ayrılıklarını tartışır. Devlet görevlerinden uzak durmayı tercih etti."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Rey’de doğdu; Bağdat’ta Hanefî fıkhı öğrendi. Kerhî’nin ilmî çevresinde yetişti ve öğretim faaliyetini sürdürdü."
+        },
+        {
+          "title": "Yöntemi",
+          "text": "Hüküm içeren âyetleri fıkıh usulüyle inceler; delilleri ve mezhepler arasındaki görüş ayrılıklarını tartışır. Devlet görevlerinden uzak durmayı tercih etti."
+        }
+      ],
+      "importance": "Kur’an yorumuyla hukuk yönteminin ilişkisini gösteren temel klasik kaynaklar bıraktı.",
+      "works": [
+        {
+          "id": "cessas-1",
+          "title": "Ahkâmü’l-Kur’ân",
+          "type": "Tefsir",
+          "description": "Hüküm âyetlerinin Hanefî yaklaşımıyla açıklanması."
+        },
+        {
+          "id": "cessas-2",
+          "title": "el-Fusûl fi’l-usûl",
+          "type": "Usul",
+          "description": "Usûlü’l-fıkh adıyla da bilinen yöntem eseri."
+        },
+        {
+          "id": "cessas-3",
+          "title": "Muhtasaru İhtilâfi’l-fukahâ",
+          "type": "Fıkıh",
+          "description": "Tahâvî’nin ihtilâflara dair eserinin özeti."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Cessâs",
+          "url": "https://islamansiklopedisi.org.tr/cessas"
+        }
+      ]
+    },
+    {
+      "id": "ibnul-arabi",
+      "name": "Ebû Bekir İbnü’l-Arabî",
+      "fullname": "Muhammed b. Abdullah el-Meâfirî",
+      "monogram": "ع",
+      "life": "1076–1148 · Endülüs ve Mağrib",
+      "period": "Hicrî V–VI. yüzyıl",
+      "approaches": [
+        "ahkam"
+      ],
+      "tags": [
+        "Ahkâm tefsiri"
+      ],
+      "summary": "Ahkâmü’l-Kur’ân’ın Mâlikî müellifi; Muhyiddin İbnü’l-Arabî’den farklı kişidir.",
+      "bio": [
+        "İşbîliye’de yetişti. Babasıyla Doğu’ya giderek farklı ilim merkezlerinde öğrenim gördü; Gazzâlî’den de yararlandı. Endülüs’e dönünce ders verdi ve kadılık yaptı.",
+        "Âyetlerin fıkhî yönünü rivayet ve mezhep görüşleriyle değerlendirir. Hadis şerhi ve Kur’an yorum yöntemi üzerine de çalıştı."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve yolculuğu",
+          "text": "İşbîliye’de yetişti. Babasıyla Doğu’ya giderek farklı ilim merkezlerinde öğrenim gördü; Gazzâlî’den de yararlandı. Endülüs’e dönünce ders verdi ve kadılık yaptı."
+        },
+        {
+          "title": "İlmî yaklaşımı",
+          "text": "Âyetlerin fıkhî yönünü rivayet ve mezhep görüşleriyle değerlendirir. Hadis şerhi ve Kur’an yorum yöntemi üzerine de çalıştı."
+        }
+      ],
+      "importance": "Mâlikî ahkâm tefsirinin başlıca temsilcilerindendir; farklı coğrafyaların ilmî birikimi arasında köprü kurdu.",
+      "works": [
+        {
+          "id": "ibnul-arabi-1",
+          "title": "Ahkâmü’l-Kur’ân",
+          "type": "Tefsir",
+          "description": "Hüküm âyetlerini açıklayan eser."
+        },
+        {
+          "id": "ibnul-arabi-2",
+          "title": "Ârizatü’l-ahvezî",
+          "type": "Hadis şerhi",
+          "description": "Tirmizî’nin hadis kitabının şerhi."
+        },
+        {
+          "id": "ibnul-arabi-3",
+          "title": "Kānûnü’t-te’vîl",
+          "type": "Tefsir yöntemi",
+          "description": "Yorum ilkeleri ve ilmî tecrübeler üzerine çalışma."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Ebû Bekir İbnü’l-Arabî",
+          "url": "https://islamansiklopedisi.org.tr/ibnul-arabi-ebu-bekir"
+        }
+      ]
+    },
+    {
+      "id": "ibn-asur",
+      "name": "Muhammed Tâhir İbn Âşûr",
+      "fullname": "Muhammed et-Tâhir İbn Âşûr",
+      "monogram": "ط",
+      "life": "1879–1973 · Tunus",
+      "period": "Hicrî XIII–XIV. yüzyıl",
+      "approaches": [
+        "modern",
+        "language"
+      ],
+      "tags": [
+        "Yakın dönem",
+        "Dil ve belâgat"
+      ],
+      "summary": "et-Tahrîr ve’t-tenvîr’in müellifi; dil, hukuk ve eğitim reformuyla ilgilendi.",
+      "bio": [
+        "Tunus’ta doğdu; Zeytûne’de öğrenim gördü ve öğretim yaptı. Kadılık, müftülük ve üniversite yönetimi görevlerinde bulundu.",
+        "Kur’an’ın dil ve belâgat özelliklerini, sûre bütünlüğünü ve dinin amaçlarını birlikte değerlendirdi. Eğitim programlarını geliştirmeye çalıştı."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve eğitimi",
+          "text": "Tunus’ta doğdu; Zeytûne’de öğrenim gördü ve öğretim yaptı. Kadılık, müftülük ve üniversite yönetimi görevlerinde bulundu."
+        },
+        {
+          "title": "Tefsir yaklaşımı",
+          "text": "Kur’an’ın dil ve belâgat özelliklerini, sûre bütünlüğünü ve dinin amaçlarını birlikte değerlendirdi. Eğitim programlarını geliştirmeye çalıştı."
+        }
+      ],
+      "importance": "Modern dönemde klasik dil birikimini makāsıd düşüncesiyle buluşturan önemli bir isimdir. Aynı adlı, 1868’de vefat eden dedesinden farklıdır.",
+      "works": [
+        {
+          "id": "ibn-asur-1",
+          "title": "et-Tahrîr ve’t-tenvîr",
+          "type": "Tefsir",
+          "description": "Dil, belâgat ve anlam ilişkilerini işleyen kapsamlı tefsir."
+        },
+        {
+          "id": "ibn-asur-2",
+          "title": "Makāsıdü’ş-şerîati’l-İslâmiyye",
+          "type": "Hukuk düşüncesi",
+          "description": "Dinî hükümlerin amaçlarına dair çalışma."
+        },
+        {
+          "id": "ibn-asur-3",
+          "title": "Eleyse’s-subhu bi-karîb",
+          "type": "Eğitim",
+          "description": "Eğitim ve ıslah meselelerini tartışır."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Muhammed Tâhir İbn Âşûr",
+          "url": "https://islamansiklopedisi.org.tr/ibn-asur-muhammed-tahir--1973"
+        }
+      ]
+    },
+    {
+      "id": "resid-riza",
+      "name": "Reşîd Rızâ",
+      "fullname": "Muhammed Reşîd Rızâ",
+      "monogram": "ر",
+      "life": "1865–1935 · Trablusşam ve Kahire",
+      "period": "Hicrî XIII–XIV. yüzyıl",
+      "approaches": [
+        "modern"
+      ],
+      "tags": [
+        "Yakın dönem"
+      ],
+      "summary": "el-Menâr dergisi ve tefsiriyle tanınan ıslahatçı âlim.",
+      "bio": [
+        "Trablusşam çevresinde yetişti; Kahire’ye giderek Muhammed Abduh’un çevresine katıldı. Yayıncılık ve eğitim faaliyetleri yürüttü.",
+        "Abduh’un derslerini yayımladı ve onun vefatından sonra tefsiri sürdürdü. Tefsîrü’l-Menâr, Yûsuf sûresinin 52. âyetine kadar gelir; tamamlanmış bir Kur’an tefsiri değildir."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Trablusşam çevresinde yetişti; Kahire’ye giderek Muhammed Abduh’un çevresine katıldı. Yayıncılık ve eğitim faaliyetleri yürüttü."
+        },
+        {
+          "title": "Tefsirin oluşumu",
+          "text": "Abduh’un derslerini yayımladı ve onun vefatından sonra tefsiri sürdürdü. Tefsîrü’l-Menâr, Yûsuf sûresinin 52. âyetine kadar gelir; tamamlanmış bir Kur’an tefsiri değildir."
+        }
+      ],
+      "importance": "Yakın dönem Kur’an yorumunda toplumsal meseleleri ve ıslah arayışını öne çıkardı.",
+      "works": [
+        {
+          "id": "resid-riza-1",
+          "title": "Tefsîrü’l-Menâr",
+          "type": "Tefsir · Ortak birikim",
+          "description": "Abduh’un dersleri ve Rızâ’nın devamından oluşur."
+        },
+        {
+          "id": "resid-riza-2",
+          "title": "el-Vahyü’l-Muhammedî",
+          "type": "Nübüvvet",
+          "description": "Vahiy ve peygamberlik üzerine çalışma."
+        },
+        {
+          "id": "resid-riza-3",
+          "title": "Fetâvâ",
+          "type": "Derleme",
+          "description": "Dergide yayımlanan cevapların sonradan toplanması."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Reşîd Rızâ",
+          "url": "https://islamansiklopedisi.org.tr/resid-riza"
+        }
+      ]
+    },
+    {
+      "id": "seyyid-kutub",
+      "name": "Seyyid Kutub",
+      "fullname": "Seyyid Kutub İbrâhim Hüseyin",
+      "monogram": "ق",
+      "life": "1906–1966 · Mısır",
+      "period": "Hicrî XIV. yüzyıl",
+      "approaches": [
+        "modern"
+      ],
+      "tags": [
+        "Yakın dönem"
+      ],
+      "summary": "Fî Zılâli’l-Kur’ân ile tanınan yazar ve Kur’an yorumcusu.",
+      "bio": [
+        "Mısır’da doğdu; öğretmenlik ve edebiyat çalışmaları yaptı. Daha sonra dinî ve siyasî düşünceye yöneldi. Hapis dönemleri yaşadı; 1966’da idam edildi.",
+        "Kur’an’ın tasvir gücünü ve okuyucu üzerindeki etkisini öne çıkarır. Edebî tahlilleriyle toplumsal-siyasî yorumları birlikte değerlendirilmelidir."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Mısır’da doğdu; öğretmenlik ve edebiyat çalışmaları yaptı. Daha sonra dinî ve siyasî düşünceye yöneldi. Hapis dönemleri yaşadı; 1966’da idam edildi."
+        },
+        {
+          "title": "Yorum yaklaşımı",
+          "text": "Kur’an’ın tasvir gücünü ve okuyucu üzerindeki etkisini öne çıkarır. Edebî tahlilleriyle toplumsal-siyasî yorumları birlikte değerlendirilmelidir."
+        }
+      ],
+      "importance": "Modern Kur’an yorumunda etkili oldu. Siyasî görüşleri ve bunların farklı hareketlerce yorumlanışı tartışmalıdır; tek başına ortak İslâm görüşü olarak sunulmaz.",
+      "works": [
+        {
+          "id": "seyyid-kutub-1",
+          "title": "Fî Zılâli’l-Kur’ân",
+          "type": "Tefsir",
+          "description": "Edebî ve toplumsal yorum ağırlıklı eser."
+        },
+        {
+          "id": "seyyid-kutub-2",
+          "title": "et-Tasvîrü’l-fennî fi’l-Kur’ân",
+          "type": "Kur’an incelemesi",
+          "description": "Kur’an anlatımındaki tasvirleri inceler."
+        },
+        {
+          "id": "seyyid-kutub-3",
+          "title": "Meşâhidü’l-kıyâme fi’l-Kur’ân",
+          "type": "Kur’an incelemesi",
+          "description": "Kur’an’daki âhiret sahnelerine odaklanır."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Seyyid Kutub",
+          "url": "https://islamansiklopedisi.org.tr/seyyid-kutub"
+        }
+      ]
+    },
+    {
+      "id": "imam-ebu-hanife",
+      "name": "İmâm-ı Âzam Ebû Hanîfe",
+      "fullname": "Nu‘mân b. Sâbit",
+      "monogram": "ن",
+      "life": "699–767 · Kûfe ve Bağdat",
+      "period": "Hicrî I–II. yüzyıl",
+      "approaches": [
+        "imams"
+      ],
+      "tags": [
+        "Mezhep imamı"
+      ],
+      "summary": "Hanefî fıkıh geleneğinin öncü imamı; Kûfe ilim halkasının önemli temsilcisi.",
+      "bio": [
+        "Kûfe’de doğdu. Ticaretle uğraşırken dinî ilimlere yöneldi; özellikle Hammâd b. Ebû Süleyman’ın ders halkasında yetişti. Irak’ın farklı görüşleri buluşturan ortamı öğreniminde etkili oldu.",
+        "Hocasından sonra ders halkasını sürdürdü. Meseleleri öğrencileriyle müzakere ederek ele aldı. Siyasî görev tekliflerini reddetmesi baskı görmesine yol açtı. Bağdat’ta vefat etti; son günlerine ilişkin rivayetler farklıdır.",
+        "Hammâd temel hocasıdır. Ebû Yûsuf, Muhammed b. Hasan eş-Şeybânî ve Züfer, fıkhî görüşlerin aktarılması ve geliştirilmesinde belirleyici öğrenciler arasındadır.",
+        "Hanefî gelenek Kur’an, sünnet ve sahâbe birikimini esas alır; kıyas ve istihsanı belirli usul çerçevesinde kullanır. Re’y, kaynaklardan bağımsız kişisel tercih anlamına gelmez. Sonraki usul kitapları bu yöntemi sistemleştirmiştir.",
+        "Hanefîlik yalnız imamın sözlerinden oluşmaz. Öğrencilerin eserleri, sonraki fakihlerin açıklamaları ve farklı bölgelerdeki hukuk pratiğiyle gelişmiştir. Irak’tan Orta Asya’ya, Anadolu’ya ve başka coğrafyalara yayılmıştır.",
+        "Fıkhî mirasının büyük kısmı öğrencilerin kitaplarında korunur. Şeybânî’nin zâhirü’r-rivâye eserleri bu aktarımın temelidir; bunlar Ebû Hanîfe’nin bizzat yazdığı kitaplar olarak gösterilmemelidir."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve çevresi",
+          "text": "Kûfe’de doğdu. Ticaretle uğraşırken dinî ilimlere yöneldi; özellikle Hammâd b. Ebû Süleyman’ın ders halkasında yetişti. Irak’ın farklı görüşleri buluşturan ortamı öğreniminde etkili oldu."
+        },
+        {
+          "title": "Öğretimi ve şahsiyeti",
+          "text": "Hocasından sonra ders halkasını sürdürdü. Meseleleri öğrencileriyle müzakere ederek ele aldı. Siyasî görev tekliflerini reddetmesi baskı görmesine yol açtı. Bağdat’ta vefat etti; son günlerine ilişkin rivayetler farklıdır."
+        },
+        {
+          "title": "Hocaları ve öğrencileri",
+          "text": "Hammâd temel hocasıdır. Ebû Yûsuf, Muhammed b. Hasan eş-Şeybânî ve Züfer, fıkhî görüşlerin aktarılması ve geliştirilmesinde belirleyici öğrenciler arasındadır."
+        },
+        {
+          "title": "Hüküm çıkarma yaklaşımı",
+          "text": "Hanefî gelenek Kur’an, sünnet ve sahâbe birikimini esas alır; kıyas ve istihsanı belirli usul çerçevesinde kullanır. Re’y, kaynaklardan bağımsız kişisel tercih anlamına gelmez. Sonraki usul kitapları bu yöntemi sistemleştirmiştir."
+        },
+        {
+          "title": "Mezhebin oluşumu",
+          "text": "Hanefîlik yalnız imamın sözlerinden oluşmaz. Öğrencilerin eserleri, sonraki fakihlerin açıklamaları ve farklı bölgelerdeki hukuk pratiğiyle gelişmiştir. Irak’tan Orta Asya’ya, Anadolu’ya ve başka coğrafyalara yayılmıştır."
+        },
+        {
+          "title": "Eserlerin aktarımı",
+          "text": "Fıkhî mirasının büyük kısmı öğrencilerin kitaplarında korunur. Şeybânî’nin zâhirü’r-rivâye eserleri bu aktarımın temelidir; bunlar Ebû Hanîfe’nin bizzat yazdığı kitaplar olarak gösterilmemelidir."
+        }
+      ],
+      "importance": "İctihadı tartışma, delillendirme ve öğretim yoluyla geliştiren Hanefî geleneğin merkezindedir.",
+      "works": [
+        {
+          "id": "imam-ebu-hanife-1",
+          "title": "el-Fıkhü’l-ekber",
+          "type": "Akaid · Nisbet edilen",
+          "description": "Ebû Hanîfe’ye nisbet edilir; rivayetleri ve metin tarihi hakkında tartışmalar vardır."
+        },
+        {
+          "id": "imam-ebu-hanife-2",
+          "title": "el-Âlim ve’l-müteallim",
+          "type": "Akaid · Rivayet",
+          "description": "Öğretici diyalog biçiminde aktarılan metin."
+        },
+        {
+          "id": "imam-ebu-hanife-3",
+          "title": "Ebû Hanîfe müsnedleri",
+          "type": "Hadis · Derleme",
+          "description": "Ondan nakledilen rivayetlerin daha sonra derlenmesi; tek bir telif kitap değildir."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · İmâm-ı Âzam Ebû Hanîfe",
+          "url": "https://islamansiklopedisi.org.tr/ebu-hanife"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Hanefî mezhebi",
+          "url": "https://islamansiklopedisi.org.tr/hanefi-mezhebi"
+        }
+      ]
+    },
+    {
+      "id": "imam-malik",
+      "name": "İmam Mâlik",
+      "fullname": "Mâlik b. Enes",
+      "monogram": "م",
+      "life": "ö. 795 · Medine",
+      "period": "Hicrî I–II. yüzyıl",
+      "approaches": [
+        "imams"
+      ],
+      "tags": [
+        "Mezhep imamı"
+      ],
+      "summary": "Mâlikî mezhebinin öncü imamı; Medine hadis ve fıkıh birikiminin temsilcisi.",
+      "bio": [
+        "Medine’de yetişti; doğum yılı hakkında farklı rivayetler vardır. Öğrenimini ve uzun öğretim hayatını büyük ölçüde burada sürdürdü. 179/795 yılında Medine’de vefat etti.",
+        "Nâfi‘, İbn Şihâb ez-Zührî ve Rebîatürre’y gibi hocalardan yararlandı. Hadis rivayeti ile fıkhî değerlendirmeyi aynı öğrenim çevresinde birleştirdi.",
+        "Farklı bölgelerden öğrenciler Medine’ye gelerek derslerine katıldı. Şâfiî, İbnü’l-Kāsım ve İbn Vehb bu ilmî mirası aktaran önemli isimlerdendir.",
+        "Kur’an ve sünnetle birlikte Medine’de aktarılan uygulamaya önem verdi. Mezhep geleneğinde kıyas, maslahat ve zarara götüren yolların değerlendirilmesi de yer buldu. Medine ameli, her yerel alışkanlığın otomatik delil olması demek değildir.",
+        "Öğrencilerinin aktarımları Mısır, Kayrevan, Mağrib ve Endülüs’te farklı ilmî çevreler oluşturdu. Mâlikîlik, bu çevrelerin yorumları ve kitaplarıyla kurumsallaştı; imamın dönemi ile sonraki mezhep literatürü birbirinden ayrılmalıdır.",
+        "el-Muvatta’, hadisler yanında sahâbe ve tâbiîn görüşlerini ve fıkhî değerlendirmeleri içerir. Birden fazla öğrenci rivayeti bulunması, nüshalar arasındaki tertip ve içerik farklarının anlaşılmasını sağlar."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı",
+          "text": "Medine’de yetişti; doğum yılı hakkında farklı rivayetler vardır. Öğrenimini ve uzun öğretim hayatını büyük ölçüde burada sürdürdü. 179/795 yılında Medine’de vefat etti."
+        },
+        {
+          "title": "Hocaları ve eğitimi",
+          "text": "Nâfi‘, İbn Şihâb ez-Zührî ve Rebîatürre’y gibi hocalardan yararlandı. Hadis rivayeti ile fıkhî değerlendirmeyi aynı öğrenim çevresinde birleştirdi."
+        },
+        {
+          "title": "Öğretim halkası",
+          "text": "Farklı bölgelerden öğrenciler Medine’ye gelerek derslerine katıldı. Şâfiî, İbnü’l-Kāsım ve İbn Vehb bu ilmî mirası aktaran önemli isimlerdendir."
+        },
+        {
+          "title": "Yöntemi",
+          "text": "Kur’an ve sünnetle birlikte Medine’de aktarılan uygulamaya önem verdi. Mezhep geleneğinde kıyas, maslahat ve zarara götüren yolların değerlendirilmesi de yer buldu. Medine ameli, her yerel alışkanlığın otomatik delil olması demek değildir."
+        },
+        {
+          "title": "Mezhebin gelişimi",
+          "text": "Öğrencilerinin aktarımları Mısır, Kayrevan, Mağrib ve Endülüs’te farklı ilmî çevreler oluşturdu. Mâlikîlik, bu çevrelerin yorumları ve kitaplarıyla kurumsallaştı; imamın dönemi ile sonraki mezhep literatürü birbirinden ayrılmalıdır."
+        },
+        {
+          "title": "Kitap ve rivayet",
+          "text": "el-Muvatta’, hadisler yanında sahâbe ve tâbiîn görüşlerini ve fıkhî değerlendirmeleri içerir. Birden fazla öğrenci rivayeti bulunması, nüshalar arasındaki tertip ve içerik farklarının anlaşılmasını sağlar."
+        }
+      ],
+      "importance": "Medine birikimini geniş bir öğretim ağı üzerinden sonraki nesillere aktarmıştır.",
+      "works": [
+        {
+          "id": "imam-malik-1",
+          "title": "el-Muvatta’",
+          "type": "Hadis ve fıkıh",
+          "description": "İmam Mâlik’in başlıca eseri; farklı öğrenci rivayetleriyle ulaşmıştır."
+        },
+        {
+          "id": "imam-malik-2",
+          "title": "el-Müdevvene",
+          "type": "Mezhep mirası · Sonraki derleme",
+          "description": "Mâlik’in bizzat telifi değildir. İbnü’l-Kāsım’ın aktarımları ve Sahnûn’un derlemesiyle mezhebin temel kaynaklarından olmuştur."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · İmam Mâlik",
+          "url": "https://islamansiklopedisi.org.tr/malik-b-enes"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Mâlikî mezhebi",
+          "url": "https://islamansiklopedisi.org.tr/maliki-mezhebi"
+        }
+      ]
+    },
+    {
+      "id": "imam-safii",
+      "name": "İmam Şâfiî",
+      "fullname": "Muhammed b. İdrîs eş-Şâfiî",
+      "monogram": "ش",
+      "life": "767–820 · Hicaz, Irak ve Mısır",
+      "period": "Hicrî II–III. yüzyıl",
+      "approaches": [
+        "imams"
+      ],
+      "tags": [
+        "Mezhep imamı"
+      ],
+      "summary": "Şâfiî mezhebinin imamı; er-Risâle ile fıkıh usulü tarihinde belirgin bir yere sahiptir.",
+      "bio": [
+        "Gazze’de doğdu, Mekke’de yetişti. Arap dili ve şiiriyle ilgilendi. Medine’de İmam Mâlik’ten, Irak’ta Muhammed b. Hasan eş-Şeybânî’den yararlanarak farklı fıkıh çevrelerini tanıdı.",
+        "Hicaz ve Irak’taki çalışmalarından sonra Mısır’a yerleşti. Hayatının son dönemini ders ve telifle geçirdi; 204/820 yılında burada vefat etti.",
+        "Müzenî, Büveytî ve Rebî‘ b. Süleyman el-Murâdî, Mısır dönemindeki birikimini aktardı. Ahmed b. Hanbel de ondan yararlanan isimler arasındadır.",
+        "Kur’an ile sünnetin ilişkisini, haberlerin delil oluşunu, icmâ ve kıyası sistemli biçimde tartıştı. Dilin delâletini önemser. İstihsan eleştirisi, delilsiz hüküm vermeye karşı yöntem arayışının bir parçasıdır.",
+        "Irak dönemindeki görüşler kavl-i kadîm, Mısır dönemindekiler kavl-i cedîd diye anılır. Bu ayrım iki ayrı dinî kaynak değil, âlimin delilleri yeniden değerlendirdiği ilmî gelişim sürecidir.",
+        "Öğrencilerin rivayetleri ve sonraki fakihlerin tercihleri mezhebin gelişimini sağladı. Mısır ve Irak çevrelerinden farklı bölgelere yayılan gelenek, şerh ve muhtasarlarla zenginleşti."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve öğrenimi",
+          "text": "Gazze’de doğdu, Mekke’de yetişti. Arap dili ve şiiriyle ilgilendi. Medine’de İmam Mâlik’ten, Irak’ta Muhammed b. Hasan eş-Şeybânî’den yararlanarak farklı fıkıh çevrelerini tanıdı."
+        },
+        {
+          "title": "İlim yolculukları",
+          "text": "Hicaz ve Irak’taki çalışmalarından sonra Mısır’a yerleşti. Hayatının son dönemini ders ve telifle geçirdi; 204/820 yılında burada vefat etti."
+        },
+        {
+          "title": "Öğrencileri",
+          "text": "Müzenî, Büveytî ve Rebî‘ b. Süleyman el-Murâdî, Mısır dönemindeki birikimini aktardı. Ahmed b. Hanbel de ondan yararlanan isimler arasındadır."
+        },
+        {
+          "title": "Usul anlayışı",
+          "text": "Kur’an ile sünnetin ilişkisini, haberlerin delil oluşunu, icmâ ve kıyası sistemli biçimde tartıştı. Dilin delâletini önemser. İstihsan eleştirisi, delilsiz hüküm vermeye karşı yöntem arayışının bir parçasıdır."
+        },
+        {
+          "title": "Eski ve yeni görüşler",
+          "text": "Irak dönemindeki görüşler kavl-i kadîm, Mısır dönemindekiler kavl-i cedîd diye anılır. Bu ayrım iki ayrı dinî kaynak değil, âlimin delilleri yeniden değerlendirdiği ilmî gelişim sürecidir."
+        },
+        {
+          "title": "Mezhep mirası",
+          "text": "Öğrencilerin rivayetleri ve sonraki fakihlerin tercihleri mezhebin gelişimini sağladı. Mısır ve Irak çevrelerinden farklı bölgelere yayılan gelenek, şerh ve muhtasarlarla zenginleşti."
+        }
+      ],
+      "importance": "Hicaz ve Irak birikimini değerlendiren yöntemi, fıkıh usulünün sistemli anlatımında etkili oldu.",
+      "works": [
+        {
+          "id": "imam-safii-1",
+          "title": "er-Risâle",
+          "type": "Fıkıh usulü",
+          "description": "Deliller ve yorum yöntemini ele alır."
+        },
+        {
+          "id": "imam-safii-2",
+          "title": "el-Üm",
+          "type": "Fıkıh",
+          "description": "Görüş ve tartışmalarının temel kaynaklarından."
+        },
+        {
+          "id": "imam-safii-3",
+          "title": "İhtilâfü’l-hadîs",
+          "type": "Hadis ve usul",
+          "description": "Görünüşte farklı rivayetlerin birlikte değerlendirilmesi."
+        },
+        {
+          "id": "imam-safii-4",
+          "title": "Ahkâmü’l-Kur’ân",
+          "type": "Sonraki derleme",
+          "description": "Günümüze ulaşan bu derlemeyi Beyhakī, Şâfiî’nin açıklamalarından oluşturmuştur."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · İmam Şâfiî",
+          "url": "https://islamansiklopedisi.org.tr/safii"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Şâfiî mezhebi",
+          "url": "https://islamansiklopedisi.org.tr/safii-mezhebi"
+        }
+      ]
+    },
+    {
+      "id": "imam-ahmed",
+      "name": "Ahmed b. Hanbel",
+      "fullname": "Ebû Abdullah Ahmed b. Muhammed b. Hanbel",
+      "monogram": "ح",
+      "life": "780–855 · Bağdat",
+      "period": "Hicrî II–III. yüzyıl",
+      "approaches": [
+        "imams"
+      ],
+      "tags": [
+        "Mezhep imamı"
+      ],
+      "summary": "Hanbelî mezhebinin imamı; hadis yolculukları ve el-Müsned’iyle tanınır.",
+      "bio": [
+        "Bağdat’ta yetişti. Hadis öğrenmek için Irak, Hicaz ve Yemen gibi merkezlere yolculuklar yaptı. Hüşeym b. Beşîr ve Abdürrezzâk es-San‘ânî’den yararlandı; Şâfiî ile ilmî ilişkisi oldu.",
+        "Kur’an’ın yaratılmışlığı görüşünün resmî baskıyla kabul ettirildiği mihne sürecinde sorgulandı ve hapsedildi. Bu tavrı sonraki biyografilerinde önemli bir yer tuttu. 241/855 yılında Bağdat’ta vefat etti.",
+        "Oğulları Abdullah ve Sâlih ile başka öğrenciler rivayetlerini ve cevaplarını kaydetti. Bu yüzden kendisine bağlanan kitaplarda derleyen veya rivayet eden kişinin rolü önemlidir.",
+        "Kur’an, sünnet ve sahâbe birikimine öncelik verir. Hanbelî usulünün ayrıntıları sonraki âlimlerin çalışmalarıyla açıklığa kavuştu; mezhebi yalnızca kıyası reddeden bir anlayış gibi tanımlamak doğru değildir.",
+        "İlk birikim soru-cevap ve rivayetler halinde aktarıldı. Hallâl bu malzemeyi toplamada belirleyici oldu. Daha sonra Hırakī gibi müelliflerin metinleri ve şerhlerle Hanbelîlik sistemli bir fıkıh geleneğine dönüştü.",
+        "el-Müsned sahâbî râvilere göre düzenlenen bir hadis külliyatıdır. Bütün rivayetlerinin aynı sıhhat derecesinde olduğu varsayılmaz. Fıkhî cevapların sonraki derlemeleri de bizzat imamın yazdığı tek bir kitap sayılmaz."
+      ],
+      "biographySections": [
+        {
+          "title": "Hayatı ve öğrenimi",
+          "text": "Bağdat’ta yetişti. Hadis öğrenmek için Irak, Hicaz ve Yemen gibi merkezlere yolculuklar yaptı. Hüşeym b. Beşîr ve Abdürrezzâk es-San‘ânî’den yararlandı; Şâfiî ile ilmî ilişkisi oldu."
+        },
+        {
+          "title": "Mihne dönemi",
+          "text": "Kur’an’ın yaratılmışlığı görüşünün resmî baskıyla kabul ettirildiği mihne sürecinde sorgulandı ve hapsedildi. Bu tavrı sonraki biyografilerinde önemli bir yer tuttu. 241/855 yılında Bağdat’ta vefat etti."
+        },
+        {
+          "title": "Öğrencileri ve aktarım",
+          "text": "Oğulları Abdullah ve Sâlih ile başka öğrenciler rivayetlerini ve cevaplarını kaydetti. Bu yüzden kendisine bağlanan kitaplarda derleyen veya rivayet eden kişinin rolü önemlidir."
+        },
+        {
+          "title": "Fıkhî yaklaşımı",
+          "text": "Kur’an, sünnet ve sahâbe birikimine öncelik verir. Hanbelî usulünün ayrıntıları sonraki âlimlerin çalışmalarıyla açıklığa kavuştu; mezhebi yalnızca kıyası reddeden bir anlayış gibi tanımlamak doğru değildir."
+        },
+        {
+          "title": "Mezhebin teşekkülü",
+          "text": "İlk birikim soru-cevap ve rivayetler halinde aktarıldı. Hallâl bu malzemeyi toplamada belirleyici oldu. Daha sonra Hırakī gibi müelliflerin metinleri ve şerhlerle Hanbelîlik sistemli bir fıkıh geleneğine dönüştü."
+        },
+        {
+          "title": "Eserleri okurken",
+          "text": "el-Müsned sahâbî râvilere göre düzenlenen bir hadis külliyatıdır. Bütün rivayetlerinin aynı sıhhat derecesinde olduğu varsayılmaz. Fıkhî cevapların sonraki derlemeleri de bizzat imamın yazdığı tek bir kitap sayılmaz."
+        }
+      ],
+      "importance": "Hadis birikiminin korunması ve rivayet merkezli fıkhın gelişmesinde etkili oldu.",
+      "works": [
+        {
+          "id": "imam-ahmed-1",
+          "title": "el-Müsned",
+          "type": "Hadis",
+          "description": "Öğrenci aktarımı ve ilâvelerle günümüze gelen büyük külliyat."
+        },
+        {
+          "id": "imam-ahmed-2",
+          "title": "Kitâbü’z-Zühd",
+          "type": "Hadis · Rivayet",
+          "description": "Zühd ve ahlâk rivayetleri; oğlu Abdullah’ın aktarımıyla."
+        },
+        {
+          "id": "imam-ahmed-3",
+          "title": "el-İlel ve ma‘rifetü’r-ricâl",
+          "type": "Hadis tenkidi",
+          "description": "Râviler ve rivayet kusurlarına dair aktarılan değerlendirmeler."
+        },
+        {
+          "id": "imam-ahmed-4",
+          "title": "Mesâil derlemeleri",
+          "type": "Fıkıh · Derleme",
+          "description": "Öğrencilerin imamın cevaplarından derlediği farklı kitaplar."
+        }
+      ],
+      "sources": [
+        {
+          "label": "TDV İslâm Ansiklopedisi · Ahmed b. Hanbel",
+          "url": "https://islamansiklopedisi.org.tr/ahmed-b-hanbel"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Hanbelî mezhebi",
+          "url": "https://islamansiklopedisi.org.tr/hanbeli-mezhebi"
+        }
+      ]
+    }
+  ]
+}

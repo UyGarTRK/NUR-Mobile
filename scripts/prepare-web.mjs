@@ -42,6 +42,7 @@ if(requirements&&!site){const silent=JSON.parse(requirements[1]).silentAudio;if(
 await cp(resolve(root,"src/quran-offline.js"),resolve(output,"quran-offline.js"));
 await cp(resolve(root,"src/widgets"),resolve(output,"widgets"),{recursive:true});
 for(const name of ["fasting.js","fasting.css"]) await cp(resolve(root,"src",name),resolve(output,name));
+await cp(resolve(root,"src/mufassir-design"),resolve(output,"mufassir-design"),{recursive:true});
 const assets=resolve(output,"assets");
 await mkdir(assets,{recursive:true});
 await cp(resolve(root,"src/mushaf"),resolve(output,"mushaf"),{recursive:true});
@@ -100,3 +101,13 @@ await cp(resolve(root,"src/dua-design"),resolve(output,"dua-design"),{recursive:
 await cp(resolve(root,"src/sermon-design"),resolve(output,"sermon-design"),{recursive:true,force:true});
 
 await cp(resolve(root,"src/qibla-design"),resolve(output,"qibla-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/esma-design"),resolve(output,"esma-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/dhikr-design"),resolve(output,"dhikr-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/hijri-design"),resolve(output,"hijri-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/religious-days-design"),resolve(output,"religious-days-design"),{recursive:true,force:true});
+
+await cp(resolve(root,"src/history-library"),resolve(output,"history-library"),{recursive:true,force:true});
