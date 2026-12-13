@@ -1,114 +1,507 @@
-/* Klasik Madalyon – the header and bottom navigation are shared with other screens. */
-.classic-home #dynamic-prayer-hero{
- min-height:calc(min(99vw,520px) + var(--safe-top));padding:calc(16px + var(--safe-top)) 6% 100px;
- text-shadow:0 1px 5px #031228;
-}
-.classic-home #dynamic-prayer-hero:after{
- background:radial-gradient(ellipse 83% 85% at 5% 26%,#021024ba 0%,#02102486 44%,transparent 84%);
-}
-.classic-home #dynamic-prayer-hero:before{
+/* Shared mobile panorama. Only the home card has a negative top margin. */
+.app-surface #dynamic-prayer-hero::before{
  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
- background:#07192d var(--scene,url(night.webp)) center top/100% 100% no-repeat;
+ background:#07192d var(--scene,url(night.webp)) center 68%/cover no-repeat;
 }
-.classic-home #hero-prayer-image{visibility:hidden}
-.classic-home #dynamic-prayer-hero[data-day-phase=dawn]{--scene:url(dawn.webp)}
-.classic-home #dynamic-prayer-hero[data-day-phase=morning]{--scene:url(morning.webp)}
-.classic-home #dynamic-prayer-hero[data-day-phase=midday]{--scene:url(midday.webp)}
-.classic-home #dynamic-prayer-hero[data-day-phase=afternoon]{--scene:url(afternoon.webp)}
-.classic-home #dynamic-prayer-hero[data-day-phase=sunset]{--scene:url(mosque.webp)}
-.classic-home #dynamic-prayer-hero[data-day-phase=night]{--scene:url(night.webp)}
-.classic-home [data-template-id=header-kicker],.classic-home #header-weather-description{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.classic-home #home-time-greeting{max-width:5em;font-size:clamp(31px,10vw,52px)!important;line-height:1.04}
-.classic-home #dynamic-prayer-hero .mt-10{margin-top:14px;max-width:74%}
-.classic-home #dynamic-prayer-hero .mt-10>.flex:before,.classic-home #date-display:before{content:"";width:18px;height:18px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd476' fill-rule='evenodd' d='M12 23Q3 14 3 10a9 9 0 1 1 18 0q0 4-9 13M8 10a4 4 0 1 0 8 0 4 4 0 1 0-8 0'/%3E%3C/svg%3E")}
-.classic-home #header-location-icon{display:none}
-.classic-home #date-display{display:flex;gap:8px;align-items:center;color:#fff9eb;font-weight:600;margin-top:6px;font-size:clamp(12px,3.6vw,16px)}
-.classic-home #date-display:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23ffda83' fill='none' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 2v6m8-6v6M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2m2 0h2'/%3E%3C/svg%3E")}
-.classic-home #header-weather{margin-top:5px}
-.classic-home #header-weather-temperature{font:700 19px 'Playfair Display',serif}
-#home-page{--ink:#081a32;--face:'Playfair Display',serif;background:linear-gradient(#fff7e5,transparent 490px)}
-#home-page #next-prayer-card{
- --seal:min(20vw,98px);width:94%;max-width:94%;margin-top:-3.65rem;padding:clamp(13px,4vw,20px);
- border:3px solid #d79733;border-radius:25px;background:radial-gradient(ellipse at top,#16334f,#031327 82%)!important;
- box-shadow:0 3px 7px #66360042,inset 0 0 0 1px #fff1b9,inset 0 0 0 4px #061b32,inset 0 0 0 5px #bd8032;color:#fff9eb;
- display:grid;grid-template-columns:var(--seal) minmax(0,1fr);column-gap:3.5%;align-items:center;row-gap:6px;
+.app-surface #hero-prayer-image{visibility:hidden}
+.app-surface #dynamic-prayer-hero[data-day-phase=dawn]{--scene:url(dawn.webp)}
+.app-surface #dynamic-prayer-hero[data-day-phase=morning]{--scene:url(morning.webp)}
+.app-surface #dynamic-prayer-hero[data-day-phase=midday]{--scene:url(midday.webp)}
+.app-surface #dynamic-prayer-hero[data-day-phase=afternoon]{--scene:url(afternoon.webp)}
+.app-surface #dynamic-prayer-hero[data-day-phase=sunset]{--scene:url(mosque.webp)}
+.app-surface #dynamic-prayer-hero[data-day-phase=night]{--scene:url(night.webp)}
+body.classic-home #dynamic-prayer-hero{--overlap:3.65rem}
+.app-surface #dynamic-prayer-hero{
+ --overlap:0px;
+ --side:5%;
+ display:flex;flex-direction:column;
+ min-height:calc(clamp(252px,77vw,400px) + var(--safe-top) + var(--overlap));
+ padding:calc(var(--safe-top) + clamp(15px,5vw,26px)) var(--side) calc(var(--overlap) + 30px);
+ background:var(--paper)!important;
+ text-shadow:0 1px 4px #03152bb3;
 }
-#home-page .next-prayer-placeholder{width:94%}
-#home-page #next-prayer-card:before{display:none}
-#home-page #next-prayer-card:after{inset:2px;border:0;background:radial-gradient(circle at 0 0,transparent 21px,#ffdc83 22px,transparent 24px) top left/50% 50% no-repeat;transform:none}
-#home-page #next-prayer-card>.flex,#home-page .next-prayer-identity{display:contents}
-#home-page #next-prayer-icon{grid-row:1/3;width:var(--seal);height:var(--seal);background:radial-gradient(#fff1bf,#112942 72%);border:2px solid #ffc963;overflow:hidden}
-#home-page #next-prayer-icon img{width:91%;height:91%}
-#home-page #next-prayer-icon[data-prayer=Dhuhr]{background:url(sun.png) center/cover}
-#home-page #next-prayer-icon[data-prayer=Dhuhr] img,#home-page [data-template-id=next-prayer-label],#home-page .current-prayer-progress-meta,#home-page .current-prayer-progress-marker{display:none}
-#home-page #next-prayer-card{grid-template-columns:var(--seal) minmax(0,1fr) auto}
-#home-page #next-prayer-name{font:700 clamp(21px,7vw,36px)/1.3 var(--face);color:inherit;letter-spacing:-.03em}
-#home-page #next-prayer-card .text-right{min-width:0;text-align:center;border-left:1px solid #e7ca91;padding-left:min(3vw,16px)}
-#home-page [data-template-id=remaining-label]{font:600 12px var(--face)!important;text-transform:lowercase;margin:0;color:inherit!important}
-#home-page [data-template-id=remaining-label]:first-letter{text-transform:uppercase}
-#home-page #countdown{font:700 clamp(18px,5.65vw,30px)/1.24 var(--face);font-variant-numeric:tabular-nums}
-#home-page #current-prayer-progress{grid-column:2/4;margin:0}
-#home-page .current-prayer-progress-track{height:12px;border:1px solid #ffdb93;background:#122e49}
-#home-page .current-prayer-progress-fill{background:linear-gradient(#ffd878,#e69911)}
-#home-page #next-prayer-detail{grid-column:1/-1;margin:0;text-align:center;font-size:13px}
-#home-page #next-prayer-card:not(.waiting-times) #next-prayer-detail{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-#home-page .waiting-times .next-prayer-copy{grid-column:2/4}
-#home-page .waiting-times .text-right{display:none}
-#home-page .waiting-times #next-prayer-name{white-space:normal;font-size:21px}
-.classic-times.page-section{padding:0 3% 1.4rem}
-.classic-times>div:first-child>div>p,.classic-times [data-template-id=today-tag],.classic-times .prayer-day-row.is-today .prayer-day-heading,.classic-times .story-rail-note{display:none}
-.classic-times>div:first-child,.classic-times .story-rail-header{margin:14px 0 12px;display:block}
-.classic-times [data-template-id=times-title],.classic-times #story-rail-title{display:flex;align-items:center;gap:10px;margin:0;color:var(--ink)!important;font:700 clamp(19px,5.6vw,27px)/1.25 var(--face)!important}
-.classic-times h2:before,.classic-times h2:after{content:"";flex:1;height:14px;background:linear-gradient(#bc8024,#bc8024) left center/100% 1px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14' fill='%23fff2cc' stroke='%23a96913'%3E%3Cpath d='M3 7l4-3 4 3-4 3zM11 7q7 0 8-6 2 6 9 6-7 1-9 6-1-5-8-6Z'/%3E%3C/svg%3E") right center/30px 14px no-repeat}
-.classic-times h2:after{transform:rotate(180deg)}
-#today-prayer-card,#today-prayer-card .is-today{border:0;box-shadow:none;background:transparent;padding:0;overflow:visible}
-#today-prayer-card .prayer-strip{gap:0;background:#fffdf7;border:1px solid #d29949;border-radius:14px;overflow:hidden}
-#today-prayer-card .prayer-slot{background:transparent;border:0;border-radius:0;box-shadow:inset 1px 0 #e0bb7b;padding:9px 0 11px}
-#today-prayer-card .prayer-slot:first-child{box-shadow:none}
-#today-prayer-card .prayer-slot.active{background:linear-gradient(#ffeeb3,#f5c34f);border-radius:9px;box-shadow:inset 0 0 0 1px #bf852d}
-#today-prayer-card .prayer-slot span,#today-prayer-card .prayer-slot time{color:var(--ink);font:700 clamp(11px,3.4vw,17px)/1.35 var(--face)}
-#today-prayer-card .prayer-slot time{font-size:clamp(13px,4.2vw,21px);font-variant-numeric:tabular-nums}
-.classic-times .story-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.classic-times .story-trigger{width:100%;min-width:0;gap:3px}
-.classic-times .story-ring{width:min(19vw,84px);height:min(19vw,84px);background:var(--art) center/cover;box-shadow:0 2px 4px #57340130}
-.classic-times .is-viewed .story-ring{filter:saturate(.45)}
-.classic-times .story-avatar{display:none}
-.classic-times [data-story-index="0"]{--art:url(ayet.png)}
-.classic-times [data-story-index="1"]{--art:url(hadis.png)}
-.classic-times [data-story-index="2"]{--art:url(dua.png)}
-.classic-times [data-story-index="3"]{--art:url(esma.png)}
-.classic-times .story-trigger small{color:var(--ink);font:700 clamp(13px,3.7vw,17px)/1.25 var(--face);min-height:0;display:block}
-.classic-times .story-rail{margin-bottom:12px}
-.classic-days summary{display:flex;align-items:center;justify-content:center;gap:14px;min-height:46px;margin:0 3%;border:1px solid #c8964e;border-radius:17px;background:#fffcf4;color:var(--ink);font:700 17px var(--face);cursor:pointer;position:relative}
-.classic-days summary:after{content:"›";position:absolute;right:6%;font-size:23px}
-.classic-days[open] summary:after{transform:rotate(90deg)}
-.classic-days summary:before{content:"۞";position:absolute;left:3%;color:#af741d;font:24px serif}
-.classic-home .bottom-nav{border-color:#d5ab65}
-.classic-home .bottom-nav .bottom-nav-item{font:700 clamp(10px,3.1vw,15px)/1.1 'Playfair Display',serif;color:#0a1c32!important}
-.classic-home .bottom-nav [data-nav=quran] img{content:url(quran.png)}
-.classic-home .bottom-nav [data-nav=qibla] img{content:url(qibla.png)}
-.classic-home .bottom-nav [data-nav=sermon] img{content:url(sermon.png)}
-.classic-home .bottom-nav #extra-menu-toggle img{content:url(extra.png)}
-.classic-home .bottom-nav .ai-menu-icon{filter:none;mix-blend-mode:multiply}
-.classic-home .bottom-nav .bottom-nav-home{border:0;background:transparent!important;box-shadow:none;width:100%;gap:4px;height:auto;padding:0;overflow:visible}
-.classic-home .bottom-nav .bottom-nav-home:before,.classic-home .bottom-nav .bottom-nav-home:after{display:none}
-.classic-home .bottom-nav .bottom-nav-home img{content:url(home.png);width:min(15vw,62px);height:min(15vw,62px);border-radius:50%}
-.classic-home .bottom-nav .bottom-nav-home span{max-width:none;font:inherit!important;color:var(--ink,#081a32)!important;background:none;padding:0;white-space:nowrap}
-#home-page #next-prayer-card:after{
- --curl:transparent 13px,#ffcb6c 14px,#a36312 15px,transparent 16px,transparent 20px,#ffce72 21px,transparent 23px;
- background:radial-gradient(circle at top left,var(--curl)) top left,radial-gradient(circle at top right,var(--curl)) top right,radial-gradient(circle at bottom right,var(--curl)) bottom right,radial-gradient(circle at bottom left,var(--curl)) bottom left;
- background-size:24px 24px;background-repeat:no-repeat;
+.app-surface #dynamic-prayer-hero::before{
+ bottom:var(--overlap);background-position:center 74%;
 }
-#home-page #next-prayer-name{font-size:clamp(22px,7.4vw,37px)!important}
-#home-page .waiting-times #next-prayer-name{font-size:20px!important}
-#home-page #countdown{font-size:clamp(19px,6.3vw,32px)}
-#home-page #countdown,#today-prayer-card time,.classic-home #header-weather-temperature{font-variant-numeric:lining-nums tabular-nums}
-.classic-home #dynamic-prayer-hero .location-panel:not([hidden]){background:#061a32b8;border-radius:9px;padding:5px 8px;margin-top:6px}
-.classic-home #location-status{color:#fff8e7}
-.classic-home #header-weather:has(#header-weather-temperature:empty) #header-weather-description{position:static;clip-path:none;width:auto;height:auto}
-.classic-home .bottom-nav [data-nav=sermon] span{max-width:5em}
-.classic-home .bottom-nav .bottom-nav-item:not(.bottom-nav-home){justify-content:flex-start;padding-top:2px}
-.classic-home .bottom-nav .bottom-nav-item:not(.bottom-nav-home) img{height:36px;width:39px}
-.classic-times .classic-days summary:after{right:16%}
-.classic-home #dynamic-prayer-hero .location-panel[hidden]{display:none!important}
-.classic-home #header-weather[aria-label="Hava durumu alınamadı"] #header-weather-description{position:static;clip-path:none;width:auto;height:auto}
+.app-surface #dynamic-prayer-hero::after{
+ bottom:var(--overlap);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='24' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23bb7414'/%3E%3Cstop offset='.27' stop-color='%23ffdf88'/%3E%3Cstop offset='.58' stop-color='%23cc871b'/%3E%3Cstop offset='.85' stop-color='%23ffdf88'/%3E%3Cstop offset='1' stop-color='%23bc7611'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-2 12 C132 -19 244 40 402 5 V30 H-2Z' fill='%23fbf7ed' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E") bottom/100% 24px no-repeat,
+ radial-gradient(ellipse 82% 83% at 0 27%,#03152ae6 0%,#04193191 49%,transparent 88%);
+}
+.app-surface #dynamic-prayer-hero>.mt-10{margin-top:10px;flex:1;display:flex;flex-direction:column}
+.app-surface #dynamic-prayer-hero [data-template-id=header-kicker]{font-size:clamp(9px,2.56vw,13px)!important;letter-spacing:.16em!important;color:#ffdb83!important}
+.app-surface #home-time-greeting{font-size:clamp(24px,7.15vw,37px)!important;line-height:1.22}
+.app-surface #dynamic-prayer-hero .mt-10>.flex{width:78%;gap:6px;margin-bottom:12px}
+.app-surface #header-location-icon{display:none}
+.app-surface #dynamic-prayer-hero .mt-10>.flex::before{
+ content:"";flex:none;width:18px;height:21px;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd571' stroke-width='2.6'%3E%3Cpath d='M12 22Q3.5 13 3.5 10a8.5 8.5 0 1 1 17 0Q20.5 13 12 22Z'/%3E%3Ccircle cx='12' cy='10' r='2'/%3E%3C/svg%3E");
+}
+.app-surface #dynamic-prayer-hero .location-panel{order:1;margin:0 0 12px;background:#06192ece;padding:6px 10px;border-radius:10px}
+.app-surface #dynamic-prayer-hero .location-panel[hidden]{display:none}
+.app-surface .panorama-info{
+ order:2;margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+ background:linear-gradient(110deg,#04182ce0,#0b243ba6);border:1px solid #ffdb887a;
+ border-radius:15px;padding:8px 0;min-height:40px;backdrop-filter:blur(5px);
+}
+.app-surface .panorama-info #date-display,.app-surface .panorama-info #header-weather{
+ display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;width:100%;margin:0;padding:0 5px;
+ color:#fffcf5;font-size:clamp(11px,3.1vw,15px);line-height:1.35;font-weight:500;text-align:center
+}
+.app-surface .panorama-info #date-display::before{
+ content:"";flex:none;width:17px;height:18px;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23ffda83' fill='none' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 2v6m8-6v6M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2m2 0h2'/%3E%3C/svg%3E")
+}
+.app-surface .panorama-info #header-weather{border-left:1px solid #f5d28fbd}
+.app-surface .panorama-info #header-weather-description{white-space:normal;overflow-wrap:anywhere;color:inherit;font:inherit}
+.app-surface .panorama-info #header-weather-temperature{font-size:1.09em}
+.app-surface .panorama-info #header-weather-icon{width:1.5em;height:1.5em}
+.app-surface .panorama-info #header-weather-icon svg{width:100%;height:100%}
+
+
+/* Altın Kadran – shared home and draggable prayer card. */
+#next-prayer-card{
+ --mini-width:258px;--mini-height:60px;
+ --gold:#f8d889;--dial:min(29vw,144px);
+ background:linear-gradient(132deg,#173754,#0c2036 72%,#102b3e)!important;
+ border:1.5px solid #d9a847;box-shadow:0 9px 20px #07192d32,inset 0 0 0 2px #07192d66;
+ padding:clamp(12px,3.4vw,18px) 8% 10px;
+}
+#next-prayer-card:not([hidden]){display:grid;grid-template-columns:45% minmax(0,1fr);align-items:center}
+#next-prayer-card::before,#next-prayer-card::after{
+ content:"";position:absolute;inset:0;transform:none;border:0;width:100%;height:100%;box-shadow:none;
+ background:url(dial-corner.svg) center/100% 100% no-repeat;opacity:.83;pointer-events:none;
+}
+#next-prayer-card::after{transform:scaleY(-1)}
+#next-prayer-card>div:first-child,#next-prayer-card .next-prayer-identity{display:contents!important}
+#next-prayer-icon{
+ grid-area:1/1/3/2;width:var(--dial);height:var(--dial);justify-self:start;
+ background:repeating-conic-gradient(#e7bb5d 0deg 1.1deg,#081b31 1.3deg 6deg);
+ border:1.5px solid var(--gold);box-shadow:inset 0 0 0 2px #08182e,0 0 12px #e0a64433;
+}
+#next-prayer-icon img{display:none}
+#next-prayer-icon::before{
+ content:"";position:absolute;inset:0;border:0;border-radius:50%;
+ background:conic-gradient(#ffeaae,#f9ad32 var(--sweep,0turn),transparent var(--sweep,0turn));
+ -webkit-mask:radial-gradient(circle,transparent 59%,black 60%);mask:radial-gradient(circle,transparent 59%,black 60%);
+}
+#next-prayer-icon::after{
+ content:attr(data-percent);position:absolute;inset:7%;display:flex;align-items:flex-end;justify-content:center;
+ padding-bottom:6%;border-radius:50%;border:1px solid #f2c26b80;
+ background:linear-gradient(transparent 54%,#07192d42 66%,#061427 92%),url(dial.webp) var(--sky,0% 0%)/300% 200%;
+ font:700 clamp(12px,3.6vw,18px)/1 'DM Sans',sans-serif;color:var(--gold);text-shadow:0 1px 4px #000;
+}
+#next-prayer-icon[data-prayer=Sunrise]{--sky:50% 0%}
+#next-prayer-icon[data-prayer=Dhuhr]{--sky:100% 0%}
+#next-prayer-icon[data-prayer=Asr]{--sky:0% 100%}
+#next-prayer-icon[data-prayer=Maghrib]{--sky:50% 100%}
+#next-prayer-icon[data-prayer=Isha]{--sky:100% 100%}
+#next-prayer-card .next-prayer-copy,#next-prayer-card .text-right{
+ grid-column:2;min-width:0;text-align:left;padding-left:min(3.8vw,20px);border-left:1px solid #d9a847;
+}
+#next-prayer-card .next-prayer-copy{grid-row:1;align-self:end}
+#next-prayer-card .text-right{grid-row:2;align-self:start;padding-top:6px}
+#next-prayer-card [data-template-id=next-prayer-label]{letter-spacing:.13em!important;color:var(--gold)!important;font-size:clamp(9px,2.7vw,14px)!important;margin:0}
+#next-prayer-name{font-size:clamp(25px,7.7vw,39px)!important;line-height:1.25}
+#next-prayer-card [data-template-id=remaining-label]{font-size:clamp(11px,3vw,15px)!important;color:#fff5db!important;text-transform:lowercase;margin:0}
+#next-prayer-card [data-template-id=remaining-label]:first-letter{text-transform:uppercase}
+#next-prayer-card #countdown{font-size:clamp(22px,6.8vw,35px);line-height:1.16;font-variant-numeric:tabular-nums}
+#next-prayer-card #current-prayer-progress{grid-column:1/-1;margin:4px 0 0}
+#next-prayer-card .current-prayer-progress-track{display:none}
+#next-prayer-card .current-prayer-progress-meta{margin:0 0 4px;color:#fff6df;font-size:clamp(11px,3vw,15px);letter-spacing:0;text-transform:none;font-weight:600}
+#next-prayer-card #next-prayer-detail{grid-column:1/-1;text-align:center;margin:0;padding:5px 3px 0;border-top:1px solid #d9a847b3;color:#fff6e3;font-size:clamp(11px,3.15vw,15px)}
+#next-prayer-card.no-schedule #next-prayer-name{white-space:normal;font-size:1.15rem!important}
+#next-prayer-card.no-schedule #next-prayer-icon::after{background:#102d44;content:"—";align-items:center;padding:0}
+#next-prayer-card.no-schedule #next-prayer-detail{margin-top:8px}
+#next-prayer-card.is-compact:not([hidden]){
+ --dial:46px;grid-template-columns:var(--dial) 1fr auto auto;gap:6px;
+ padding:5px 9px!important;border-radius:14px;align-content:center;
+}
+#next-prayer-card.is-compact::before,#next-prayer-card.is-compact::after,
+#next-prayer-card.is-compact [data-template-id=next-prayer-label],
+#next-prayer-card.is-compact [data-template-id=remaining-label]{display:none}
+#next-prayer-card.is-compact #next-prayer-icon{grid-area:1/1}
+#next-prayer-card.is-compact #next-prayer-icon::after{font-size:9px}
+#next-prayer-card.is-compact .next-prayer-copy,#next-prayer-card.is-compact .text-right,#next-prayer-card.is-compact #dial-time{
+ grid-area:auto;align-self:center;padding:0 0 0 6px;border-left:1px solid #d9a847a8;
+}
+#next-prayer-card.is-compact #next-prayer-name{font-size:15px!important}
+#next-prayer-card.is-compact #dial-time{display:block!important;font-size:12px;font-weight:600}
+#next-prayer-card.is-compact .text-right{grid-area:1/4}
+#next-prayer-card.is-compact #countdown{font-size:14px!important}
+#next-prayer-card.is-compact #current-prayer-progress,#next-prayer-card.is-compact #next-prayer-detail{
+ position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+}
+#next-prayer-card.is-compact.no-schedule .text-right,#next-prayer-card.is-compact.no-schedule #dial-time{display:none!important}
+#next-prayer-card.is-compact.no-schedule .next-prayer-copy{grid-column:2/-1}
+#next-prayer-card.is-compact.no-schedule #next-prayer-name{font-size:13px!important}
+
+/* Altın Şerit: only the current day, leaving the monthly and adjacent rows intact. */
+#home-page .today-times-heading{margin:12px 0 9px;gap:4px;flex-wrap:nowrap}
+.today-times-heading>div>p{display:none}
+.today-times-heading [data-template-id="times-title"]{font-size:clamp(19px,6.1vw,28px)!important;margin:0;line-height:1.22}
+.today-times-heading [data-template-id="today-tag"],#today-prayer-card .prayer-day-heading{
+ position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap
+}
+:is(#today-calendar,#compare-calendar){
+ display:grid!important;place-items:center;flex:none;width:44px;height:44px;
+ border:0;background:transparent;color:#94600e;position:relative;cursor:pointer
+}
+:is(#today-calendar,#compare-calendar)::before{content:"";position:absolute;inset:5px 0 5px 6px;border:1px solid #bc8834;border-radius:9px;background:#fffdf7}
+:is(#today-calendar,#compare-calendar) svg{position:relative;margin-left:6px}
+:is(#today-calendar,#compare-calendar):active::before{background:#ffe5a8}
+#today-prayer-card{
+ border:1px solid #bf882d;border-radius:15px;padding:0;margin-bottom:16px;
+ background:linear-gradient(130deg,#fffdf8,#fbf2e0);box-shadow:0 4px 10px #6b450b12,inset 0 0 0 2px #fffaf1
+}
+#today-prayer-card .is-today{border:0;border-radius:14px;box-shadow:none;background:transparent;padding:9px 3px}
+#today-prayer-card .is-today:focus-visible{outline:2px solid #9c6817;outline-offset:-3px}
+#today-prayer-card .prayer-strip-scroll{padding:0}
+#today-prayer-card .prayer-strip{gap:0}
+#today-prayer-card .prayer-slot{
+ --tone:#ad741b;position:relative;gap:clamp(6px,2vw,10px);padding:10px 0;
+ background:none;border:1px solid transparent;border-radius:10px;color:#10253f;
+}
+#today-prayer-card .prayer-slot+.prayer-slot:not(.active)::after{
+ content:"";position:absolute;left:-1px;top:5%;height:90%;width:1px;background:linear-gradient(transparent,#c69440 20%,#c69440 80%,transparent)
+}
+#today-prayer-card .prayer-slot.active+.prayer-slot::after{display:none}
+#today-prayer-card .prayer-slot.active{
+ --tone:#ffd478;color:#fffaf0;border-color:#d9a847;background:linear-gradient(145deg,#173754,#0c2036);box-shadow:0 2px 4px #5e421326
+}
+#today-prayer-card .prayer-slot span,#today-prayer-card .prayer-slot time{
+ color:inherit;line-height:1.25;font-size:clamp(10px,3.35vw,16px);font-weight:700;letter-spacing:-.02em;
+}
+#today-prayer-card .prayer-slot time{font-size:clamp(12px,4.05vw,20px);font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+#today-prayer-card .prayer-slot::before{
+ content:"";width:clamp(26px,8.6vw,42px);aspect-ratio:1;background:var(--tone);
+ -webkit-mask:var(--vakit-icon) center/contain no-repeat;mask:var(--vakit-icon) center/contain no-repeat
+}
+:is(#today-prayer-card,#three-day-prayer-card) [data-prayer="Fajr"]{--vakit-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M23%2024A13%2013%200%200%201%2013%204a13%2013%200%201%200%2014%2019Z%22%2F%3E%3C%2Fsvg%3E")}
+:is(#today-prayer-card,#three-day-prayer-card) [data-prayer="Sunrise"]{--vakit-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M1%2023H31M6%2027H26M9%2023a7%207%200%200%201%2014%200M16%205v6M12%209l4-4%204%204M5%2012l3%203M27%2012l-3%203M2%2018l3%201M30%2018l-3%201%22%2F%3E%3C%2Fsvg%3E")}
+:is(#today-prayer-card,#three-day-prayer-card) [data-prayer="Dhuhr"]{--vakit-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M23%2016a7%207%200%201%201-14%200%207%207%200%201%201%2014%200M16%201v4M16%2027v4M1%2016h4M27%2016h4M5.4%205.4l3%203M23.6%2023.6l3%203M5.4%2026.6l3-3M23.6%208.4l3-3%22%2F%3E%3C%2Fsvg%3E")}
+:is(#today-prayer-card,#three-day-prayer-card) [data-prayer="Asr"]{--vakit-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M2%2026Q14%2018%2030%2019M5%2030Q16%2023%2029%2023M8%2019a8%208%200%200%201%2016-3M16%203v4M5%208l3%203M27%208l-3%203M1%2016l3%201M31%2014l-3%201%22%2F%3E%3C%2Fsvg%3E")}
+:is(#today-prayer-card,#three-day-prayer-card) [data-prayer="Maghrib"]{--vakit-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M1%2022H31M5%2026H27M11%2030H21M9%2022a7%207%200%200%201%2014%200M16%203v7M12%207l4%204%204-4M5%2011l3%203M27%2011l-3%203M2%2017l3%201M30%2017l-3%201%22%2F%3E%3C%2Fsvg%3E")}
+:is(#today-prayer-card,#three-day-prayer-card) [data-prayer="Isha"]{--vakit-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20d%3D%22M11%206a12%2012%200%200%200%2015%2016A12%2012%200%201%201%2011%206ZM22%203l1.2%204%204%201.2-4%201.2-1.2%204-1.2-4-4-1.2%204-1.2Z%20M28%2014v4M26%2016h4%22%2F%3E%3C%2Fsvg%3E")}
+
+/* Altın Madalyon */
+#home-page .story-rail{--medallions:1}
+#home-page .story-rail-header{margin:0 0 10px}
+#home-page .story-rail-title{font-size:clamp(19px,6.1vw,28px);line-height:1.22}
+#home-page .story-rail-note{color:#976513;font-size:clamp(10px,3vw,14px)}
+#home-page .story-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:3px 0 6px;overflow:visible}
+#home-page .story-trigger{width:100%;min-width:0;gap:6px;color:#10253f}
+#home-page .story-ring{
+ width:min(94%,110px);height:auto;aspect-ratio:1;padding:3px;
+ background:repeating-conic-gradient(from -2deg,#fbf7ed 0deg 4deg,transparent 4deg 120deg),
+ conic-gradient(#d8cdb6 var(--seen,0turn),#e3a229 var(--seen,0turn),#a86a10);
+ box-shadow:0 3px 6px #47300c24
+}
+#home-page .story-avatar{
+ border:1.5px solid #fff1c9;box-shadow:0 0 0 1px #bf8529;
+ background:#0c263d url(story-medallions.webp) var(--story-x,0%) center/400% 100% no-repeat;
+}
+#home-page .story-avatar>*{display:none}
+#home-page [data-story-index="1"]{--story-x:33.3333%}
+#home-page [data-story-index="2"]{--story-x:66.6667%}
+#home-page [data-story-index="3"]{--story-x:100%}
+#home-page .story-trigger small{display:block;min-height:0;font:700 clamp(11px,3.2vw,16px)/1.25 'DM Sans',sans-serif;letter-spacing:-.025em;overflow:visible;text-align:center}
+#home-page .story-trigger:active .story-ring{transform:scale(.96)}
+
+/* Önceki ve sonraki gün */
+#home-page .compare-heading{margin:14px 0 9px;gap:4px;flex-wrap:nowrap}
+.compare-heading>div>p,.compare-heading>.canva-tag{display:none}
+.compare-heading h2{font-size:clamp(19px,6.1vw,28px)!important;margin:0;line-height:1.22}
+#three-day-prayer-card{
+ --compare-days:1;
+ padding:0;border:1px solid #b98837;border-radius:15px;
+ background:#fffcf5;box-shadow:0 4px 10px #6b450b12
+}
+.prayer-comparison{width:100%;table-layout:fixed;border-collapse:collapse;color:#10253f;text-align:center}
+.prayer-comparison th,.prayer-comparison td{padding:0;vertical-align:middle}
+.prayer-comparison thead{color:#fffaf0;background:linear-gradient(120deg,#173754,#0c2036)}
+.prayer-comparison thead th{font-size:clamp(11px,3.45vw,16px);font-weight:700}
+.prayer-comparison thead th:first-child{width:32%}
+.prayer-comparison tr>*+*{border-left:1px solid #d3a75b99}
+.prayer-comparison tbody tr:nth-child(even){background:#f8ecd4}
+.prayer-comparison tbody th{
+ text-align:left;padding-left:3%;font-size:clamp(11px,3.55vw,17px);font-weight:700;white-space:nowrap
+}
+.prayer-comparison tbody th::before{
+ content:"";display:inline-block;vertical-align:middle;margin-right:clamp(4px,2vw,10px);
+ width:clamp(19px,6vw,29px);aspect-ratio:1;background:#a96e13;
+ -webkit-mask:var(--vakit-icon) center/contain no-repeat;mask:var(--vakit-icon) center/contain no-repeat
+}
+.prayer-comparison button{
+ width:100%;min-height:40px;padding:5px 2px;line-height:1.25;border:0;background:transparent;cursor:pointer;color:inherit;
+ font-family:inherit;font-weight:inherit;font-size:inherit
+}
+.prayer-comparison td button{font-size:clamp(16px,4.8vw,23px);font-weight:800;font-variant-numeric:tabular-nums}
+.prayer-comparison button:focus-visible{outline:2px solid #c38c25;outline-offset:-3px}
+.prayer-comparison button:active{background:#d9a84740}
+
+/* Kartlı Kütüphane */
+.home-widgets :is(.home-widgets-kicker,.home-widgets-note,.home-widget-label,.home-widget-arrow){display:none}
+.home-widgets .home-widgets-title{font-size:clamp(22px,6.4vw,32px)}
+.home-widgets .home-widget-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-widgets [data-home-widget]{
+ grid-column:auto;display:flex;flex-direction:row;align-items:center;gap:clamp(6px,2vw,14px);
+ min-height:clamp(64px,17vw,94px);padding:6px 8px;border:1px solid #d4a34c;border-radius:13px;
+ background:linear-gradient(125deg,#fffdf7,#fcf4e2);color:#10253f;box-shadow:0 3px 6px #714a1010,inset 0 0 0 2px #fff9
+}
+.home-widgets [data-home-widget]::after{inset:3px 3px auto auto;width:clamp(23px,7vw,40px);height:auto;aspect-ratio:1;background:url(lib-corner.webp) center/contain no-repeat;mix-blend-mode:multiply;border:0;box-shadow:none;border-radius:0}
+.home-widgets .library-name[hidden]{display:block;font-size:clamp(13px,3.85vw,19px);line-height:1.14;font-weight:800;text-align:left;text-wrap:balance}
+.home-widgets .home-widget-top{flex:none;width:clamp(38px,14vw,76px);height:clamp(44px,14vw,76px);background:var(--art,none) center/contain no-repeat;mix-blend-mode:multiply}
+.home-widgets .home-widget .home-widget-icon,.home-widgets .home-widget-icon .home-widget-page-icon{width:100%;height:100%;background:none;box-shadow:none;border:none;padding:0;filter:none}
+
+.home-widgets [data-home-widget=religious-days]{--art:url(lib-days.webp)}
+.home-widgets [data-home-widget=hijri]{--art:url(lib-hijri.webp)}
+.home-widgets [data-home-widget=duas]{--art:url(lib-duas.webp)}
+.home-widgets :is([data-home-widget=sermon],[data-home-widget=religious-days],[data-home-widget=hijri],[data-home-widget=duas],[data-home-widget=quran]) .home-widget-icon{display:none}
+.home-widgets :is([data-home-widget=quran],[data-home-widget=religious-agenda]) :is(p,.home-widget-meta,strong):not(#widget-agenda-title,#widget-quran-title){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0}
+.home-widgets [data-home-widget=quran],.home-widgets [data-home-widget=religious-agenda]{grid-column:1/-1;display:grid;gap:3px 10px;align-content:center;padding:8px 35px 8px 13px}
+.home-widgets :is([data-home-widget=quran],[data-home-widget=religious-agenda])::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;transform:translateY(-50%) rotate(45deg);border:solid currentColor;border-width:2px 2px 0 0;background:none;mix-blend-mode:normal}
+.home-widgets [data-home-widget=quran]{--art:url(lib-quran.webp);grid-template-columns:24% 1fr;color:#895315}
+.home-widgets [data-home-widget=quran] .home-widget-top{grid-area:1/1/3/2;width:100%;height:clamp(40px,12vw,72px);border-right:1px solid #c49236;background-size:92% auto;background-position:left center}
+.home-widgets [data-home-widget=quran] :is(.library-name,#widget-quran-title){grid-column:2;color:#10253f;font:700 clamp(15px,4.3vw,22px)/1.24 "Playfair Display",serif;margin:0}
+.home-widgets [data-home-widget=quran]:not(.has-bookmark) .library-name{display:none}
+.home-widgets [data-home-widget=quran]:not(.has-bookmark) #widget-quran-title{grid-row:1/3}
+.home-widgets [data-home-widget=quran].has-bookmark #widget-quran-title{font:500 clamp(13px,3.7vw,18px)/1.2 "DM Sans",sans-serif}
+.home-widgets .has-bookmark::before{content:"";position:absolute;top:0;right:9%;width:14px;height:22px;background:linear-gradient(90deg,#17472c,#528746,#17472c);clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%)}
+.home-widgets [data-home-widget=religious-agenda]{background:linear-gradient(90deg,#04193299,transparent 90%),url(library.webp) center/cover;color:white;min-height:clamp(96px,27vw,160px);grid-template-columns:72%;text-shadow:0 1px 4px #041932}
+.home-widgets [data-home-widget=religious-agenda] .home-widget-top{display:none}
+.home-widgets [data-home-widget=religious-agenda] .library-name{font-family:"Playfair Display",serif}
+.home-widgets #widget-agenda-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:clamp(16px,4.6vw,24px);line-height:1.25;margin:0}
+.home-widgets [data-dot]:not([data-dot=none])::before{content:"";grid-row:3;justify-self:center;width:6px;height:6px;margin-top:5px;border-radius:50%;background:var(--middle,transparent);box-shadow:-11px 0 var(--first,transparent),11px 0 var(--last,transparent),-11px 0 0 1px white,11px 0 0 1px white,0 0 0 1px white}
+.home-widgets [data-dot=first]{--first:#ffc443}
+.home-widgets [data-dot=middle]{--middle:#ffc443}
+.home-widgets [data-dot=last]{--last:#ffc443}
+.home-widgets [data-home-widget=quran] .home-widget-top{background-size:contain}
+
+/* İçerik özeti ve kaynak */
+.home-widgets .home-widget:not([data-home-widget=quran],[data-home-widget=religious-agenda]){
+ flex-direction:column;align-items:stretch;text-align:left;gap:0;padding:clamp(10px,3.25vw,18px);
+ overflow-wrap:anywhere
+}
+.home-widgets .home-widget:not([data-home-widget=quran],[data-home-widget=religious-agenda]) .home-widget-top{
+ width:clamp(40px,11vw,58px);height:clamp(40px,11vw,58px);margin-bottom:10px
+}
+.home-widgets .home-widget:not([data-home-widget=quran],[data-home-widget=religious-agenda]) .home-widget-label{
+ display:block;margin:0 0 5px;font-size:clamp(10px,2.65vw,13px);letter-spacing:.08em;line-height:1.3;color:#875a14
+}
+.home-widgets .home-widget strong{margin:0;font-size:clamp(14px,3.7vw,19px);line-height:1.25}
+.home-widgets .home-widget p{margin:6px 0 0;font-size:clamp(12px,3.2vw,16px);color:#545e65;line-height:1.45;-webkit-line-clamp:3}
+.home-widgets .home-widget-meta{padding-top:10px;font-size:clamp(10.5px,2.8vw,14px);line-height:1.4;color:#795d30}
+.home-widgets [data-home-widget=sermon]{grid-column:1/-1;background:linear-gradient(125deg,#193855,#09243c 75%,#20475a);color:#fffaf0}
+.home-widgets [data-home-widget=sermon] .home-widget-top{mix-blend-mode:normal;background:#fff8e9 url(lib-sermon.webp) center/80% 86% no-repeat;border:1px solid #dfa746;border-radius:12px}
+.home-widgets [data-home-widget=sermon]::after{mix-blend-mode:normal;width:42px}
+.home-widgets .home-widget[data-home-widget=sermon] .home-widget-label,.home-widgets [data-home-widget=sermon] .home-widget-meta{color:#f5d892}
+.home-widgets [data-home-widget=sermon] strong{font-size:clamp(19px,5vw,26px)}
+.home-widgets [data-home-widget=sermon] p{color:#ede6d6;font-size:clamp(13px,3.45vw,17px)}
+
+/* Salât • Gece Hilali */
+button#nur-bubble{background:#102340 url(chat-star.webp) center/cover;border:0;padding:0}
+button#nur-bubble .nur-assistant-icon{display:none}
+button#nur-greeting{border-radius:22px;font-family:"DM Sans",sans-serif}
+#nur-assistant{padding: max(8px,env(safe-area-inset-top)) 8px max(10px,env(safe-area-inset-bottom));background:#06172c94}
+#nur-assistant .nur-chat{max-height:100%;height:min(640px,95dvh);background:#071932;color:#fff8e8;border:1px solid #e6b756;border-radius:21px;font-family:"DM Sans",sans-serif}
+#nur-assistant.welcome .nur-chat{height:auto}
+#nur-assistant header{padding:6px 8px 0 12px;background:#0b1e37;border:0}
+#nur-assistant header small{display:none}
+#nur-assistant h2{font:700 26px "Playfair Display",serif;color:#fff7e4;display:flex;align-items:center}
+#nur-assistant h2:before{content:"";width:49px;height:35px;background:url(chat-moon.webp) left center/contain no-repeat;border-right:1px solid #ecce8e;margin-right:11px}
+#nur-assistant header button{width:44px;height:44px;background:none;border:none;color:#fff5dc;font-size:20px}
+#nur-assistant #nur-chat-clear{font-size:0;vertical-align:middle;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe6ac' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7'/%3E%3C/svg%3E")}
+#nur-assistant #nur-chat-close{vertical-align:middle}
+#nur-assistant.welcome #nur-chat-log{flex:0 1 auto;padding:0;text-align:center}
+.salat-welcome{font-size:15px;color:#fff7e5;line-height:1.5}
+.salat-welcome:before{content:"";display:block;aspect-ratio:570/110;background:linear-gradient(#0b1e37,transparent 24%,transparent 80%,#071932),url(chat-sky.webp) center/cover}
+.salat-welcome strong{display:block;font:700 clamp(20px,5.4vw,26px)/1.45 "Playfair Display",serif}
+.salat-welcome:after{content:"✧";display:block;color:#f5c866;background:linear-gradient(90deg,transparent,#d8a547 43%,transparent 43% 57%,#d8a547 57%,transparent) center/110px 1px no-repeat;margin-top:5px}
+#nur-assistant .nur-suggestions{gap:6px;margin-inline:10px;padding:10px 0;scroll-snap-type:x mandatory;scroll-padding:0;scrollbar-width:none}
+#nur-assistant .nur-suggestions button{display:flex;align-items:center;justify-content:center;flex:0 0 calc((100% - 12px)/3);min-width:0;background:linear-gradient(#102c4d,#06152e);color:#fff7e4;border-color:#ebbc60;gap:4px;padding:6px 2px;font-size:clamp(11px,3vw,14px);line-height:1.15;font-weight:600;scroll-snap-align:start}
+#nur-assistant [data-nur-prompt]::before{content:"";width:clamp(19px,5.7vw,29px);height:28px;flex:none;background:var(--icon) center/contain no-repeat;mix-blend-mode:lighten}
+#nur-assistant [data-nur-prompt="Kaldığım yer"]{--icon:url(chat-book.webp)}
+#nur-assistant [data-nur-prompt="Namaz vakitleri"]{--icon:url(chat-mosque.webp)}
+#nur-assistant [data-nur-prompt="İstatistiklerimi göster"]{--icon:url(chat-stats.webp)}
+#nur-assistant [data-nur-prompt="Eğitim"]{--icon:url(chat-book.webp)}
+#nur-chat-form{margin:5px 10px 12px;background:#fff6e1;border:1px solid #deb463;border-radius:28px;padding:2px 3px;align-items:center}
+#nur-chat-form input{background:none;border:0;font:14px "DM Sans",sans-serif}
+#nur-chat-form input::placeholder{color:#32415a}
+#nur-chat-form button{font-size:0;flex:none;width:52px;border-radius:23px;background:#0d213c;border:none;padding:0}
+#nur-chat-form button:before{content:"";display:block;width:27px;height:26px;margin:auto;background:url(chat-plane.webp) center/contain no-repeat;mix-blend-mode:lighten}
+#nur-chat-log .nur-message{color:#132f49;background:#fff7e6}
+#nur-chat-log .user{background:#183859;border-color:#b58a47;color:#fff7e6}
+#nur-assistant button:active{filter:brightness(1.35)}
+@media(max-width:365px){#nur-assistant .nur-suggestions button{flex-direction:column}}
+@media(max-height:430px){.salat-welcome:before,.salat-welcome:after{display:none}#nur-assistant .nur-suggestions{padding-block:3px}#nur-chat-form{margin-block:3px}}
+
+
+/* Dini Gündem — Manşet ve Liste */
+#agenda-library:not([hidden]){display:flex;flex-direction:column;color:#10253f}
+#agenda-library .agenda-search{position:relative;display:block;font-size:0;margin:12px 0 9px}
+#agenda-library .agenda-search input{font:500 15px "DM Sans",sans-serif;border:1px solid #be9552;border-radius:24px;padding:0 16px 0 43px;height:46px}
+#agenda-library .agenda-search::before{content:"";position:absolute;left:16px;top:13px;width:14px;height:14px;border:2px solid #826433;border-radius:50%}
+#agenda-library .agenda-search::after{content:"";position:absolute;left:27px;top:28px;width:8px;height:2px;background:#826433;transform:rotate(45deg)}
+#agenda-library .agenda-filters{display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr;gap:5px;margin:0}
+#agenda-library .agenda-filters button{font-size:clamp(12px,3.5vw,16px);font-weight:600;border-radius:10px;padding:5px 0;color:#112a44;min-width:0}
+#agenda-library .agenda-filters button[aria-pressed=true]{background:linear-gradient(120deg,#193652,#0a192d);color:#fffbf0;border-color:#ad8641}
+#agenda-library .agenda-info{order:1}
+#agenda-library .agenda-info summary{cursor:pointer;text-align:center;color:#595449;font-size:13px;line-height:42px;list-style:none}
+.agenda-info summary::-webkit-details-marker{display:none}
+.agenda-info summary:before{content:"↻";font-size:19px;vertical-align:-1px;margin-right:7px}
+#agenda-library .agenda-intro{font-size:14px;margin-bottom:10px}
+#agenda-count{order:3;text-align:center;font-size:13px;color:#77603f}
+#agenda-list,#agenda-empty{order:2}
+#agenda-list{display:block}
+.agenda-story{display:grid;grid-template-columns:24% minmax(0,1fr) 12px;gap:3px 13px;position:relative;align-items:center;border-bottom:1px solid #c8a26499;padding:13px 2px;isolation:isolate}
+.agenda-picture{display:block;overflow:hidden;background:linear-gradient(120deg,#0b1e37,#365773);border-radius:10px;grid-area:1/1/4/2;width:100%;aspect-ratio:1.13}
+.agenda-picture img{width:100%;height:100%;object-fit:cover;display:block}
+.agenda-story:not(.agenda-lead):after{content:"";grid-area:1/3/4/4;width:9px;height:9px;border:solid #895816;border-width:2px 2px 0 0;transform:rotate(45deg);pointer-events:none}
+.agenda-story h3,.agenda-story .agenda-category,.agenda-story .agenda-meta{grid-column:2}
+.agenda-story .agenda-category{color:#895814;letter-spacing:.13em;font-weight:800;font-size:clamp(10px,2.8vw,13px);align-self:end}
+.agenda-story h3{margin:0;color:#0b2037;font:700 clamp(16px,4.25vw,22px)/1.23 "Playfair Display",serif;overflow-wrap:anywhere}
+.agenda-story-open{background:none;padding:0;border:none;font:inherit;text-align:left;color:inherit;cursor:pointer;overflow-wrap:anywhere}
+.agenda-story-open:after{content:"";position:absolute;inset:0;z-index:1}
+.agenda-story .agenda-meta{font-size:clamp(11px,3vw,14px);line-height:1.4;align-self:start;color:#57544d}
+.agenda-lead{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(175px,47vw,300px);gap:9px;border-radius:16px;padding:20px 16% 20px 17px;border:1px solid #c39951;background:#10253f;overflow:hidden}
+.agenda-lead .agenda-picture,.agenda-lead .agenda-picture:after{position:absolute;inset:0;height:100%;border-radius:0;z-index:-1}
+.agenda-lead .agenda-picture:after{content:"";z-index:0;background:linear-gradient(90deg,#041329f5,#06182fa6 66%,#081a2e25)}
+.agenda-lead h3{font-size:clamp(21px,6vw,34px);color:#fffdf7;line-height:1.17;text-shadow:0 1px 4px #061528}
+.agenda-lead .agenda-category,.agenda-lead .agenda-meta{align-self:flex-start;color:#fff7e5}
+.agenda-lead .agenda-category{color:#ffda84}
+#agenda-article .agenda-picture{aspect-ratio:16/9;margin-top:12px}
+.agenda-story:active{opacity:.85}
+
+.agenda-picture.is-illustration{position:relative}
+.agenda-lead .agenda-picture.is-illustration{position:absolute}
+.agenda-picture.is-illustration:before{content:"Temsili";position:absolute;top:5px;right:5px;z-index:1;font:500 10px/1.4 sans-serif;color:#fff;background:#071c32de;border-radius:6px;padding:2px 6px}
+
+/* Tesbihat — Açılır Rehber */
+#tasbihat-page .tasbihat-intro,.z-guide-body .tasbihat-reader-head,.z-guide-body .tasbihat-label,.z-guide-body .tasbihat-source-box :is(strong,br){display:none}
+#tasbihat-library,#tasbihat-list{grid-template-columns:minmax(0,1fr)}
+#tasbihat-library .tasbihat-categories{min-width:0;padding-block:4px}
+#tasbihat-library .tasbihat-chip{min-height:40px}
+.z-guide-row{border:1px solid #c79948;border-radius:15px;background:linear-gradient(130deg,#fffefa,#fff7e8);overflow:hidden;box-shadow:0 4px 10px #48310e08;position:relative}
+.z-guide-row:before,.z-guide-row:after{content:"";position:absolute;width:27px;height:27px;pointer-events:none;background:radial-gradient(circle at 0 0,transparent 5px,#c59947 6px,transparent 7px 13px,#d3ac64 14px,transparent 15px),repeating-conic-gradient(from 0deg at 0 0,#cb9c4c 0deg 3deg,transparent 4deg 18deg);clip-path:circle(15px at 0 0)}
+.z-guide-row:after{bottom:0;right:0;transform:rotate(180deg)}
+.z-guide-toggle{scroll-margin-top:clamp(20px,7vh,75px);width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) 21px;align-items:center;text-align:left;gap:12px;padding:13px 14px;background:none;border:0;color:#10253f;overflow-wrap:anywhere}
+.z-guide-toggle:focus-visible{outline:2px solid #ac7819;outline-offset:-4px}
+.z-guide-toggle strong{display:block;font:700 1.15rem/1.22 Georgia,serif}
+.z-guide-toggle small{display:block;font-size:.78rem;color:#44566a;margin-top:3px}
+.z-guide-toggle svg{width:21px;color:#936711;transition:transform .2s}
+.z-guide-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.z-medal{--edge:polygon(50% 0,61% 6%,75% 6%,82% 17%,94% 25%,94% 39%,100% 50%,94% 61%,94% 75%,82% 83%,75% 94%,61% 94%,50% 100%,39% 94%,25% 94%,18% 83%,6% 75%,6% 61%,0 50%,6% 39%,6% 25%,18% 17%,25% 6%,39% 6%);clip-path:var(--edge);width:3.42em;aspect-ratio:1;position:relative;display:grid;place-items:center;background:linear-gradient(120deg,#a36c13,#ffe397,#be8429);font:700 .92rem Georgia,serif;color:#ffe096}
+.z-medal:before{content:"";position:absolute;inset:2px;clip-path:var(--edge);background:linear-gradient(135deg,#193e5c,#061a33);z-index:-1}
+#tasbihat-list .z-guide-body{position:static;inset:auto;z-index:auto;width:auto;height:auto;overflow:visible;background:none;padding:0 14px 14px;text-align:center}
+.z-guide-body .tasbihat-reader-card{border:0;border-top:1px solid #e0cca1;border-radius:0;box-shadow:none;background:none;margin:0;padding:10px 0 0}
+.z-guide-body .tasbihat-reader-arabic{text-align:center;color:#164533;line-height:1.8;font-size:1.85rem;margin:0 0 5px;overflow-wrap:anywhere}
+.z-guide-body #tasbihat-reader-transliteration{font-weight:700;color:#173754}
+.z-guide-body #tasbihat-reader-meaning{font:italic 1.04rem/1.45 Georgia,serif;color:#10253f;margin:5px 0}
+.z-guide-body .tasbihat-source-box{background:none;color:#755319;margin:7px 0 0;padding:0}
+.z-guide-body .tasbihat-send{width:fit-content;max-width:100%;margin:12px auto 0;border-radius:12px;padding:12px 18px;background:linear-gradient(#153958,#071e38);color:#fffaf0}
+.z-guide-body .tasbihat-send svg{color:#f4c562}
+.z-guide-body p.tasbihat-reader-note{font-size:.72rem;margin-top:8px}
+
+/* Siyer — Üç Kapı */
+#siyer-library.show-doors>:not(.siyer-doors),#siyer-library:not(.show-doors)>.siyer-doors{display:none}
+#siyer-library,.siyer-doors{scroll-margin-top:18px}
+.siyer-doors{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);container-type:inline-size}
+.siyer-door{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:14px 5%;min-height:142px;min-height:clamp(142px,48cqw,238px);border-radius:17px;border:1px solid #b78230;box-shadow:0 3px 9px #6f481211;background:#fff6e6;text-align:left;color:#10253f}
+.siyer-door:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff9ed 4%,#fff8ebf5 29%,#fff7e9bb 46%,transparent 69%),url(siyer-doors.webp) center 0.3%/100% 305% no-repeat}
+.siyer-door:nth-child(2):before{background-position:center,center 50%}
+.siyer-door:nth-child(3):before{background-position:center,center 99.7%}
+.siyer-door:after{content:"";position:absolute;right:4%;top:50%;width:11px;height:11px;border:solid #122a40;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg);filter:drop-shadow(0 0 3px white) drop-shadow(0 0 2px white)}
+.siyer-door strong{font:700 1.25rem/1.17 Georgia,serif;font-size:clamp(.94rem,5.75cqw,1.75rem);width:69%;overflow-wrap:normal;text-shadow:0 1px 4px #fff}
+.siyer-door span{width:58px;height:1px;background:#ad7723;margin:14px 0}
+.siyer-door span:before{content:"";display:block;width:6px;height:6px;border:1px solid #ad7723;background:#fff8ea;transform:translate(24px,-3px) rotate(45deg)}
+.siyer-door small{font-size:.94rem}
+.siyer-door:active{filter:brightness(.95)}
+.siyer-doors-back{justify-self:start;min-height:44px;padding:8px 14px;border:1px solid #d9bf85;border-radius:12px;color:#754f13;background:#fff8e9}
+
+/* Siyer — Peygamberimizin Hayatı */
+#siyer-library:not(.siyer-timeline):not(.habit-guide)>.life-heading,
+#siyer-library.siyer-timeline>:is(.siyer-intro,.siyer-mode-tabs){display:none}
+:is(.siyer-timeline,.habit-guide) .life-heading{margin:0;text-align:center;font:700 1.32rem/1.25 Georgia,serif;color:#10253f}
+:is(.siyer-timeline,.habit-guide) .siyer-doors-back{min-height:40px;padding:6px 10px;font-size:.8rem}
+:is(.siyer-timeline,.habit-guide) .siyer-tools input{font-size:.88rem}
+.siyer-timeline .siyer-section-head :is(h3,span){color:#765422;line-height:1.4;font-family:inherit;font-size:.78rem;font-weight:600}
+.siyer-timeline .siyer-list{border-left:1px solid #ba9143;margin-left:10px;padding-left:21px;gap:12px}
+.siyer-timeline .life-period{position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr) 20px;background:#fffaf0;border:1px solid #dfc99d;border-radius:16px;padding:13px 11px;min-height:107px;color:#10253f;box-shadow:0 3px 7px #20190008}
+.life-period:before{content:"";position:absolute;left:-30px;top:calc(50% - 7px);width:15px;height:15px;box-sizing:border-box;background:#173754;border:2px solid #cb9a40;box-shadow:0 0 0 2px #fcf8ee;transform:rotate(45deg)}
+.life-period img{position:absolute;z-index:-1;right:0;top:0;width:63%;height:100%;object-fit:cover;border-radius:15px;-webkit-mask-image:linear-gradient(90deg,transparent,#0002 22%,#000 77%);mask-image:linear-gradient(90deg,transparent,#0002 22%,#000 77%)}
+.life-period span{max-width:78%;text-shadow:0 1px 3px #fffaf0,0 0 6px #fffaf0}
+.life-period small{display:block;color:#916420;font-size:.73rem;font-weight:700;letter-spacing:.04em;margin-bottom:5px}
+.life-period strong{font:700 1.12rem/1.2 Georgia,serif;overflow-wrap:break-word}
+.siyer-timeline .life-period>svg{width:20px;color:white;filter:drop-shadow(0 1px 2px #10253f)}
+@media(max-width:360px){.life-period strong{font-size:1rem}.life-period span{max-width:87%}}
+/* Son dönem kartını yüzen vakit kartının üzerine kaydırabilmek için */ 
+#siyer-library.siyer-timeline:not(.show-doors){padding-bottom:155px}
+.siyer-timeline .life-period span{max-width:73%}
+@media(max-width:360px){.siyer-timeline .life-period span{max-width:86%}}
+
+/* Siyer — Peygamberimizin Âdetleri */
+#siyer-library:not(.habit-guide) .habit-filter,
+#siyer-library.habit-guide>:is(.siyer-intro,.siyer-mode-tabs),
+.habit-guide #siyer-list-title{display:none}
+#siyer-library.habit-guide:not(.show-doors){padding-bottom:180px;grid-template-columns:minmax(0,1fr)}
+.habit-guide .siyer-section-head{align-items:center}
+.habit-guide #siyer-list-count{color:#765422;font-size:.75rem;font-weight:600;letter-spacing:0;white-space:nowrap}
+.habit-filter{background:#fff9ee;border:1px solid #d5b779;border-radius:22px;color:#173754;font:inherit;font-size:.82rem;font-weight:600;padding:7px 10px;min-height:40px;max-width:73%}
+.habit-card{background:#fffdf7;border:1px solid #c9a162;border-radius:15px;overflow:hidden;color:#10253f}
+.habit-card summary{cursor:pointer;display:grid;grid-template-columns:50px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:12px;list-style:none}
+.habit-card summary::-webkit-details-marker{display:none}
+.habit-card img{border-radius:50%;outline:1px solid #bb9039;outline-offset:2px;object-fit:cover}
+.habit-card small{display:block;color:#875916;font-size:.69rem;font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+.habit-card strong{font:700 1.06rem/1.2 Georgia,serif;overflow-wrap:break-word}
+.habit-card summary svg{color:#986524;width:18px;transition:transform .18s}
+.habit-card[open] summary svg{transform:rotate(180deg)}
+.habit-card p{margin:0 13px 12px;color:#3c4c5b;font-size:.89rem;line-height:1.6}
+.habit-card button{display:block;background:#102e48;color:#fff8e7;border:0;border-radius:10px;margin:10px auto 14px;padding:11px 16px;font-size:.88rem;min-height:44px;max-width:94%}
+
+/* Siyer — Kur’an’da Peygamber */
+.verse-card[open] summary{background:linear-gradient(115deg,#0e2843,#153e51);color:white;margin-bottom:12px}
+.verse-card[open] summary :is(svg,small){color:#f4d693}
+.verse-card p{margin-bottom:6px}
+.verse-card .verse-refs{display:flex;align-items:center;flex-wrap:wrap;padding:0 12px;gap:5px}
+.verse-card .verse-refs button{display:inline-flex;align-items:center;justify-content:center;margin:0;min-height:36px;padding:6px 8px;color:#775113;background:#f8edd5;font-size:.75rem;font-weight:600;border-radius:7px}
+.verse-card .verse-refs svg{display:none}
+.verse-card .verse-refs button:active{background:#f1d193}
+
+/* Siyer — üç bölümün ortak okuma ekranı */
+#siyer-reader{background:#fffaf0;color:#10253f;overflow-wrap:break-word}
+#siyer-reader .siyer-reader-head{
+  grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;
+  padding:calc(10px + var(--safe-top)) 10px 14px;
+  background:linear-gradient(115deg,#0b223d,#12374c);border-bottom:1px solid #cca04a
+}
+#siyer-reader-back{width:44px;height:44px;border:0;color:#efc975}
+#siyer-reader-back svg{width:25px;height:25px}
+#siyer-reader .history-reader-ornament,#siyer-reader-head-title{display:none}
+#siyer-reader-kicker{display:block;color:#f4d591;font-size:.67rem;letter-spacing:.1em;line-height:1.45}
+#siyer-reader-kicker:before{content:"";display:block;margin:0 auto 6px;width:24px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32' stroke='%23ecc574' stroke-width='1.5' fill='none'%3E%3Cpath d='M0-15 11-11 15 0 11 11 0 15-11 11-15 0-11-11Z M0-11 11 0 0 11-11 0Z M-8-8H8V8H-8Z'/%3E%3Ccircle r='3'/%3E%3C/svg%3E")}
+#siyer-reader-title{font:700 clamp(1.12rem,5.6vw,1.55rem)/1.19 Georgia,serif;color:#fffdf5;margin:5px 0 0;text-wrap:balance}
+#siyer-reader .siyer-reader-body{width:min(100%,600px);padding:0 0 calc(30px + var(--safe-bottom))}
+#siyer-reader .siyer-artwork:not([hidden]){display:block;width:100%;height:clamp(155px,56vw,300px);object-fit:cover;border-bottom:2px solid #d5b16a}
+#siyer-reader .siyer-reader-hero,#siyer-reader-content,#siyer-reader-sources{background:none;border:0;box-shadow:none;border-radius:0;margin:0;padding:0 5%}
+#siyer-reader .siyer-reader-hero{padding-top:18px;text-align:center}
+#siyer-reader-period{display:flex;align-items:center;justify-content:center;gap:12px;color:#8c6019;font-size:.73rem;letter-spacing:.09em;line-height:1.5}
+#siyer-reader-period:before,#siyer-reader-period:after{content:"";flex:1;max-width:68px;height:1px;background:linear-gradient(90deg,transparent,#b28741)}
+#siyer-reader-period:after{transform:rotate(180deg)}
+#siyer-reader-summary{margin:10px 0 0;font:italic 1.06rem/1.5 Georgia,serif;color:#334962}
+#siyer-reader-content h3,#siyer-reader-content strong,#siyer-reader-sources strong{font:700 1.19rem/1.3 Georgia,serif;color:#112a46;margin:0 0 8px;display:block}
+#siyer-reader-content h3{font-size:1.34rem;margin-top:21px}
+#siyer-reader-content p{font-size:1rem;line-height:1.72;color:#263c51;margin:0 0 .9rem}
+#siyer-reader-content .siyer-meaning{background:linear-gradient(130deg,#fffdf8,#fcf0da);border:1px solid #cba252;padding:16px;margin:20px 0 0;color:#243b53;line-height:1.62;font-size:.98rem;border-radius:15px}
+#siyer-reader-content .siyer-evidence,#siyer-reader-sources{background:none;border:none;color:#35495a;font-size:.93rem;line-height:1.65;text-align:center}
+#siyer-reader-content .siyer-evidence{padding:0}
+#siyer-reader-content .siyer-evidence:before,#siyer-reader-sources:before{content:"✧";display:block;line-height:22px;margin:18px auto 12px;font-size:21px;color:#ae7a21;background:linear-gradient(90deg,transparent,#cba456 43%,transparent 43% 57%,#cba456 57%,transparent) center/100% 1px no-repeat}
+#siyer-reader-sources{font-size:.84rem;color:#645739}
+#siyer-reader-sources strong{font-size:1.05rem}
+#siyer-reader-sources a{text-decoration:underline;text-underline-offset:3px}
+#siyer-reader-content .siyer-verse-links{gap:8px;margin-top:14px}
+#siyer-reader-content .siyer-verse-link{flex:1 1 135px;justify-content:center;border-radius:12px;min-height:48px;background:#102e48;color:#fffaf0;font-size:.88rem;font-weight:700;padding:10px;gap:9px}
+#siyer-reader-content .siyer-verse-link svg{width:18px;height:18px;color:#efc66b}
+@media(max-height:520px){#siyer-reader .siyer-reader-head{position:relative}#siyer-reader-kicker:before{display:none}#siyer-reader .siyer-artwork:not([hidden]){height:42vh}}
+
+body.siyer-reading :is(#next-prayer-card.is-floating,#nur-bubble,#nur-greeting){visibility:hidden!important;pointer-events:none!important}

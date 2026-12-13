@@ -44,7 +44,7 @@
     }
     $('hadith-corpus-prev').disabled=state.page===0;$('hadith-corpus-next').disabled=state.page+1>=pages;
   }
-  async function open(key){
+  async function open(key,number){
     stop();if(!keys.includes(key))return;const token=generation;controller=new AbortController();const signal=controller.signal;
     $('hadith-topic-jump').hidden=true;$('hadith-reading-view').classList.add('is-corpus');document.querySelector('.hadith-reader-hero > span').textContent='ESER KÜTÜPHANESİ';$('hadith-records').hidden=true;$('hadith-record-list').replaceChildren();const status=$('hadith-data-status');status.hidden=false;status.textContent='Hadis kütüphanesi açılıyor…';
     $('hadith-reader-topic-title').textContent='Eser Kütüphanesi';$('hadith-reading-description').textContent='Kaynak numaraları ve tekrarlar korunur. Metni eksik kayıtlar ayrıca belirtilir.';
@@ -56,7 +56,11 @@
       $('hadith-topic-title').textContent='Eser Kütüphanesi';$('hadith-records').setAttribute('aria-label','Kaynak hadis kayıtları');
       const note=document.querySelector('#hadith-records > .hadith-source-note');note.replaceChildren(document.createTextNode('Veri: hadith-api. Türkçe çevirmen/baskı kaynağında belirtilmemiştir. Eksik metinler tamamlanmış sayılmaz. Türkçe bölüm başlıkları gezinme amacıyla düzenlenmiştir. '));
       const link=element('a','','Kaynak ve lisans');link.href='https://github.com/fawazahmed0/hadith-api/tree/'+index.revision;link.target='_blank';link.rel='noopener noreferrer';note.append(link);
-      status.hidden=true;$('hadith-records').hidden=false;controls();render();
+      status.hidden=true;$('hadith-records').hidden=false;controls();
+      if(number!=null){
+        $('hadith-corpus-search').value=String(number);filter();
+        $('hadith-record-list').firstElementChild?.scrollIntoView({block:'start'});
+      }else render();
     }catch(error){if(token!==generation||error.name==='AbortError')return;status.replaceChildren(document.createTextNode('Kütüphane açılamadı. '));const retry=element('button','hadith-source-back','Tekrar dene');retry.type='button';retry.addEventListener('click',()=>open(key));status.append(retry);}
   }
   async function lookup(key,number){
@@ -69,5 +73,15 @@
     if(!row?.arabic)throw Error('Metin bulunamadı');
     return row;
   }
-  window.NurHadithCorpus={open,stop,lookup};
+  
+  async function record(key,number){
+    if(!keys.includes(key))return;
+    if(cached?.key!==key){
+      const book=await json(key+'.json');
+      if(book.revision!==(await manifest()).revision)throw Error('Kaynak sürümü farklı');
+      cached=book;
+    }
+    return cached.records.find(item=>item.number===number);
+  }
+  window.NurHadithCorpus={open,stop,lookup,record};
 })();

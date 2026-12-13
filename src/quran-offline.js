@@ -31,7 +31,15 @@ async function download(ids){if(busy)return;busy=true;activeId=ids[0]||null;cont
  status('İndirme tamamlandı. İndirilen mealler ve Arapça metin çevrimdışı okunabilir.');
  }catch(e){status(controller.signal.aborted?'İndirme durduruldu. Tamamlanan mealler korunuyor; kalanları yeniden indirebilirsiniz.':'İndirme tamamlanamadı. Bağlantınızı ve cihazın boş alanını kontrol edip yeniden deneyin. Tamamlanan mealler korunuyor.');}finally{busy=false;activeId=null;await refresh();}}
 function offer(id){selectedOffer=id;dialog.querySelector('p').textContent='Seçtiğiniz meâli ve Arapça metni indirerek internet olmadan okuyabilirsiniz. İndirme internet ve depolama alanı kullanır. Diğer mealler otomatik indirilmez.';dialog.querySelector('[data-offer-source]').textContent=sources().find(s=>s.id===id)?.name||'Seçtiğiniz meal';if(!dialog.open)dialog.showModal();}
-window.NurQuranOffline={resolve,offer,refresh};
+async function visit(callback){
+ const ids=[...sources().map(s=>s.id),'quran-simple'];
+ for(const id of ids){
+  const stored=await get(id);
+  if(!stored?.data?.surahs)continue;
+  for(const s of stored.data.surahs)for(const a of s.ayahs)callback(id,s.number,a.numberInSurah,a.text);
+ }
+}
+window.NurQuranOffline={resolve,offer,refresh,visit};
 document.addEventListener('DOMContentLoaded',()=>{
  const select=document.getElementById('quran-translation-select');if(!select)return;
  ui=document.createElement('details');ui.id='quran-offline-downloads';ui.innerHTML=`<summary><svg class="quran-meal-symbol" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 5C8 2 3 3 2 4v16c3-2 7-2 10 0 3-2 7-2 10 0V4c-3-2-7-1-10 1Zm0 0v15"/></svg><span class="quran-meal-summary-copy"><small>MEAL KAYNAĞI</small><strong data-selected-name></strong></span><span class="quran-meal-chevron" aria-hidden="true">⌄</span></summary><div class="quran-meal-panel"><h3>Meal seçimi ve çevrimdışı okuma</h3><p>Meali seçin; indirmek isteğe bağlıdır.</p><div data-list role="radiogroup" aria-label="Meal kaynağı"></div><button type="button" class="quran-primary-btn" data-all>↓ Tüm mealleri indir</button><button type="button" class="quran-secondary-btn" data-cancel hidden>İndirmeyi durdur</button><p>Yalnızca seçerek indirdiğiniz mealler cihazınızda saklanır. Tefsir ve dış kaynaklar internet gerektirir.</p><p role="status" aria-live="polite"></p></div>`;

@@ -1,3 +1,4 @@
+import {assistantIndex} from './assistant-index.mjs';
 import { extractMedia } from "./extract-media.mjs";
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -5,12 +6,12 @@ import releaseHistory from "./release-history.cjs";
 
 const root=resolve(import.meta.dirname,"..");
 const site=process.argv.includes("--site");
-const output=resolve(root,site?"site":"www");
+const output=resolve(root,site?"site":process.argv.includes('--ai-preview')?"work/ai-preview":"www");
 const source=resolve(root,"src/index.html");
 const destination=resolve(output,"index.html");
 let html=await readFile(source,"utf8");
-if(site) html=html.replace('<link rel="stylesheet" href="classic/home.css">','').replace('<script src="classic/home.js"></script>','');
-else await cp(resolve(root,'src/classic'),resolve(output,'classic'),{recursive:true});
+if(site) html=html.replace('<link rel="stylesheet" href="classic/home.css">','');
+else await cp(resolve(root,'src/classic'),resolve(output,'classic'),{recursive:true,filter:file=>!file.endsWith('.png')&&!file.endsWith('.js')});
 const history=await releaseHistory.createHistory();
 const historyTag=/<script type="application\/json" id="nur-release-history">[\s\S]*?<\/script>/;
 if(!historyTag.test(html))throw new Error('Sürüm notları alanı bulunamadı');
@@ -91,6 +92,11 @@ await cp(resolve(root,"android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png")
 html=html.replace('</head>','<link rel="icon" type="image/png" href="assets/salat-icon.png"><link rel="apple-touch-icon" href="assets/salat-icon.png"></head>');
 // Warm the Arabic font before surah names render; it is bundled for offline use.
 html=html.replace('</head>','<link rel="preload" href="assets/font-noto-naskh-arabic/files/noto-naskh-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n</head>');
+if(process.argv.includes('--ai-preview')){
+ if(site)throw Error('Yalnızca yerel geliştirici önizlemesi');
+ await build({entryPoints:[resolve(root,'src/assistant-gemini.mjs')],outfile:resolve(assets,'assistant-gemini.js'),bundle:true,format:'iife',target:'chrome90',minify:true});
+ html=html.replace('connect-src ','connect-src https://content-firebaseappcheck.googleapis.com https://firebasevertexai.googleapis.com ').replace('</body>','<script src="assets/assistant-gemini.js"></script></body>');
+}
 await writeFile(destination,html,"utf8");
 console.log(`${site?"NUR site":"Mobil web"} paketi hazırlandı: ${destination}`);
 
@@ -98,6 +104,8 @@ await cp(resolve(root,"src/quran-design"),resolve(output,"quran-design"),{recurs
 
 await cp(resolve(root,"src/hadith-corpus"),resolve(output,"hadith-corpus"),{recursive:true,force:true});
 
+await assistantIndex(output);
+await cp(resolve(root,"src/assistant-search.js"),resolve(output,"assistant-search.js"));
 await cp(resolve(root,"src/dua-design"),resolve(output,"dua-design"),{recursive:true,force:true});
 
 await cp(resolve(root,"src/sermon-design"),resolve(output,"sermon-design"),{recursive:true,force:true});

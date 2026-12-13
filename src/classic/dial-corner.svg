@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 174" preserveAspectRatio="none">
+ <defs>
+  <pattern id="star" width="16" height="16" patternUnits="userSpaceOnUse">
+   <path d="M0 0L8 3 16 0 13 8 16 16 8 13 0 16 3 8Z M3 3H13V13H3Z M8 1L15 8 8 15 1 8Z" stroke="#dbad51" stroke-width=".55" fill="none"/>
+  </pattern>
+  <path id="corner" d="M0 55Q3 39 15 38Q14 25 25 25Q25 14 38 15Q39 3 55 0H0Z" stroke="#daa749" stroke-width=".8" fill="url(#star)"/>
+ </defs>
+ <use xlink:href="#corner"/><use xlink:href="#corner" transform="translate(360) scale(-1 1)"/>
+</svg>

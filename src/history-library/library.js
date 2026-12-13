@@ -27,6 +27,10 @@ function init(){
   const text=dynamic?plain([dynamic.intro,...dynamic.chapters.flatMap(c=>[...c.text,c.fact||''])].join(' ')):[...target.querySelectorAll('.history-reader-hero p,.history-article p,.history-fact')].map(e=>e.textContent).join(' ');
   return {id:'period-'+key,title,kind:'periods',collections:['seljuk','ottoman'].includes(key)?['turkish']:[],date:dynamic?.range||target.querySelector('.history-reader-hero small')?.textContent||'',sortYear:({jahiliyyah:-600,prophet:610,rashidun:632})[key]??parseInt(dynamic.range,10),headings,searchText:text,button};
  });
+ window.SalatHistoryLibrary.periods=periodRecords;
+ window.SalatHistoryLibrary.openEntry=id=>{
+  if(byId.has(id))open(id);else periodRecords.find(r=>r.id===id)?.button.click();
+ };
  const searchable=new Map([...records,...periodRecords].map(r=>[r.id,{
   title:normalize([r.title,r.headings||'',...(r.sections||[]).map(x=>x.title)].join(' ')),
   content:normalize([r.title,r.region||'',r.date,r.summary||'',r.headings||'',r.searchText||'',...(r.sections||[]).flatMap(x=>[x.title,x.text])].join(' '))

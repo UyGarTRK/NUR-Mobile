@@ -1,20 +1,41 @@
 {
-  "baseVersionCode": 129,
+  "baseVersionCode": 130,
   "changes": [
-    "Ana sayfadaki cami manzarası, seçili konumun namaz vakitlerine göre gün içinde altı farklı görünüme geçiyor.",
-    "Ana sayfa Klasik Madalyon tasarımıyla yenilendi. Namaz Vakitleri satırından önceki ve sonraki günün saatlerine ulaşabilirsiniz.",
-    "Peygamberler Tarihi, 25 özel madalyon ve Kemerli Galeri okuma ekranıyla yenilendi.",
-    "İlmihal’in 13 başlığındaki konular İkonlu Dizin görünümüne geçti. Seçtiğiniz konunun simgesi okuma ekranında da görünüyor.",
-    "İlmihal ana menüsü, konu listeleri ve okuma ekranları Kemerli Kütüphane tasarımıyla yenilendi.",
-    "İlmihal’de 85 konuya aranabilir soru-cevaplar ve günlük hayat örnekleri, 12 konuya ek sahih hadisler eklendi.",
-    "İlmihal’e Kur’an İbadetleri (30 konu), Hadis İbadetleri (35 konu, 48 sahih rivayet) ve İbadet ve Ruh Sağlığı (20 yazı) eklendi.",
-    "Oruç Kaideleri, Oruç ve Sağlık ve Kur’an’da Oruç konuları numaralı madalyonlarla açılır listeye dönüştürüldü.",
-    "Oruç Rehberi, üç başlığa özel madalyonlar ve kısa açıklamalarla yenilendi.",
-    "Oruç Rehberi’ne üç başlık eklendi: Oruç Kaideleri, Oruç ve Sağlık, Kur’an’da Oruç.",
-    "Ramazan İmsakiyesi’nde işaretlediğiniz günler Oruç Günlüğü ile birlikte güncellenir.",
-    "Oruç Takibi’ne Ramazan İmsakiyesi eklendi. Yıl ve gün seçerek konumunuza göre imsak, iftar ve diğer vakitleri görebilirsiniz."
+    "Siyer’in üç okuma ekranı yenilendi. 108 konuya temsili görseller eklendi. Açıklamalar, rivayetler ve ayet bağlantıları ayrı alanlarda sunuluyor.",
+    "Siyer içindeki Kur’an’da Peygamber bölümüne 32 görselli açılır kart ve beş konu filtresi eklendi. Kartlardaki ayetlere dokunarak Kur’an okuyucusuna geçebilirsiniz.",
+    "Peygamberimizin Âdetleri bölümünde 60 görselli kartı altı konuya göre filtreleyebilir, kısa açıklamadan rivayete ve kaynağına geçebilirsiniz.",
+    "Peygamberimizin Hayatı bölümünde 16 dönemi temsili görsellerle zaman çizelgesinde takip edebilir, dönem veya olay arayabilirsiniz.",
+    "Siyer girişinde Peygamberimizin Hayatı, Peygamberimizin Âdetleri ve Kur’an’da Peygamber bölümleri görselli kartlarda sunuluyor.",
+    "Tesbihat artık açılır rehber şeklinde. Zikre dokunarak Arapça metni, okunuşu, anlamı ve kaynağı görebilir, tekrar sayısını Zikirmatik’e aktarabilirsiniz.",
+    "Dini Gündem, Manşet ve Liste düzenine geçti. Haberlerde kaynağın sunduğu fotoğraflar, fotoğraf yüklenemediğinde temsili görseller gösteriliyor.",
+    "Salât asistanı sorulardaki anahtar kelimeleri başlıklarda ve içeriklerde arıyor. Yanıttan ilgili kayda geçebilir, ifadeyi tırnak içine alarak tam eşleşme arayabilirsiniz. Aramaya altı hadis kitabı ve cihazdaki mealler de dahil edildi.",
+    "Salât asistanı Altın Madalyon simgesi ve Gece Hilali sohbet ekranıyla yenilendi. Hızlı sorular arasında kaydırarak Eğitim seçeneğine de ulaşabilirsiniz.",
+    "Keşfet ve Devam Et bölümündeki kısayollar artık içerikten kısa bir önizleme ve varsa tarih veya kaynak gösteriyor. Haftanın hutbesi tam genişlikte yer alıyor.",
+    "Namaz Vakitleri bölümünde dünün ve yarının saatlerini yan yana karşılaştırabilir, bir saate dokunarak ilgili ayın imsakiyesini açabilirsiniz.",
+    "Hikâyeler bölümünde Ayet, Hadis, Dua ve Esmâül Hüsnâ için Altın Madalyon simgeleri eklendi. Çevrelerindeki halkalar gün içinde görüntülediğiniz hikâyeleri gösteriyor.",
+    "Bugünün İmsakiyesi, vakit simgeleri ve sıradaki vakti vurgulayan Altın Şerit görünümüne geçti. Takvim simgesinden aylık imsakiyeyi açabilirsiniz.",
+    "Sıradaki Vakit kartı Altın Kadran tasarımıyla yenilendi. Altı vakte özel manzara, ilerleme halkası ve geri sayım hareketli kartta da görünüyor.",
+    "Ana sayfanın önceki kart ve menü düzeni geri geldi. Ortak üst görseli kullanan tüm sayfalarda Sade Panorama tasarımı, vakte göre değişen manzara ve tarih ile hava durumu şeridi bulunuyor."
   ],
   "history": [
+    {
+      "versionCode": 130,
+      "versionName": "0.3.18-test",
+      "changes": [
+        "Ana sayfadaki cami manzarası, seçili konumun namaz vakitlerine göre gün içinde altı farklı görünüme geçiyor.",
+        "Ana sayfa Klasik Madalyon tasarımıyla yenilendi. Namaz Vakitleri satırından önceki ve sonraki günün saatlerine ulaşabilirsiniz.",
+        "Peygamberler Tarihi, 25 özel madalyon ve Kemerli Galeri okuma ekranıyla yenilendi.",
+        "İlmihal’in 13 başlığındaki konular İkonlu Dizin görünümüne geçti. Seçtiğiniz konunun simgesi okuma ekranında da görünüyor.",
+        "İlmihal ana menüsü, konu listeleri ve okuma ekranları Kemerli Kütüphane tasarımıyla yenilendi.",
+        "İlmihal’de 85 konuya aranabilir soru-cevaplar ve günlük hayat örnekleri, 12 konuya ek sahih hadisler eklendi.",
+        "İlmihal’e Kur’an İbadetleri (30 konu), Hadis İbadetleri (35 konu, 48 sahih rivayet) ve İbadet ve Ruh Sağlığı (20 yazı) eklendi.",
+        "Oruç Kaideleri, Oruç ve Sağlık ve Kur’an’da Oruç konuları numaralı madalyonlarla açılır listeye dönüştürüldü.",
+        "Oruç Rehberi, üç başlığa özel madalyonlar ve kısa açıklamalarla yenilendi.",
+        "Oruç Rehberi’ne üç başlık eklendi: Oruç Kaideleri, Oruç ve Sağlık, Kur’an’da Oruç.",
+        "Ramazan İmsakiyesi’nde işaretlediğiniz günler Oruç Günlüğü ile birlikte güncellenir.",
+        "Oruç Takibi’ne Ramazan İmsakiyesi eklendi. Yıl ve gün seçerek konumunuza göre imsak, iftar ve diğer vakitleri görebilirsiniz."
+      ]
+    },
     {
       "versionCode": 129,
       "versionName": "0.3.17-test",
