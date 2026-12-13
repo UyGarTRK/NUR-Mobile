@@ -9,6 +9,8 @@ const output=resolve(root,site?"site":"www");
 const source=resolve(root,"src/index.html");
 const destination=resolve(output,"index.html");
 let html=await readFile(source,"utf8");
+if(site) html=html.replace('<link rel="stylesheet" href="classic/home.css">','').replace('<script src="classic/home.js"></script>','');
+else await cp(resolve(root,'src/classic'),resolve(output,'classic'),{recursive:true});
 const history=await releaseHistory.createHistory();
 const historyTag=/<script type="application\/json" id="nur-release-history">[\s\S]*?<\/script>/;
 if(!historyTag.test(html))throw new Error('Sürüm notları alanı bulunamadı');
@@ -41,7 +43,7 @@ if(requirements&&!site){const silent=JSON.parse(requirements[1]).silentAudio;if(
 
 await cp(resolve(root,"src/quran-offline.js"),resolve(output,"quran-offline.js"));
 await cp(resolve(root,"src/widgets"),resolve(output,"widgets"),{recursive:true});
-for(const name of ["fasting.js","fasting.css"]) await cp(resolve(root,"src",name),resolve(output,name));
+for(const name of ["prophets.css","prophets-medallions.png","ilmihal.css","ilmihal.png","ilmihal-topics.png","fasting.js","fasting.css","fasting-medallions.png"]) await cp(resolve(root,"src",name),resolve(output,name));
 await cp(resolve(root,"src/mufassir-design"),resolve(output,"mufassir-design"),{recursive:true});
 const assets=resolve(output,"assets");
 await mkdir(assets,{recursive:true});

@@ -1,0 +1,43 @@
+#ilmihal-page .siyer-shell{max-width:760px;margin-inline:auto;color:#102e45}
+#ilmihal-page .ih-icon{display:block;flex:none;width:43px;height:43px;background:url(ilmihal.png) var(--ix) var(--iy)/400% 400% no-repeat;filter:drop-shadow(0 2px 1px #33200026)}
+#ilmihal-page .ih-title{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;margin:14px 0;color:#102e45;font:700 1.375rem/1.3 'Playfair Display',serif}
+#ilmihal-page .ih-title:before,#ilmihal-page .ih-title:after{content:'';height:1px;flex:1;max-width:40px;background:#c6a365}
+#ilmihal-page .ih-title .ih-icon{width:38px;height:38px}
+#ilmihal-arches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#ilmihal-page .ih-entry{display:flex;align-items:center;gap:11px;width:100%;min-width:0;text-align:left;cursor:pointer;padding:9px 0;background:none;border:0;color:inherit;font:inherit}
+#ilmihal-page .ih-entry b{display:block;font:700 1.06rem/1.32 'Playfair Display',serif;overflow-wrap:anywhere}
+#ilmihal-page .ih-entry small{display:block;margin-top:4px;font-size:.78rem;color:#6b6354;line-height:1.4}
+#ilmihal-page #ilmihal-arches button{flex-direction:column;text-align:center;gap:6px;padding:12px 3px;color:#fff6dc;background:linear-gradient(#193950,#0d2a3c);border:3px double #c5a15b;border-radius:60px 60px 13px 13px}
+#ilmihal-arches .ih-icon{width:56px;height:56px;margin:3px auto}
+#ilmihal-page #ilmihal-arches b{font-size:clamp(.8rem,3.85vw,1rem);overflow-wrap:normal}
+#ilmihal-page #ilmihal-arches small{color:#e9cc91;margin-top:auto}
+#ilmihal-page .ih-label{font-weight:700;letter-spacing:1.6px;font-size:.7rem;color:#886225;margin:16px 2px 9px;text-transform:uppercase}
+#ilmihal-page .ih-list{display:block;background:#fffcf5;border:1px solid #d6ba82;border-radius:16px;padding:0 12px}
+#ilmihal-page .ih-list:empty{display:none}
+#ilmihal-page .ih-list button+button{border-top:1px solid #e9d9b8}
+#ilmihal-page .ih-list button:after{content:'›';font:24px Georgia;margin-left:auto;color:#a07631}
+#ilmihal-page .ih-list button:hover{background:#fcf1d8}
+#ilmihal-page .ih-topic-art{background-image:url(ilmihal-topics.png)}
+#ilmihal-page #ilmihal-list{background:none;border:none;padding:0}
+#ilmihal-page #ilmihal-list .ih-entry{background:#fffcf6;border:1px solid #ddc89e;border-left:5px solid #205749;border-radius:12px;padding:11px 9px;margin-bottom:9px;box-shadow:0 4px 10px #573c1310}
+#ilmihal-page #ilmihal-list .ih-entry:nth-child(even){border-left-color:#c69d51}
+#ilmihal-page #ilmihal-list .ih-entry:is(:hover,:focus-visible){background:#fcf1d8}
+#ilmihal-list .ih-entry .ih-icon+span{min-width:0;overflow-wrap:anywhere}
+#ilmihal-page #ilmihal-title{overflow-wrap:anywhere}
+#ilmihal-page .ilmihal-back{background:none;color:#76531d;border:0;font:600 .9rem 'DM Sans',sans-serif;cursor:pointer;padding:0}
+#ilmihal-page .ih-tools{display:flex;align-items:center;gap:7px}
+#ilmihal-page .ih-tools .ih-icon,#ilmihal-page .siyer-reader-sources .ih-icon{width:31px;height:31px}
+#ilmihal-page .ih-tools input,#ilmihal-page #ilmihal-kind{width:0;flex:1;min-width:0;border:1px solid #d8c298;background:#fffdf8;border-radius:12px;padding:10px 6px;font:inherit;color:inherit}
+#ilmihal-page .ih-note{font-size:.83rem;color:#655746;line-height:1.55;margin:12px 0}
+#ilmihal-page .siyer-reader-article{padding:0;background:none;box-shadow:none;border:0}
+#ilmihal-body .ih-piece{border-left:2px solid #cbac6b;margin:12px 6px;padding:1px 15px}
+#ilmihal-body h4{font:700 1.06rem 'Playfair Display',serif;color:#215749;margin:10px 0 5px}
+#ilmihal-body .ih-piece p{margin:6px 0 12px;font-size:.95rem;line-height:1.6}
+#ilmihal-page .siyer-reader-sources h3{display:flex;align-items:center;gap:8px}
+@media(max-width:350px){#ilmihal-page .ih-title{font-size:1.14rem}#ilmihal-page #ilmihal-arches b{font-size:.76rem}}
+@media(max-width:300px){#ilmihal-arches{grid-template-columns:1fr}#ilmihal-page #ilmihal-arches button{border-radius:18px}}
+
+#ilmihal-page #ilmihal-category{font-size:.8rem;letter-spacing:.05em}
+#ilmihal-page #ilmihal-source{font-size:.9rem;line-height:1.45;display:inline-block;padding:6px 0}
+#ilmihal-page #ilmihal-title{border:0}
+#ilmihal-page #ilmihal-arches .ih-icon{width:54px;height:54px}

@@ -59,5 +59,15 @@
       status.hidden=true;$('hadith-records').hidden=false;controls();render();
     }catch(error){if(token!==generation||error.name==='AbortError')return;status.replaceChildren(document.createTextNode('Kütüphane açılamadı. '));const retry=element('button','hadith-source-back','Tekrar dene');retry.type='button';retry.addEventListener('click',()=>open(key));status.append(retry);}
   }
-  window.NurHadithCorpus={open,stop};
+  async function lookup(key,number){
+    if(!keys.includes(key))throw Error('Kaynak bulunamadı');
+    const index=await manifest();
+    const data=cached?.key===key?cached:await json(key+'.json');
+    if(data.key!==key||data.revision!==index.revision)throw Error('Kaynak sürümü farklı');
+    cached=data;
+    const row=data.records.find(item=>Number(item.number)===number);
+    if(!row?.arabic)throw Error('Metin bulunamadı');
+    return row;
+  }
+  window.NurHadithCorpus={open,stop,lookup};
 })();
