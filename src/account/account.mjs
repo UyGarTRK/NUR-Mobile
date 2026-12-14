@@ -21,6 +21,17 @@ function render(){
  $('account-name').textContent=user?.displayName||'Profilim';
  $('account-avatar').textContent=(user?.displayName||'N').trim().slice(0,1).toLocaleUpperCase('tr-TR');
  $('account-badge').textContent=signed?(user.emailVerified?'E-posta doğrulandı':'Doğrulama bekleniyor'):'Misafir · Bu cihazda';$('account-email-label').textContent=user?.email||'Misafir';
+ if(panel.classList.contains('medal-profile')){
+  panel.classList.toggle('is-guest',!signed);
+  $('account-name').textContent=signed?(user.displayName||'Profilim'):'Misafir';
+  $('account-email-label').textContent=signed?user.email:'Kayıtlarınız bu cihazda';
+  const words=(user?.displayName||user?.email||'S').trim().split(/\s+/);
+  $('account-avatar').textContent=(words[0].slice(0,1)+(words.length>1?words[words.length-1].slice(0,1):'')).toLocaleUpperCase('tr-TR');
+  if(!signed){
+   for(const id of ['account-edit-name','account-logout'])$(id).closest('details').open=false;
+   $('account-sync').closest('details').open=true;
+  }
+ }
  $('account-verify').hidden=!signed||user.emailVerified;$('account-sync').disabled=!signed||!user.emailVerified;
  if(document.activeElement!==$('account-edit-name'))$('account-edit-name').value=user?.displayName||'';
  $('account-conflict').hidden=!pending?.conflicts?.length;$('account-apply-remote').hidden=!pending||!!pending.conflicts.length;
@@ -92,6 +103,38 @@ async function authenticate(event){event.preventDefault();if(authBusy)return;aut
  await activate(result.user);
  }catch(e){message(errorMessage(e));}finally{authBusy=false;submit.disabled=false;render();}}
 async function logout(){if(!user)return;cache();authBusy=true;try{await signOut(auth);await activate(null);}finally{authBusy=false;}}
+function initMobileProfile(){
+ panel.classList.add('medal-profile');
+ const icon=name=>{const i=document.createElement('i');i.dataset.lucide=name;i.setAttribute('aria-hidden','true');return i};
+ function fold(card,title,symbol,expanded){
+  const details=document.createElement('details'),summary=document.createElement('summary');
+  summary.append(icon(symbol),document.createTextNode(title),icon('chevron-down'));
+  details.open=expanded;
+  details.append(summary,...card.childNodes);
+  details.querySelector('h3')?.remove();
+  card.append(details);
+ }
+ const auth=panel.querySelector('[data-auth]');
+ fold(auth,'Hesabınıza bağlanın','user-round',true);
+ const progress=$('account-sync').closest('section');
+ fold($('account-edit-name').closest('section'),'Profil bilgilerim','user-round',false);
+ fold(progress,'İlerlemem ve bulut kaydım','cloud',true);
+ fold($('account-logout').closest('section'),'Hesap güvenliği','shield-check',false);
+ const symbols=['book-marked','book-open','circle-dot','graduation-cap','moon-star'];
+ progress.querySelectorAll('li').forEach((li,i)=>li.prepend(icon(symbols[i])));
+ const info=document.createElement('section');
+ info.className='nur-profile-card';
+ info.append(panel.querySelector('.account-identity>p'),progress.querySelector('ul').cloneNode(true));
+ fold(info,'Neler eşitlenir?','cloud',false);
+ auth.append(info);
+ for(const input of panel.querySelectorAll('input:not([type=hidden])')){
+  const field=document.createElement('span');field.className='medal-field';
+  input.before(field);field.append(icon(input.type==='email'?'mail':input.type==='password'?'lock-keyhole':'user-round'),input);
+ }
+ const guest=document.createElement('span');guest.className='guest-icon';
+ guest.append(icon('user-round'));$('account-avatar').after(guest);
+ window.lucide?.createIcons({nodes:[panel]});
+}
 function initUI(){
  panel=$('settings-profile-panel');panel.innerHTML=`<header class="settings-detail-heading"><button type="button" data-settings-home aria-label="Ayarlar listesine dön"><i data-lucide="arrow-left"></i></button><span class="settings-return-label">Ayarlar listesine dön</span></header>
  <section class="section-card nur-profile-card account-identity"><div class="nur-profile-heading"><span id="account-avatar" class="nur-profile-avatar" aria-hidden="true">N</span><div><h3 id="account-name">Profilim</h3><p id="account-email-label">Misafir</p></div></div><span id="account-badge" class="account-badge">Bu cihazda kullanılıyor</span><p>Kur’an, zikir, oruç ve eğitim ilerlemenize uygulama ve sitede aynı hesapla devam edin.</p></section>
@@ -104,6 +147,7 @@ function initUI(){
  </div>
  <section class="section-card nur-profile-card account-feedback" aria-label="Hesap durumu"><p id="account-status" role="status" aria-live="polite"></p><button id="account-apply-remote" type="button" hidden>Güncel kayıtları aç</button><div id="account-conflict" hidden><h3>Kayıt Seçimi</h3><p>Aynı kayıt iki cihazda değişmiş. Hangi sürümle devam etmek istediğinizi seçin.</p><div class="nur-profile-actions"><button id="account-use-local" type="button">Bu cihazdaki kaydı kullan</button><button id="account-use-cloud" class="account-secondary" type="button">Buluttaki kaydı kullan</button></div></div></section>`;
  status=$('account-status');
+ if(document.querySelector('link[href="classic/home.css"]'))initMobileProfile();
  function setMode(mode){const register=mode==='register';$('account-mode').value=mode;$('account-register-name-label').hidden=!register;$('account-register-name').required=register;$('account-password-confirm-label').hidden=!register;$('account-password-confirm').required=register;$('account-password-confirm').value='';$('account-password').autocomplete=register?'new-password':'current-password';$('account-password').minLength=register?8:1;$('account-password-help').textContent=register?'En az 8 karakterli bir şifre belirleyin. Kullanıcı adınız profilinizde görünür.':'Hesabınıza e-posta adresiniz ve şifrenizle giriş yapın.';$('account-submit').textContent=register?'Hesap oluştur':'Giriş yap';$('account-reset').hidden=register;panel.querySelectorAll('[data-account-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.accountMode===mode)));}
  panel.querySelectorAll('[data-account-mode]').forEach(button=>button.onclick=()=>setMode(button.dataset.accountMode));
  $('account-mode').onchange=()=>setMode($('account-mode').value);

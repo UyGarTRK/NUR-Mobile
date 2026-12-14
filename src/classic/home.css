@@ -314,6 +314,13 @@ button#nur-greeting{border-radius:22px;font-family:"DM Sans",sans-serif}
 #nur-assistant #nur-chat-clear{font-size:0;vertical-align:middle;background:center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe6ac' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7'/%3E%3C/svg%3E")}
 #nur-assistant #nur-chat-close{vertical-align:middle}
 #nur-assistant.welcome #nur-chat-log{flex:0 1 auto;padding:0;text-align:center}
+#nur-assistant:not(.welcome) #nur-chat-log{
+ background:linear-gradient(#071932,rgba(7,25,50,.52) 32%,rgba(7,25,50,.52) 78%,#071932),
+            url(chat-sky.webp);
+ background-position:center bottom;
+ background-size:100% min(18vw,90px);
+ background-repeat:no-repeat;
+}
 .salat-welcome{font-size:15px;color:#fff7e5;line-height:1.5}
 .salat-welcome:before{content:"";display:block;aspect-ratio:570/110;background:linear-gradient(#0b1e37,transparent 24%,transparent 80%,#071932),url(chat-sky.webp) center/cover}
 .salat-welcome strong{display:block;font:700 clamp(20px,5.4vw,26px)/1.45 "Playfair Display",serif}
@@ -505,3 +512,191 @@ button#nur-greeting{border-radius:22px;font-family:"DM Sans",sans-serif}
 @media(max-height:520px){#siyer-reader .siyer-reader-head{position:relative}#siyer-reader-kicker:before{display:none}#siyer-reader .siyer-artwork:not([hidden]){height:42vh}}
 
 body.siyer-reading :is(#next-prayer-card.is-floating,#nur-bubble,#nur-greeting){visibility:hidden!important;pointer-events:none!important}
+
+/* Salât — Ayarlar ana menüsü */
+#settings-page #settings-back{background:transparent;border:0;padding:0;gap:7px;margin:0 0 8px;color:#835a1b;font-size:.82rem}
+#settings-page #settings-back svg{width:21px;height:21px}
+#settings-hub{grid-template-columns:minmax(0,1fr);gap:17px;padding-bottom:154px}
+#settings-hub .salat-settings-group h3{margin:0 0 8px 4px;font:700 .72rem/1.4 "DM Sans",sans-serif;color:#8c5c1d;text-transform:uppercase;letter-spacing:.13em}
+#settings-hub .salat-settings-group>div{border:1px solid #ddc8a2;border-radius:16px;background:#fffdf7;padding:0 11px;box-shadow:0 3px 10px #38250906}
+#settings-hub .settings-category{grid-template-columns:42px minmax(0,1fr) 17px;gap:11px;min-height:76px;padding:12px 0;background:none;border:0;border-radius:0;box-shadow:none;color:#102a43;text-align:left}
+#settings-hub .settings-category+.settings-category{border-top:1px solid #e9deca}
+#settings-hub .settings-category-copy strong{font:700 1rem/1.32 "Playfair Display",Georgia,serif;overflow-wrap:break-word}
+#settings-hub .settings-category-copy small{display:block;color:#546275;font-size:.81rem;line-height:1.4;white-space:normal;overflow-wrap:anywhere;overflow:visible;margin-top:4px}
+#settings-hub .settings-category-icon{width:42px;height:42px;border:1px solid #e3c787;border-radius:13px;color:#925b17;background:linear-gradient(135deg,#fffdfa,#f5e4bb);box-shadow:inset 0 0 0 2px #fff9ec}
+#settings-hub .settings-category-icon svg{width:33px;height:33px}
+#settings-hub .settings-category>svg{width:18px;height:18px;color:#95601c}
+#settings-hub>[data-settings-panel="profile"]{min-height:108px;grid-template-columns:51px minmax(0,1fr) 18px;border:1px solid #c6a15b;border-radius:17px;padding:16px 13px;color:#fffdf6;background:radial-gradient(circle at 96% 110%,transparent 21%,#cfab6926 21.4%,transparent 22%,transparent 28%,#cfab6922 28.5%,transparent 29%),linear-gradient(120deg,#0a233c,#194256)}
+#settings-hub>[data-settings-panel="profile"] .settings-category-icon{background:#0b2841;border-radius:50%;width:51px;height:51px;box-shadow:inset 0 0 0 3px #0b2841,inset 0 0 0 4px #d9ac54;color:#ffda81}
+#settings-hub>[data-settings-panel="profile"] strong{font-size:1.13rem;color:#fffdf6}
+#settings-hub #profile-menu-summary{color:#ecf1f5}
+#settings-hub>[data-settings-panel="profile"]>svg{color:#ffdc88}
+@media(max-width:355px){#settings-hub .settings-category{gap:7px}#settings-hub .salat-settings-group>div{padding:0 8px}#settings-hub .settings-category-copy strong{font-size:.94rem}}
+
+/* Mobil profil – Madalyonlu Rehber */
+#settings-profile-panel.medal-profile{padding-bottom:160px;color:#102942;min-width:0}
+.medal-profile .nur-profile-card{border:1px solid #dfc99e;border-radius:17px;background:#fffdf7;padding:15px;box-shadow:0 3px 8px #54350906;margin:0 0 12px}
+.medal-profile .account-identity{background:radial-gradient(ellipse at 50% 0%,#f7e8c7,transparent 68%),#fffcf4;text-align:center}
+.medal-profile .nur-profile-heading{display:flex;flex-direction:column;gap:6px;margin:0}
+.medal-profile .nur-profile-heading>div{max-width:100%}
+.medal-profile .nur-profile-heading :is(.guest-icon,.nur-profile-avatar){display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#102d45;outline:1px solid #c49845;outline-offset:-5px;border:1px solid #edc671;color:#ffda87;font:700 20px "Playfair Display",serif}
+.medal-profile .guest-icon svg{width:30px;height:30px;color:#ffda87}
+.medal-profile.is-guest #account-avatar,.medal-profile:not(.is-guest) .nur-profile-heading .guest-icon,.medal-profile.is-guest #account-badge{display:none}
+.medal-profile .nur-profile-heading{position:relative}
+.medal-profile .nur-profile-heading:before,.medal-profile .nur-profile-heading:after{position:absolute;top:18px;color:#b98b3e}
+.medal-profile .nur-profile-heading:before{content:"✧ ──";left:10%}
+.medal-profile .nur-profile-heading:after{content:"── ✧";right:10%}
+#settings-profile-panel.medal-profile #account-name{margin:0;font-size:1.32rem}
+.medal-profile #account-email-label,.medal-profile #account-badge{margin:4px 0 0;color:#79551c;background:none;border:none;padding:0}
+.medal-profile summary{display:grid;grid-template-columns:32px minmax(0,1fr) 17px;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:44px;font:700 1rem/1.35 "Playfair Display",serif}
+.medal-profile summary::-webkit-details-marker{display:none}
+.medal-profile svg{width:18px;height:18px;color:#94651f;flex:none}
+.medal-profile summary svg:first-child{width:32px;height:32px;padding:6px;background:#f9edcf;border-radius:10px}
+.medal-profile details[open]>summary svg:last-child{transform:rotate(180deg)}
+.medal-profile [data-auth]{background:none;border:0;padding:0;box-shadow:none}
+.medal-profile [data-auth]>details{background:#fffdf7;border:1px solid #dfc99e;border-radius:17px;padding:14px;margin-bottom:12px}
+#settings-profile-panel.medal-profile .account-mode-switch{border:1px solid #e3d3b4;background:#f2ebdc;border-radius:14px;padding:4px;gap:4px;margin:10px 0}
+.medal-profile .account-mode-switch button{padding:7px 3px}
+#settings-profile-panel.medal-profile .account-mode-switch button{border:none;background:none}
+#settings-profile-panel.medal-profile .account-mode-switch [aria-pressed=true]{background:#102e48;color:white}
+.medal-field{position:relative;display:block}
+.medal-field svg{position:absolute;top:50%;left:12px;transform:translateY(-50%)}
+#settings-profile-panel .medal-field input{padding-left:40px}
+.medal-profile .nur-profile-actions{flex-direction:column;gap:2px}
+#settings-profile-panel.medal-profile .nur-profile-card button{width:100%;font-weight:700;margin:0;font-size:.83rem}
+#settings-profile-panel.medal-profile .account-secondary{border:none;background:transparent;color:#80571d}
+#settings-profile-panel.medal-profile .account-records{padding:0;list-style:none}
+.medal-profile .account-records li{display:flex;align-items:center;gap:10px;padding:9px 0}
+.medal-profile .account-records li+li{border-top:1px solid #efe4ce}
+.medal-profile .nur-profile-note{background:none;text-align:center;padding:0}
+.medal-profile .nur-profile-card p{line-height:1.55;margin:10px 0;color:#526276}
+.medal-profile .account-feedback{padding:12px;text-align:center}
+
+/* Kişiselleştirme — Sekmeli Panel */
+#settings-personalization-panel{padding-bottom:165px}
+#settings-personalization-panel [role=tabpanel][hidden]{display:none!important}
+.personal-tabs,#prayer-panel-settings .prayer-card-options{display:flex;gap:4px;padding:4px;background:#efe7d6;border:1px solid #e1cfac;border-radius:14px;margin:0 0 16px;min-width:0}
+.personal-tabs button,#prayer-panel-settings .prayer-card-options label{position:relative;flex:1;min-width:0;min-height:44px;background:none;border:0;border-radius:11px;color:#405064;font:700 .83rem/1.25 "DM Sans",sans-serif;display:grid;place-items:center;text-align:center;padding:6px 2px}
+.personal-tabs button[aria-selected=true],#prayer-panel-settings .prayer-card-options label:has(input:checked){background:linear-gradient(125deg,#10304c,#0d283e);color:#fffaf0}
+#settings-personalization-panel #nur-widget-settings{border:0;background:none;box-shadow:none;padding:0}
+#nur-widget-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#nur-widget-buttons button{margin:0;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;background:#fffdf7;border:1px solid #dcc69b;border-radius:14px;color:#102942;opacity:1;text-align:center;box-shadow:0 3px 8px #48310808}
+#nur-widget-buttons button:last-child{grid-column:1/-1}
+#nur-widget-buttons img{display:block;width:100%;height:clamp(78px,23vw,115px);object-fit:contain;margin-bottom:4px}
+#nur-widget-buttons button:last-child img{height:clamp(81px,26vw,145px)}
+#nur-widget-buttons strong{font:700 .84rem/1.3 "DM Sans",sans-serif}
+#nur-widget-buttons small{color:#855918;font-size:.74rem}
+#nur-widget-buttons button:active{transform:scale(.98)}
+#nur-widget-settings p,#prayer-panel-settings .prayer-card-note{font-size:.81rem;line-height:1.5;margin:10px 0;color:#576475}
+#settings-personalization-panel #prayer-panel-settings{border:1px solid #ddc79e;background:#fffdf7;padding:13px;border-radius:17px}
+#prayer-panel-settings .prayer-card-options{margin:14px 0;gap:2px}
+#prayer-panel-settings .prayer-card-options label{font-size:.76rem}
+#prayer-panel-settings .prayer-card-options :is(input,legend,small){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#prayer-panel-settings .prayer-card-options label:focus-within{outline:2px solid #b48735}
+#prayer-panel-settings .quran-toggle-row{border:0;background:none;padding:0;gap:10px}
+#prayer-panel-settings .quran-toggle-row strong{font-size:.89rem}
+#prayer-panel-settings .quran-toggle-row small{display:block;color:#546477;margin-top:6px;font-size:.79rem}
+#prayer-card-enabled{appearance:none;flex:none;width:44px;height:26px;border:0;background:#bcb5a6;border-radius:18px;padding:3px}
+#prayer-card-enabled:checked{background:#12334e}
+#prayer-card-enabled:before{display:block;content:"";width:20px;height:20px;border-radius:50%;background:white}
+#prayer-card-enabled:checked:before{background:#f9d97e;transform:translateX(18px)}
+#prayer-card-preview small{font-size:.78rem}
+#prayer-card-preview p{color:#fffdf5}
+
+/* Bildirim ayarları */
+#settings-notifications-panel{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px))}
+#settings-notifications-panel [role=tabpanel][hidden]{display:none!important}
+#settings-notifications-panel [role=tab]{gap:5px;padding:9px 2px}
+#settings-notifications-panel [role=tab] svg{width:19px;height:19px}
+#settings-notifications-panel [aria-selected=true] svg{color:#f5d48b}
+#settings-notifications-panel [role=tabpanel]{min-width:0;padding:1rem;border:1px solid #ddc79e;background:#fffdf7;border-radius:17px}
+#settings-notifications-panel h3{margin:0;color:#173754;font:700 1.13rem/1.3 "Playfair Display",serif}
+#settings-notifications-panel .adhan-prayer-option{min-height:46px;font-size:.83rem}
+#settings-notifications-panel .adhan-prayer-option:has(:checked){background:#f8efd9;border-color:#d4b36d}
+#settings-notifications-panel input[type=checkbox]{accent-color:#173754}
+#settings-notifications-panel .adhan-setting-row{grid-template-columns:1fr;gap:.5rem}
+#settings-notifications-panel .adhan-inline-toggle{flex-wrap:wrap;justify-content:space-between}
+#settings-notifications-panel .adhan-inline-toggle label{display:flex;align-items:center;gap:.3rem;min-height:40px}
+#settings-notifications-panel .adhan-setting-row :is(label,span,select){font-size:.81rem}
+#settings-notifications-panel .adhan-setting-row select{min-height:44px}
+#settings-notifications-panel .adhan-status,#settings-notifications-panel .adhan-settings-heading p{font-size:.78rem;line-height:1.55}
+#settings-notifications-panel .adhan-status:empty{display:none}
+#settings-notifications-panel summary{cursor:pointer;padding:10px 0;color:#173754;font-size:.91rem;font-weight:700}
+#settings-notifications-panel .nur-sound-group{padding:5px 0}
+#settings-notifications-panel .nur-sound-group small{font-size:.8rem}
+#adhan-phone .adhan-test-btn{width:100%;min-height:44px;font-size:.82rem;white-space:normal}
+#adhan-phone details{margin-top:1rem;border-top:1px solid #e1cfac}
+
+/* Konum Defteri */
+#settings-location-panel{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px));color:#10253f}
+#settings-location-panel [hidden]{display:none!important}
+.place-current{display:flex;align-items:center;gap:13px;padding:19px 14px;background:linear-gradient(115deg,#123854,#071f32);border:1px solid #cf9f43;border-radius:18px;box-shadow:0 6px 14px #4834091c;color:#fffaf0}
+.place-current>svg{width:28px;flex:none}
+.place-current>div{flex:1;min-width:0;border-left:1px solid #eed08a;padding-left:13px}
+#settings-current-location,#saved-places h3{font:700 1.24rem/1.3 "Playfair Display",serif;color:inherit;overflow-wrap:anywhere;margin:0}
+#place-mode{display:flex;align-items:center;gap:6px;font-size:.86rem;margin-top:5px}
+#place-mode:before{content:'';width:9px;height:9px;border-radius:50%;background:#67d780}
+#settings-auto-location{border:1px solid #e6be69;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:#ffe39d;background:transparent}
+#settings-auto-location:disabled svg{animation:place-spin 1.5s infinite linear}
+@keyframes place-spin{to{transform:rotate(360deg)}}
+#settings-location-panel .form-status:empty{display:none}
+#saved-places{margin:24px 0}
+#saved-places h3{margin:0 0 16px}
+#places-empty,#place-editor{background:#fffaf1;border:1px solid #e6d4b2;border-radius:16px;padding:16px;font-size:.88rem;line-height:1.6}
+#saved-places-list{position:relative;display:grid;gap:14px;padding-left:21px}
+#saved-places-list:not(:empty):before{content:'';position:absolute;background:#c49037;left:6px;top:38px;bottom:38px;width:1px}
+#saved-places-list>div{position:relative;display:flex;align-items:center;gap:7px;min-height:84px;padding:10px 3px 10px 10px;border:1px solid #dec79b;background:linear-gradient(110deg,#fffefa,#fff8ed);border-radius:16px;box-shadow:0 4px 9px #76623b12}
+#saved-places-list>div:before{content:'';position:absolute;left:-22px;top:calc(50% - 7px);width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle,#fffaed 25%,#e5b34e 30%,#af7521)}
+.place-picture{width:clamp(42px,14vw,62px);aspect-ratio:1;flex:none;border:1px solid #d8b168;border-radius:50%;background:url(places.webp) 0 0/300% 300%}
+#saved-places-list strong{flex:1;min-width:0;padding-left:8px;border-left:1px solid #dac197;font:700 1rem/1.3 "Playfair Display",serif;overflow-wrap:anywhere}
+#saved-places-list small{display:block;margin-top:3px;font:500 .85rem/1.4 "DM Sans",sans-serif}
+#saved-places-list button{min-height:44px;background:transparent;color:#10253f;border:1px solid;border-radius:12px;padding:0 10px;font:700 .85rem "DM Sans",sans-serif}
+#saved-places-list button:disabled{background:#13344f;color:#fffaf0}
+#saved-places-list .place-remove{border:0;padding:0;width:44px;display:grid;place-items:center}
+.place-remove svg{width:19px}
+.place-actions{display:grid;gap:12px}
+.place-actions button{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;border:1px solid #d7c39c;background:#fffdf7;min-height:52px;color:#10253f;font:700 1.02rem "Playfair Display",serif}
+#place-new{border-color:#c48e31;background:linear-gradient(#fffdf5,#f8ebce)}
+.place-actions svg{color:#a67520}
+#settings-location-panel .place-actions button[aria-expanded=true]{background:#12324c;color:#fffaf0}
+.place-actions button[aria-expanded=true] svg{color:#f6d991}
+#place-editor{margin-top:12px;scroll-margin-bottom:150px}
+#place-hint{margin:0}
+#place-editor .manual-location-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr))}
+@media(max-width:375px){#saved-places-list>div{gap:3px;padding-left:6px}#saved-places-list strong{padding-left:4px;font-size:.9rem}#saved-places-list button{padding:0 6px}.place-current{gap:8px;padding:16px 9px}}
+
+.place-current{flex-wrap:wrap}.place-current>div{flex-basis:45%}#settings-auto-location.place-switch{width:100%;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 .85rem "DM Sans",sans-serif}#settings-auto-location.place-switch svg{width:18px}
+
+/* Güncelleme ve sürüm geçmişi */
+#settings-updates-panel{padding-bottom:calc(260px + env(safe-area-inset-bottom,0px));color:#10253f}
+#settings-updates-panel [hidden]{display:none!important}
+#update-check-panel{text-align:center}
+.update-art{position:relative;width:min(100%,420px,29vh);margin:0 auto}
+.update-art img{display:block;width:100%;height:auto}
+.update-art span{position:absolute;left:50%;top:54.5%;transform:translate(-50%,-50%);width:17.8%;aspect-ratio:1;border-radius:50%;background:#061b36;box-shadow:inset 0 0 0 2px #edbd60;display:grid;place-items:center;color:#ffd573}
+.update-art svg{width:54%;height:54%}
+#update-check-panel[data-state=current] .update-art span,#update-check-panel[data-state=current] #nur-update-status{display:none}
+@media(prefers-reduced-motion:no-preference){#update-check-panel[data-state=checking] .update-art svg{animation:place-spin 1.3s linear infinite}}
+#nur-update-title{margin:.1rem 0 .25rem;color:#10253f;font:700 clamp(1.5rem,6.6vw,1.85rem)/1.2 "Playfair Display",serif}
+#nur-update-version{font-size:.95rem;margin:0 0 1rem}
+#nur-check-updates{scroll-margin-bottom:260px;width:100%;min-height:50px;border:1px solid #c49137;border-radius:13px;background:linear-gradient(150deg,#173b58,#071c32);color:#fffaf0;box-shadow:0 4px 10px #61442220;font:700 1rem "Playfair Display",serif;padding:10px}
+#nur-check-updates:disabled{opacity:.7}
+#nur-update-status,#update-check-panel details,.update-assurance{font-size:.84rem;line-height:1.5;margin:12px auto}
+.update-assurance{display:flex;align-items:center;justify-content:center;gap:8px}
+.update-assurance svg{color:#926217;flex:none;width:21px}
+#update-check-panel summary{color:#70511d;cursor:pointer;font-weight:700}
+#nur-release-list{display:grid;gap:14px}
+#settings-updates-panel #nur-release-list .nur-release-entry{border:1px solid #dec79b;background:#fffdf7;border-radius:16px;padding:16px;box-shadow:0 4px 9px #76623b12;font-size:.88rem}
+#nur-release-list .adhan-status{text-align:left;color:#35674e;font-weight:700}
+#nur-release-list li::marker{color:#ae7922}
+
+#prayer-panel-settings .prayer-card-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px}
+#prayer-panel-settings .prayer-card-options label{min-width:0;overflow-wrap:anywhere;padding:6px 3px}
+#prayer-panel-settings .prayer-card-options label:nth-of-type(-n+3){gap:5px;align-content:center}
+#prayer-panel-settings .prayer-card-options label:nth-of-type(-n+3)::before{content:"";width:26px;height:12px;border:1px solid #d7ad56;border-radius:5px;background:#00452e}
+#prayer-panel-settings .prayer-card-options label:nth-of-type(2)::before{background:#fff5e1}
+#prayer-panel-settings .prayer-card-options label:nth-of-type(3)::before{background:#371947}
+#prayer-card-preview:has(.salat-theme){background:none;padding:0}
+.salat-theme{width:100%;aspect-ratio:1148/292;border-radius:4% / 16%;background:url(prayer-themes.webp) 50% 21.3% / 103.66% auto no-repeat}
+.salat-theme.pearl{background-position:50% 60.2%}
+.salat-theme.violet{aspect-ratio:1148/280;background-position:50% 97.55%}

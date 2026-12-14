@@ -22,8 +22,39 @@ async function run(){
  }catch(e){status('Widget kayıtları yenilenemedi. Kayıtlar saklanıyor; uygulamayı yeniden açıp deneyin.');}finally{busy=false;}
 }
 function schedule(){clearTimeout(timer);timer=setTimeout(run,250);}
+const previews=['next','times','verse','dhikr','reading'];
+function setupPersonalTabs(bar){
+ if(!bar||bar.dataset.ready)return;
+ bar.dataset.ready='true';
+ const tabs=[...bar.querySelectorAll('[role="tab"]')];
+ function choose(tab){
+  for(const item of tabs){
+   const selected=item===tab;
+   item.setAttribute('aria-selected',String(selected));
+   item.tabIndex=selected?0:-1;
+   document.getElementById(item.getAttribute('aria-controls')).hidden=!selected;
+  }
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>choose(tab));
+  tab.addEventListener('keydown',e=>{
+   const next={Home:0,End:tabs.length-1,ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length}[e.key];
+   if(next===undefined)return;
+   e.preventDefault();choose(tabs[next]);tabs[next].focus();
+  });
+ });
+}
 function init(){
- const holder=document.getElementById('nur-widget-buttons');if(holder&&!holder.children.length)titles.forEach((title,kind)=>{const button=document.createElement('button');button.type='button';button.className='action-btn';button.textContent=title+' · Ekle';button.disabled=!native;button.onclick=async()=>{try{await run();const r=await plugin.pin({kind});status(r.supported?'Telefonun açtığı ekleme penceresinden onaylayın.':'Ana ekrana uzun basın → Widget’lar → Salât bölümünden seçin.');}catch{status('Ana ekrana uzun basın → Widget’lar → Salât bölümünden ekleyebilirsiniz.');}};holder.append(button);});
+ document.querySelectorAll('#settings-page .personal-tabs').forEach(setupPersonalTabs);
+ const holder=document.getElementById('nur-widget-buttons');if(holder&&!holder.children.length)titles.forEach((title,kind)=>{const button=document.createElement('button');button.type='button';button.className='action-btn';
+ const size=kind===2||kind===3?'2×2':'4×2';
+ const image=document.createElement('img');
+ image.alt='';image.src='widgets/nur_widget_preview_'+previews[kind]+'.png';
+ const label=document.createElement('strong'),dimensions=document.createElement('small');
+ label.textContent=title;dimensions.textContent=size;
+ button.append(image,label,dimensions);
+ button.setAttribute('aria-label',title+' · '+size+' · Ana ekrana ekle');
+ button.disabled=!native;button.onclick=async()=>{try{await run();const r=await plugin.pin({kind});status(r.supported?'Telefonun açtığı ekleme penceresinden onaylayın.':'Ana ekrana uzun basın → Widget’lar → Salât bölümünden seçin.');}catch{status('Ana ekrana uzun basın → Widget’lar → Salât bölümünden ekleyebilirsiniz.');}};holder.append(button);});
  if(!native){status('Ana ekran widget’ları Android uygulamasında kullanılabilir.');return;}
  if(ready)return;const register=window.capacitorExports?.registerPlugin||window.Capacitor?.registerPlugin;plugin=register?register('NurWidgets'):window.Capacitor.Plugins.NurWidgets;ready=true;
  const set=Storage.prototype.setItem,remove=Storage.prototype.removeItem;const relevant=k=>['nurDhikrCount','nurDhikrSelection','nurDhikrHistoryV1','nurQuranBookmark','nurMushafPositionV1','nurAccountOwnerV2'].includes(k);

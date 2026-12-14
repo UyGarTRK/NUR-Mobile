@@ -6,6 +6,8 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
+import android.media.Ringtone;
+import android.media.RingtoneManager;
 import android.os.Build;
 import android.os.PowerManager;
 import android.provider.Settings;
@@ -19,6 +21,33 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 @CapacitorPlugin(name = "NurNotificationAccess")
 public class NurNotificationAccessPlugin extends Plugin {
+    private Ringtone preview;
+
+    private void stopPreview() {
+        if (preview != null) preview.stop();
+        preview = null;
+    }
+
+    @Override protected void handleOnPause() {
+        stopPreview();
+        super.handleOnPause();
+    }
+
+    @PluginMethod public void previewSound(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            try {
+                stopPreview();
+                if (Boolean.TRUE.equals(call.getBoolean("play", false))) {
+                    preview = RingtoneManager.getRingtone(getContext(), Settings.System.DEFAULT_NOTIFICATION_URI);
+                    if (preview == null) { call.reject("Ses bulunamadı"); return; }
+                    if (Build.VERSION.SDK_INT >= 28) preview.setLooping(false);
+                    preview.play();
+                }
+                call.resolve();
+            } catch (RuntimeException e) { call.reject("Ses oynatılamadı", e); }
+        });
+    }
+
     @PluginMethod public void state(PluginCall call) {
         Context context = getContext();
         AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);

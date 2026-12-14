@@ -44,6 +44,12 @@ if(requirements&&!site){const silent=JSON.parse(requirements[1]).silentAudio;if(
 
 await cp(resolve(root,"src/quran-offline.js"),resolve(output,"quran-offline.js"));
 await cp(resolve(root,"src/widgets"),resolve(output,"widgets"),{recursive:true});
+if(!site){
+ for(const kind of ['next','times','verse','dhikr','reading']){
+  const preview='nur_widget_preview_'+kind+'.png';
+  await cp(resolve(root,'android/app/src/main/res/drawable-nodpi',preview),resolve(output,'widgets',preview));
+ }
+}
 for(const name of ["prophets.css","prophets-medallions.png","ilmihal.css","ilmihal.png","ilmihal-topics.png","fasting.js","fasting.css","fasting-medallions.png"]) await cp(resolve(root,"src",name),resolve(output,name));
 await cp(resolve(root,"src/mufassir-design"),resolve(output,"mufassir-design"),{recursive:true});
 const assets=resolve(output,"assets");

@@ -5,6 +5,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.location.LocationManager;
 import android.provider.Settings;
+import android.net.Uri;
+import androidx.activity.result.ActivityResult;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -25,7 +28,17 @@ public class NurLocationAccessPlugin extends Plugin {
     }
     @PluginMethod
     public void openSettings(PluginCall call) {
-        try { getActivity().startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)); call.resolve(); }
+        try {
+            Intent intent = Boolean.TRUE.equals(call.getBoolean("app", false))
+                ? new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getContext().getPackageName(), null))
+                : new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            startActivityForResult(call, intent, "settingsClosed");
+        }
         catch(Exception error){call.reject("Konum ayarları açılamadı",error);}
+    }
+
+    @ActivityCallback
+    private void settingsClosed(PluginCall call, ActivityResult result) {
+        if (call != null) call.resolve();
     }
 }

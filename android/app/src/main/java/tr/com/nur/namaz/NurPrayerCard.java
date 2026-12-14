@@ -23,7 +23,7 @@ public final class NurPrayerCard extends BroadcastReceiver {
     static synchronized void refresh(Context c){
         SharedPreferences p=prefs(c);NotificationManager nm=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);
         AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);am.cancel(alarm(c));
-        if(!p.getBoolean("enabled",false)||!allowed(c)){nm.cancel(ID);return;}
+        if(!p.getBoolean("enabled",true)||!allowed(c)){nm.cancel(ID);return;}
         if(Build.VERSION.SDK_INT>=26){NotificationChannel channel=new NotificationChannel(CHANNEL,"Salât • Günlük vakit kartı",NotificationManager.IMPORTANCE_LOW);channel.setDescription("Sessiz günlük namaz vakitleri");channel.setSound(null,null);channel.enableVibration(false);nm.createNotificationChannel(channel);if(nm.getNotificationChannel(CHANNEL).getImportance()==NotificationManager.IMPORTANCE_NONE){nm.cancel(ID);return;}}
         long now=System.currentTimeMillis(),nextAt=0;String nextLabel="",today=day(now),location="Konum seçilmedi";JSONArray rows=new JSONArray();boolean validToday=false;String nextTime="";
         try{
@@ -38,8 +38,9 @@ public final class NurPrayerCard extends BroadcastReceiver {
             }
         }catch(JSONException ignored){validToday=false;}
         // Never show a future plan as today's data or count down across a missing day.
-        if(!validToday||nextAt>midnight(now)+86400000L){nextAt=0;}
-        String title=validToday?(nextAt>0?"Sıradaki: "+nextLabel+" · "+nextTime:"Bugünün vakitleri tamamlandı"):"Güncel vakitler gerekli";
+        if(!validToday||nextAt>0&&!day(nextAt).equals(today)&&!day(nextAt).equals(day(midnight(now)))){nextAt=0;}
+        if(!validToday){nm.cancel(ID);return;}
+        String title=validToday?(nextAt>0?(!today.equals(day(nextAt))?"Yarın: ":"Sıradaki: ")+nextLabel+" · "+nextTime:"Bugünün vakitleri tamamlandı"):"Güncel vakitler gerekli";
         String summary=validToday?(nextAt>0?"Sıradaki vakte kalan süre":"Yeni gün için Salât’ı açın") : "Konumu ve güncel vakitleri almak için Salât’ı açın.";
         StringBuilder all=new StringBuilder();
         if(validToday)for(int i=0;i<6;i++){JSONObject row=rows.optJSONObject(i);if(i>0)all.append(i==3?"\n":" · ");all.append(row.optString("label")).append(' ').append(row.optString("time"));}
@@ -47,8 +48,11 @@ public final class NurPrayerCard extends BroadcastReceiver {
         PendingIntent hide=PendingIntent.getBroadcast(c,ID,new Intent(c,NurPrayerCard.class).setAction(HIDE),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b=Build.VERSION.SDK_INT>=26?new Notification.Builder(c,CHANNEL):new Notification.Builder(c);
         b.setSmallIcon(R.drawable.ic_stat_nur).setColor(Color.rgb(161,126,46)).setContentTitle(title).setContentText(summary).setSubText(location).setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setVisibility(Notification.VISIBILITY_PRIVATE).setCategory(Notification.CATEGORY_STATUS).setPriority(Notification.PRIORITY_LOW).setDeleteIntent(hide).addAction(0,"Salât’ı aç",open).addAction(0,"Gizle",hide);
-        int style=p.getInt("style",3);
-        if(validToday&&(style==2||style==3)){
+        int style=p.getInt("style",SalatPrayerTheme.DEFAULT);
+        if(validToday&&style>=4&&style<=6){
+            RemoteViews themed=SalatPrayerTheme.view(c,style,rows,nextLabel,nextTime,nextAt,now,title+"\n"+all);
+            b.setStyle(new Notification.DecoratedCustomViewStyle()).setCustomBigContentView(themed);
+        }else if(validToday&&(style==2||style==3)){
             RemoteViews v=new RemoteViews(c.getPackageName(),style==2?R.layout.nur_prayer_grid:R.layout.nur_prayer_next);
             v.setTextViewText(R.id.card_title,title);
             if(style==2){int[] ids={R.id.time_0,R.id.time_1,R.id.time_2,R.id.time_3,R.id.time_4,R.id.time_5};for(int i=0;i<6;i++){JSONObject row=rows.optJSONObject(i);v.setInt(ids[i],"setBackgroundResource",row.optLong("at")==nextAt?R.drawable.nur_card_tile_active:R.drawable.nur_card_tile);v.setTextViewText(ids[i],(row.optLong("at")==nextAt?"› ":"")+row.optString("label")+"\n"+row.optString("time"));}}
@@ -64,3 +68,4 @@ public final class NurPrayerCard extends BroadcastReceiver {
     }
     @Override public void onReceive(Context c,Intent i){if(HIDE.equals(i.getAction()))prefs(c).edit().putBoolean("enabled",false).apply();refresh(c);}
 }
+
