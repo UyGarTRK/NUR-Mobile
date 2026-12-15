@@ -37,7 +37,7 @@ function render(){
  $('account-conflict').hidden=!pending?.conflicts?.length;$('account-apply-remote').hidden=!pending||!!pending.conflicts.length;
  $('account-import-guest').disabled=!signed||!user.emailVerified||!Object.keys(read(GUEST,{})).length;
  if(accountSummary)accountSummary.textContent=signed?(user.displayName||user.email)+' · Hesabım':'Giriş yap / Hesabım';
- const summary=$('profile-menu-summary');if(summary)summary.textContent=signed?'Hesabım · '+(user.displayName||user.email):'Giriş, hesap oluşturma ve ortak ilerleme';
+ const summary=$('profile-menu-summary');if(summary)summary.textContent=signed?'Hesabım · '+(user.displayName||user.email):(window.SalatUI?.t('Giriş, hesap oluşturma ve ortak ilerleme')||'Giriş, hesap oluşturma ve ortak ilerleme');
 }
 function schedule(){if(!ready||!user?.emailVerified)return;clearTimeout(timer);timer=setTimeout(()=>sync().catch(e=>message(errorMessage(e))),1500);}
 function changed(){if(!ready)return;try{cache();}catch{message('İlerleme cihazda saklandı ancak hesap önbelleği kaydedilemedi. Boş alanı kontrol edin.');}schedule();}

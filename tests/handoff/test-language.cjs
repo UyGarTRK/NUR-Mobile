@@ -1,0 +1,41 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
+(async()=>{const root=path.resolve(__dirname,'../..');const server=require('http').createServer((q,r)=>{try{const f=path.join(root,'www',q.url==='/'?'index.html':decodeURIComponent(q.url.split('?')[0]));r.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.woff2':'font/woff2'})[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));}catch{r.statusCode=404;r.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;try{browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage({viewport:{width:390,height:844}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort());await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.NurAppBridge);await page.evaluate(()=>{document.getElementById('location-onboarding').hidden=true;document.getElementById('nur-greeting').hidden=true;document.getElementById('nur-native-splash')?.remove();document.body.style.overflow='';});await page.evaluate(()=>document.fonts.ready);
+page.setDefaultTimeout(5000);
+await page.click('#extra-menu-toggle');
+await page.click('[data-menu-id=settings]');
+await page.click('[data-settings-panel=language]');
+const panel=page.locator('#settings-language-panel');
+const english=panel.locator('input[value=en]');
+assert.equal(await page.locator('html').getAttribute('lang'),'tr');
+const snapshot=()=>page.evaluate(()=>['nurQuranPreferences','nurQuranReadingSettings','nurQuranNotes','nurQuranBookmark'].map(k=>localStorage.getItem(k)).concat(['quran-tafsir-meal-text','quran-intro-arabic'].map(id=>document.getElementById(id).textContent)));
+await page.evaluate(()=>{
+ document.querySelector('#quran-tafsir-meal-text').textContent='Güneş';
+ document.querySelector('#quran-intro-arabic').textContent='بِسْمِ اللَّهِ';
+ localStorage.setItem('nurQuranNotes',JSON.stringify({note:'Ayarlar'}));
+});
+const before=await snapshot();
+await english.check();
+assert.equal(await page.locator('html').getAttribute('lang'),'en');
+assert.deepEqual(await snapshot(),before);
+assert.equal(await page.locator('#settings-page .page-heading h2').textContent(),'App language');
+assert.equal(await page.locator('#extra-menu-toggle span').textContent(),'More');
+assert.equal(await page.locator('#today-prayer-card .prayer-slot span').first().textContent(),'Fajr');
+for(const width of [320,360,390,530]){
+ await page.setViewportSize({width,height:810});
+ assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+}
+await panel.locator('[data-settings-home]').click();
+assert.equal(await page.locator('#settings-page .page-heading h2').textContent(),'Settings');
+await page.click('[data-settings-panel=notifications]');
+assert.equal(await page.locator('#adhan-times-tab').textContent(),'Times');
+await page.reload();
+await page.waitForFunction(()=>window.NurAppBridge);
+assert.equal(await page.locator('html').getAttribute('lang'),'en');
+assert.ok(await english.isChecked());
+console.log(await page.evaluate(()=>[...document.querySelectorAll('.bottom-nav-item>span')].map(x=>x.textContent).join(' | ')));
+await page.evaluate(()=>SalatUI.set('tr'));
+assert.equal(await page.locator('#extra-menu-toggle span').textContent(),'Ekstra');
+assert.equal(await page.locator('#today-prayer-card .prayer-slot span').first().textContent(),'İmsak');
+assert.deepEqual(errors,[]);
+console.log('PASS language toggle, persistence, settings, prayer UI, protected text, 4 widths');
+}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});

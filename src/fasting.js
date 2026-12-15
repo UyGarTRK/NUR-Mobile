@@ -3,9 +3,11 @@
 const KEY='nurFastingProgressV1',types={ramadan:'Ramazan',makeup:'Kaza',voluntary:'Nafile',vow:'Adak'},states={completed:'Tutuldu',planned:'Planlandı',missed:'Tutulmadı'},marks={completed:'●',planned:'◇',missed:'−'};
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parse=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))throw Error();const [y,m,d]=k.split('-').map(Number),v=new Date(y,m-1,d,12);if(dateKey(v)!==k)throw Error();return v;};
-function setupRamadan($,api,getRecord,save){
+function setupRamadan($,api,getRecord,save,onSelect){
  const panel=$('ramadan'),select=$('season'),grid=$('ramadan-days'),times=$('times');
  const seasons=[];
+ function buildSeasons(){
+ seasons.length=0;
  for(const start of api.religiousDays.filter(d=>d.title==='Ramazan Başlangıcı')){
    const end=api.religiousDays.find(d=>d.title==='Ramazan Bayramı Arefesi'&&d.date>=start.date);
    if(!end)continue;
@@ -13,12 +15,28 @@ function setupRamadan($,api,getRecord,save){
    for(let d=parse(start.date);dateKey(d)<=end.date&&days.length<31;d.setDate(d.getDate()+1))days.push(dateKey(d));
    if(days.length===29||days.length===30)seasons.push(days);
  }
- if(!seasons.length){panel.hidden=true;return;}
+
+ }
+ buildSeasons();
  const today=()=>dateKey(api.prayerToday());
  const format=(key,options)=>parse(key).toLocaleDateString('tr-TR',options);
  const short=k=>format(k,{day:'numeric',month:'long'});
- seasons.forEach(days=>select.add(new Option(`${days[0].slice(0,4)} Ramazanı`,days[0])));
- select.value=(seasons.find(days=>days[days.length-1]>=today())||seasons[seasons.length-1])[0];
+ function options(){
+ select.replaceChildren();
+ for(const [start] of seasons){
+   const year=start.slice(0,4),twice=seasons.filter(([k])=>k.startsWith(year)).length>1;
+   select.add(new Option((twice?format(start,{month:'long'})+' ':'')+year+' Ramazanı',start));
+ }
+ select.add(new Option('Ramazan dışındaki günler','other'));
+ }
+ options();
+ window.addEventListener('salat-calendar-updated',()=>{
+   const prev=select.value;buildSeasons();options();select.value=prev;
+   if(!select.value||current&&prev==='other'&&seasonFor(current))goTo(current||today());
+ });
+ select.value=(seasons.find(days=>days.at(-1)>=today())||seasons.at(-1))?.[0]||'other';
+ const seasonFor=key=>seasons.find(days=>days.includes(key));
+ const inScope=key=>select.value==='other'?!seasonFor(key):seasons[select.selectedIndex].includes(key);
  let current,request=0,signature;
  const months=new Map();
  function updateMarks(){
@@ -28,7 +46,7 @@ function setupRamadan($,api,getRecord,save){
      cell.querySelector('span').textContent=r?marks[r.status]:'';
      cell.setAttribute('aria-label',cell.dataset.title+(r?', '+types[r.type]+', '+states[r.status]:''));
    }
-   const key=current.dataset.ramadan,r=getRecord(key),future=key>today();
+   const key=current,r=getRecord(key),future=key>today();
    $('check-state').textContent='Oruç Günlüğü · '+(r?types[r.type]+' · '+states[r.status]:'Henüz işaretlenmedi');
    for(const action of $('check').querySelectorAll('[data-status]')){
      const status=action.dataset.status;
@@ -37,12 +55,12 @@ function setupRamadan($,api,getRecord,save){
      action.onclick=()=>save(false,key,status);
    }
  }
- async function showDay(button){
-   current=button;
-   const key=button.dataset.ramadan,token=++request,location=api.parseSavedLocation();
+ async function showDay(key){
+   const token=++request,location=api.parseSavedLocation();
+   const button=grid.querySelector('[data-ramadan="'+key+'"]');
    for(const cell of grid.querySelectorAll('button'))cell.setAttribute('aria-pressed',String(cell===button));
-   $('ramadan-title').textContent=button.dataset.title;
-   updateMarks();
+   $('ramadan-title').textContent=button?.dataset.title||format(key,{dateStyle:'full'});
+   if(current!==key){current=key;onSelect(key);}else updateMarks();
    $('place').textContent=api.locationLabel(location);
    $('retry').hidden=true;times.classList.remove('has-times');
    if(!location){times.textContent='Vakitleri görmek için konum seçin.';return;}
@@ -59,7 +77,7 @@ function setupRamadan($,api,getRecord,save){
        schedule=rows.find(row=>row.date===key)?.schedule;
        if(!api.validPrayerSchedule(schedule))throw Error();
      }
-     if(id!==api.prayerLocationSignature(api.parseSavedLocation()))return showDay(button);
+     if(id!==api.prayerLocationSignature(api.parseSavedLocation()))return showDay(key);
      times.classList.add('has-times');
      times.replaceChildren(...schedule.map(item=>{
        const slot=document.createElement('span'),time=document.createElement('strong');
@@ -71,10 +89,19 @@ function setupRamadan($,api,getRecord,save){
      months.delete(month);times.textContent='Bu günün vakitleri alınamadı.';$('retry').hidden=false;
    }
  }
- function renderSeason(){
+ function renderSeason(preferred){
    const days=seasons[select.selectedIndex],now=today();
-   $('range').textContent=`${short(days[0])} – ${short(days[days.length-1])} · ${days.length} gün`;
+   $('season-view').hidden=!days;
+   $('other').hidden=!!days;
+   $('history-title').textContent=days?'Ramazan kayıtlarım':'Diğer oruç kayıtlarım';
    grid.replaceChildren();
+   if(!days){
+     const key=preferred||now;
+     if(seasonFor(key))return goTo(key);
+     $('date').value=key;
+     return showDay(key);
+   }
+   $('range').textContent=`${short(days[0])} – ${short(days[days.length-1])} · ${days.length} gün`;
    days.forEach((key,i)=>{
      const b=document.createElement('button'),small=document.createElement('small');
      if(!i)b.style.gridColumnStart=String((parse(key).getDay()+6)%7+1);
@@ -82,14 +109,32 @@ function setupRamadan($,api,getRecord,save){
      small.textContent=format(key,{day:'numeric',month:'short'});b.append(document.createElement('span'),small);
      b.dataset.title=`${i+1} Ramazan · ${format(key,{dateStyle:'full'})}`;
      if(key===now)b.setAttribute('aria-current','date');
-     b.onclick=()=>showDay(b);grid.append(b);
+     b.onclick=()=>showDay(key);grid.append(b);
    });
-   showDay(grid.querySelector('[aria-current]')||grid.firstElementChild);
+   showDay(days.includes(preferred)?preferred:days.includes(now)?now:days[0]);
  }
- select.onchange=renderSeason;
- panel.ontoggle=()=>{if(panel.open)renderSeason();else request++;};
+ function goTo(key){
+   select.value=seasonFor(key)?.[0]||'other';
+   renderSeason(key);
+ }
+ select.onchange=()=>{
+   let key;
+   if(select.value==='other'){
+     const d=api.prayerToday();
+     while(seasonFor(dateKey(d)))d.setDate(d.getDate()+1);
+     key=dateKey(d);
+   }
+   renderSeason(key);
+ };
+ $('date').onchange=()=>{
+   const key=$('date').value;
+   try{parse(key);}catch{$('date').value=current;return;}
+   goTo(key);
+ };
+ $('today').onclick=()=>goTo(today());
+ panel.ontoggle=()=>{if(panel.open)renderSeason(current);else request++;};
  $('retry').onclick=()=>showDay(current);
- return {updateMarks,refreshLocation(){if(panel.open&&current)showDay(current);}};
+ return {updateMarks,inScope,goTo,refreshLocation(){if(panel.open&&current)showDay(current);}};
 }
 function setupGuide($){
  const guide=$('guide');
@@ -133,36 +178,49 @@ function setupGuide($){
 }
 function init(){
  const root=document.getElementById('fasting-page');if(!root)return;
- const $=id=>document.getElementById('fasting-'+id);let selected=dateKey(new Date()),month=parse(selected),records={},broken=false;
+ const $=id=>document.getElementById('fasting-'+id);const today=()=>dateKey(window.NurRamadanCalendar.prayerToday());let selected,records={},broken=false;
  setupGuide($);
  const message=text=>$('message').textContent=text;
  function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!v||typeof v!=='object'||Array.isArray(v))throw Error();for(const [k,r]of Object.entries(v)){parse(k);if(!r||!Object.hasOwn(types,r.type)||!Object.hasOwn(states,r.status)||typeof r.note!=='string'||r.note.length>300)throw Error();}records=v;broken=false;}catch{broken=true;message('Kayıtlar okunamadı. Mevcut verilerinizin üzerine yazılmadı.');}}
- function editor(){const r=records[selected];$('date-title').textContent=parse(selected).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});$('type').value=r?.type||'ramadan';$('status').value=r?.status||(selected>dateKey(new Date())?'planned':'completed');$('note').value=r?.note||'';$('delete').hidden=!r;}
- function render(){
- ramadan?.updateMarks();
- $('month-title').textContent=month.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});const y=month.getFullYear(),m=month.getMonth(),prefix=dateKey(new Date(y,m,1,12)).slice(0,7);$('days').replaceChildren();
- for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++)$('days').append(document.createElement('span'));
- for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const k=dateKey(new Date(y,m,d,12)),r=records[k],b=document.createElement('button');b.type='button';b.textContent=String(d)+(r?' '+marks[r.status]:'');b.dataset.date=k;b.setAttribute('aria-label',`${d} ${$('month-title').textContent}${r?', '+types[r.type]+', '+states[r.status]:''}`);b.setAttribute('aria-pressed',String(k===selected));if(k===dateKey(new Date()))b.setAttribute('aria-current','date');b.addEventListener('click',()=>{selected=k;message('');render();editor();});$('days').append(b);}
- const entries=Object.entries(records).filter(([k])=>k.startsWith(prefix)).sort(([a],[b])=>a.localeCompare(b));const count=s=>entries.filter(([,r])=>r.status===s).length;
- $('summary').textContent=`${count('completed')} gün tutuldu · ${count('planned')} gün planlandı · ${count('missed')} gün tutulmadı`;
- $('history').replaceChildren();if(!entries.length)$('history').textContent='Bu ay için henüz kayıt yok.';
- for(const [k,r]of entries){const b=document.createElement('button');b.type='button';b.className='fasting-record';b.textContent=`${parse(k).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})} · ${types[r.type]} · ${states[r.status]}${r.note?' — '+r.note:''}`;b.onclick=()=>{selected=k;render();editor();$('date-title').scrollIntoView({block:'center',behavior:'smooth'});};$('history').append(b);}
+ function editor(){
+   const r=records[selected];
+   $('type').value=r?.type||($('season').value==='other'?'voluntary':'ramadan');
+   $('status').value=r?.status||(selected>today()?'planned':'completed');
+   $('note').value=r?.note||'';
+   $('delete').hidden=!r;
  }
- const ramadan=setupRamadan($,window.NurRamadanCalendar,key=>records[key],save);
- const refreshLocation=ramadan?.refreshLocation;
- function refresh(){read();render();editor();refreshLocation?.();}window.NurFasting={refresh,refreshLocation};
- for(const [id,n]of [['prev',-1],['next',1]])$(id).onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+n,1,12);render();};
- $('today').onclick=()=>{selected=dateKey(new Date());month=parse(selected);render();editor();};
+ function render(){
+   ramadan.updateMarks();
+   const entries=Object.entries(records).filter(([key])=>ramadan.inScope(key)).sort(([a],[b])=>a.localeCompare(b));
+   const count=status=>entries.filter(([,r])=>r.status===status).length;
+   $('summary').textContent=`${count('completed')} gün tutuldu · ${count('planned')} gün planlandı · ${count('missed')} gün tutulmadı`;
+   $('history').replaceChildren();
+   if(!entries.length)$('history').textContent='Bu dönem için henüz kayıt yok.';
+   for(const [key,r] of entries){
+     const b=document.createElement('button');
+     b.type='button';b.className='fasting-record';
+     b.textContent=parse(key).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+' · '+types[r.type]+' · '+states[r.status]+(r.note?' — '+r.note:'');
+     b.onclick=()=>{ramadan.goTo(key);$('editor').open=true;$('ramadan-title').scrollIntoView({block:'center'});};
+     $('history').append(b);
+   }
+ }
+ const ramadan=setupRamadan($,window.NurRamadanCalendar,key=>records[key],save,key=>{
+   selected=key;if(!broken)message('');editor();render();
+ });
+ const refreshLocation=ramadan.refreshLocation;
+ function refresh(){read();if(selected){editor();render();refreshLocation();}}
+ window.NurFasting={refresh,refreshLocation};
  function save(remove=false,key=selected,quickStatus){
+   if(!key)return;
    read();
    const error=text=>{message(text);if(quickStatus)$('check-state').textContent=text;};
    if(broken)return error('Kayıtlar okunamadı. Mevcut verilerinizin üzerine yazılmadı.');
    const status=quickStatus||$('status').value;
-   const now=quickStatus?window.NurRamadanCalendar.prayerToday():new Date();
+   const now=window.NurRamadanCalendar.prayerToday();
    if(!remove&&key>dateKey(now)&&status!=='planned')return error('Gelecek bir gün için yalnızca oruç planlayabilirsiniz.');
    const next={...records};
    if(remove)delete next[key];
-   else if(quickStatus)next[key]={type:'ramadan',note:'',...records[key],status};
+   else if(quickStatus)next[key]={type:$('type').value,note:'',...records[key],status};
    else next[key]={type:$('type').value,status,note:$('note').value.trim().slice(0,300)};
    try{localStorage.setItem(KEY,JSON.stringify(next));}
    catch{return error('Kayıt saklanamadı. Lütfen cihaz depolama alanını kontrol edin.');}

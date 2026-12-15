@@ -13,6 +13,9 @@
     "webContentsDebuggingEnabled": false,
     "backgroundColor": "#fbf7ed"
   },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_nur", "iconColor": "#104638" }
+  },
   "ios": {
     "contentInset": "automatic",
     "backgroundColor": "#fbf7ed",

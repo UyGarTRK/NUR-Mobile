@@ -312,7 +312,7 @@ class LocalNotificationManager(
         val intent = if (activity != null) {
             Intent(context, activity.javaClass)
         } else {
-            context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent()
+            Intent().setClassName(context, "tr.com.nur.namaz.MainActivity")
         }
         intent.action = Intent.ACTION_MAIN
         intent.addCategory(Intent.CATEGORY_LAUNCHER)
@@ -386,7 +386,7 @@ class LocalNotificationManager(
         }
         if (useExact && (localNotification.extra as? JSONObject)?.optBoolean("nurPrayer", false) == true) {
             // User-selected prayer alarms must not share the idle quota with a 5-minute reminder.
-            val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+            val launch = Intent().setClassName(context, "tr.com.nur.namaz.MainActivity")
             val show = PendingIntent.getActivity(context, 0, launch, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             alarmManager.setAlarmClock(AlarmManager.AlarmClockInfo(trigger, show), pendingIntent)
         } else if (useExact) {

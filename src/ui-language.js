@@ -1,0 +1,295 @@
+// Only registered interface labels are localized. Never scan reader or user content.
+(()=>{
+ 'use strict';
+ const storageKey='salat.ui.language.v1';
+ const en=Object.freeze({
+  "Bir meal seçin": "Select a translation",
+  "Mealinizi seçin": "Choose your translation",
+  "MEAL KAYNAĞI": "TRANSLATION",
+  "Meal kaynağı": "Translation",
+  "Ayet Ayet Mealle Oku": "Read verse by verse",
+  "Arapça ve Türkçe meal": "Arabic and English",
+  "Kaydet ve devam et": "Save and continue",
+  "Ana meâl": "Primary translation",
+  "Ana meâl · daima gösterilir": "Primary · always shown",
+  "meâl karşılaştırılıyor": "translations compared",
+  "meâl karşılaştırması": "translations",
+  "Mealleri karşılaştır": "Compare translations",
+  "Seçimi uygula": "Apply selection",
+  "Okumak istediğiniz meâli seçin": "Choose a translation",
+  "Türkçe meal": "English translation",
+  "Seçilen meal kaynağını göster": "Show the selected translation",
+  "Kur’an okumaya başlamadan önce kullanmak istediğiniz meali seçin. Bu seçim bir kez sorulur; daha sonra Kur’an bölümünden değiştirebilirsiniz.": "Choose an English translation before reading. You can change it later in the Qur’an section.",
+  "Seçiminiz ayetlerin altında gösterilecek Türkçe metni belirler.": "Your selection determines the English text shown below each verse.",
+  "Okuma ekranında alt alta görmek istediğiniz ek meâlleri seçin. Ana meâl daima gösterilir.": "Select other translations to compare. Your primary translation is always shown.",
+ "Hikâyeler sabah, günlük kartlar akşam, dini günler öğlen bildirilir. Tarih bildirimi yalnızca olay kaydı bulunan günlerde saat 10.00’da gönderilir. Önizlemeye dokunarak içeriği açabilirsiniz.":"Stories arrive in the morning, daily cards in the evening and holy day alerts at noon. History alerts are scheduled for 10 am on days with an entry. Tap a preview to read more.",
+  "Ana Sayfa": "Home",
+  "Ekstra": "More",
+  "Düzenle": "Edit",
+  "Kaydet": "Save",
+  "Sekmeleri değiştirmek için Düzenle'ye dokunun.": "Tap Edit to change tabs.",
+  "Bir sekmeyi basılı tutup değiştirmek istediğiniz sekmenin üzerine sürükleyin. Ana Sayfa, Ekstra, Ayarlar ve Düzenle sabittir.": "Hold a tab and drag it onto another to swap them. Home, More, Settings and Edit are fixed.",
+  "Değişiklik hazır. Kaydet'e dokunarak düzenlemeyi tamamlayın.": "Tap Save to keep your changes.",
+  "Kur'an": "Qur’an",
+  "Kıble": "Qibla",
+  "Kıble Yönü": "Qibla Direction",
+  "Cuma Hutbesi": "Friday Sermon",
+  "Zikirmatik": "Dhikr Counter",
+  "Hicri Takvim": "Hijri Calendar",
+  "Oruç Takibi": "Fasting Tracker",
+  "Dini Günler": "Holy Days",
+  "Siyer": "The Prophet’s Life",
+  "Dualar": "Supplications",
+  "Hadisler": "Hadith",
+  "İslam Tarihi": "Islamic History",
+  "İslam Tarihinde Bugün": "Today in Islamic History",
+  "Peygamberler Tarihi": "The Prophets",
+  "İlmihal": "Guide to Worship",
+  "İslam Müfessirleri": "Qur’an Commentators",
+  "Eğitim": "Learning",
+  "Tesbihat": "Dhikr",
+  "Esmâ-i Hüsnâ": "Names of Allah",
+  "Dini Gündem": "Islamic News",
+  "Ayarlar": "Settings",
+  "Ana sayfaya dön": "Back to home",
+  "Ayarlar listesine dön": "Back to settings",
+  "Profil": "Profile",
+  "Kişisel bilgiler, e-posta ile giriş ve ilerleme yedeği": "Personal details, sign-in and backup",
+  "Giriş, hesap oluşturma ve ortak ilerleme": "Sign in, create an account and sync progress",
+  "Tercihlerim": "Preferences",
+  "Kişiselleştirme": "Personalization",
+  "Widget’lar ve vakit kartı": "Widgets and prayer time card",
+  "Bildirim Ayarları": "Notification Settings",
+  "Vakitler, ses ve titreşim": "Prayer times, sounds and vibration",
+  "Konum ve Yön": "Location and Direction",
+  "Konum Ayarları": "Location Settings",
+  "Henüz konum seçilmedi": "No location selected",
+  "Kıble ve Pusula": "Qibla and Compass",
+  "Kıble yönü ve pusula": "Qibla direction and compass",
+  "Uygulama": "App",
+  "Uygulama Güncellemeleri": "App Updates",
+  "Yüklü sürüm ve sürüm notları": "Installed version and release notes",
+  "Uygulama dili": "App language",
+  "İngilizce arayüz önizlemesidir. Bazı bölümler Türkçe kalır. Her dilin meâl seçimi ayrı kaydedilir.": "English is in preview. Some sections remain in Turkish. Your Qur’an translation is saved separately for each language.",
+  "Vakitler": "Times",
+  "Sesler": "Sounds",
+  "Telefon": "Phone",
+  "Ezan vakti bildirimleri": "Prayer alerts",
+  "Bildirim almak istediğiniz vakitleri seçin.": "Choose which prayer times to be notified about.",
+  "Ön hatırlatmayı kapatsanız da seçtiğiniz vakitlerde bildirim alırsınız.": "You will still receive alerts at the selected times if you turn off early reminders.",
+  "Ek ön hatırlatma": "Early reminder",
+  "Yok · yalnız vakit girişi": "Off · at prayer time only",
+  "5 dakika önce": "5 minutes before",
+  "10 dakika önce": "10 minutes before",
+  "15 dakika önce": "15 minutes before",
+  "30 dakika önce": "30 minutes before",
+  "Ses ve titreşim": "Sound and vibration",
+  "Ön hatırlatma sesi": "Reminder sound",
+  "Titreşim": "Vibration",
+  "İçerik bildirimleri": "Content notifications",
+  "Günlük kartlar": "Daily cards",
+  "Cuma hutbesi": "Friday sermon",
+  "Sıradaki bildirim planı": "Upcoming alerts",
+  "Telefon bildirim durumu": "Phone notification status",
+  "Widget’lar": "Widgets",
+  "Bildirim paneli": "Notification panel",
+  "Bildirim paneli vakit kartı": "Prayer time card",
+  "Bildirim panelinde vakitleri göster": "Show prayer times in notifications",
+  "Bildirim tasarımı": "Notification style",
+  "Zümrüt ve Altın": "Emerald and Gold",
+  "Sedef ve Krem": "Pearl and Cream",
+  "Gece Moru": "Midnight Purple",
+  "Varsayılan": "Default",
+  "İmsak": "Fajr",
+  "Güneş": "Sunrise",
+  "Öğle": "Dhuhr",
+  "İkindi": "Asr",
+  "Akşam": "Maghrib",
+  "Yatsı": "Isha",
+  "SIRADAKİ VAKİT": "NEXT PRAYER",
+  "KALAN SÜRE": "TIME LEFT",
+  "Güncel vakit": "Current prayer",
+  "BUGÜNÜN VAKİTLERİ": "TODAY",
+  "Bugünün İmsakiyesi": "Today’s Prayer Times",
+  "Veri bekleniyor": "Waiting for data",
+  "Tarihli vakitler": "Calendar",
+  "Vakit bekleniyor": "Waiting for times",
+  "Bugünün vakitleri doğrulanamadı. İnternete bağlanarak yenileyin.": "Connect to the internet to refresh today’s prayer times.",
+  "Yarının vakitleri henüz alınamadı. İnternete bağlanarak yenileyin.": "Connect to the internet to load tomorrow’s prayer times.",
+  "Vakitleri görmek için konum seçin.": "Select a location to see prayer times.",
+  "Hikâyeler": "Stories",
+  "YENİ": "NEW",
+  "Ayet": "Verse",
+  "Hadis": "Hadith",
+  "Dua": "Supplication",
+  "Esmâül Hüsnâ": "Names of Allah",
+  "ÖNCEKİ VE SONRAKİ GÜN": "YESTERDAY AND TOMORROW",
+  "Namaz Vakitleri": "Prayer Times",
+  "2 Gün": "2 days",
+  "Bir güne dokunarak aylık imsakiyeyi açın": "Tap a day to see the monthly timetable",
+  "SALÂT’TAN BUGÜN": "TODAY IN SALÂT",
+  "Keşfet ve Devam Et": "Explore and Continue",
+  "Kartlara dokunun": "Tap a card",
+  "Önceki Gün": "Yesterday",
+  "Sonraki Gün": "Tomorrow",
+  "Bugün": "Today",
+  "Vakit": "Prayer",
+  "Dün": "Yesterday",
+  "Yarın": "Tomorrow",
+  "Hayırlı Sabahlar": "Good morning",
+  "Hayırlı Günler": "Good day",
+  "Hayırlı Akşamlar": "Good evening",
+  "Hayırlı Geceler": "Good night",
+  "Konum bekleniyor": "Waiting for location",
+  "Konum hazırlanıyor…": "Finding location…",
+  "Güneşli": "Sunny",
+  "Açık": "Clear",
+  "Çoğunlukla açık": "Mostly clear",
+  "Parçalı bulutlu": "Partly cloudy",
+  "Bulutlu": "Cloudy",
+  "Sisli": "Foggy",
+  "Çisenti": "Drizzle",
+  "Yağmurlu": "Rain",
+  "Kar yağışlı": "Snow",
+  "Gök gürültülü": "Thunderstorms",
+  "Hava durumu": "Weather",
+  "Hava durumu alınamadı": "Weather unavailable",
+  "DİNİ GÜNDEM": "ISLAMIC NEWS",
+  "KUR'AN": "QUR’AN",
+  "CUMA HUTBESİ": "FRIDAY SERMON",
+  "DİNİ GÜNLER": "HOLY DAYS",
+  "HİCRİ TAKVİM": "HIJRI CALENDAR",
+  "GÜNÜN DUASI": "DAILY SUPPLICATION",
+  "GÜNÜN HADİSİ": "DAILY HADITH",
+  "SİYER": "THE PROPHET’S LIFE",
+  "TESBİHAT": "DHIKR",
+  "KIBLE": "QIBLA",
+  "İSLAM TARİHİ": "ISLAMIC HISTORY",
+  "MÜFESSİRLER": "COMMENTATORS",
+  "EĞİTİM": "LEARNING",
+  "Peygamberimizin hayatı": "Life of the Prophet",
+  "Kronolojik hayatı ve günlük adetlerini başlıklarla takip edin.": "Explore his life and daily practices.",
+  "Hayatı · Adetleri": "Life · Practices",
+  "Kıble yönünü bul": "Find the Qibla",
+  "Konumunuza göre Kâbe yönünü pusula üzerinde görüntüleyin.": "Use the compass to find the direction of the Kaaba.",
+  "Konum destekli": "Uses your location",
+  "Asr-ı Saadet’ten günümüze": "From the Prophet’s time to today",
+  "Dönemleri, önemli olayları ve medeniyetleri sırayla okuyun.": "Explore historical periods, events and civilizations.",
+  "Kronolojik anlatım": "Timeline",
+  "Adım adım dini bilgiler": "Learn step by step",
+  "Temel kavramları düzenli ve anlaşılır başlıklarla öğrenin.": "Learn key concepts in short lessons.",
+  "Öğrenme merkezi": "Learning center",
+  "Kaldığınız ayetten okumaya devam edin.": "Continue from your saved verse.",
+  "Kaldığım yer kaydı": "Bookmark",
+  "Kur’an okumaya başla": "Start reading the Qur’an",
+  "Sûreler, farklı mealler ve geniş konu fihristiyle okuyun.": "Explore surahs, translations and the topic index.",
+  "114 sûre · Çoklu meal": "114 surahs · Multiple translations",
+  "İLK KURULUM": "GETTING STARTED",
+  "Namaz vakitleri için konumunuzu seçin": "Choose your location for prayer times",
+  "Bu seçim yalnızca ilk açılışta sorulur. Daha sonra Ayarlar bölümünden manuel olarak değiştirebilirsiniz.": "You can change your location later in Settings.",
+  "Otomatik konum": "Automatic location",
+  "Manuel seçim": "Manual selection",
+  "Cihazınızın konum izniyle bulunduğunuz yere ait vakitler alınır.": "Allow location access to get local prayer times.",
+  "Konumumu kullan": "Use my location",
+  "İl": "Province",
+  "İlçe": "District",
+  "İl seçin": "Select a province",
+  "Önce il seçin": "Select a province first",
+  "İlçe seçin": "Select a district",
+  "Seçimi kaydet": "Save selection",
+  "KELÂM-I İLÂHÎ": "THE DIVINE WORD",
+  "KÂBE-İ MUAZZAMA": "THE HOLY KAABA",
+  "CUMA'NIN BEREKETİ": "FRIDAY BLESSINGS",
+  "KAMERÎ ZAMAN": "LUNAR TIME",
+  "MÜBAREK VAKİTLER": "SACRED TIMES",
+  "RABBİNE YÖNELİŞ": "TURN TO YOUR LORD",
+  "SÜNNETİN İZİNDE": "FOLLOWING THE SUNNAH",
+  "TARİH VE MEDENİYET": "HISTORY AND CIVILIZATION",
+  "KRONOLOJİ VE MEDENİYET": "CHRONOLOGY AND CIVILIZATION",
+  "TEFSİR GELENEĞİ": "THE TAFSIR TRADITION",
+  "ÖĞREN VE GELİŞ": "LEARN AND GROW",
+  "ZİKİR VE ŞÜKÜR": "REMEMBRANCE AND GRATITUDE",
+  "RAHMET PEYGAMBERİ": "PROPHET OF MERCY",
+  "İBADET GÜNLÜĞÜ": "WORSHIP JOURNAL",
+  "İBADET VE HAYAT": "WORSHIP AND LIFE",
+  "KISSALAR VE İBRETLER": "STORIES AND LESSONS",
+  "KAYNAĞINDAN OKU": "FROM THE SOURCE",
+  "ALLAH’IN GÜZEL İSİMLERİ": "THE BEAUTIFUL NAMES OF ALLAH",
+  "Ana menü": "Main menu",
+  "Ekstra menü": "More options",
+  "Bildirim gönderilecek vakitler": "Prayer alerts",
+  "Bugünün imsakiyesi": "Today’s prayer times",
+  "Dünün ve yarının namaz vakitleri": "Yesterday’s and tomorrow’s prayer times",
+  "Bugünün vakitlerini göster ve aylık imsakiyeyi aç": "Show today’s times and open the monthly timetable",
+  "Önceki günün vakitlerini göster ve aylık imsakiyeyi aç": "Show yesterday’s times and open the monthly timetable",
+  "Sonraki günün vakitlerini göster ve aylık imsakiyeyi aç": "Show tomorrow’s times and open the monthly timetable"
+});
+ let lang='tr';
+ try{if(localStorage.getItem(storageKey)==='en')lang='en';}catch{}
+ const t=key=>lang==='en'&&Object.hasOwn(en,key)?en[key]:key;
+ const locale=()=>lang==='en'?'en-GB':'tr-TR';
+ const bindings=[];
+ function bind(root){
+  const selectors=[
+   '#quran-first-meal-title','#quran-first-meal-description','#quran-first-meal-form label span','#quran-first-meal-continue',
+   '#quran-source-storage label span','#quran-source-storage label strong','#quran-source-note','.quran-jump-source-field>span',
+   '.quran-compare-field legend','.quran-compare-help','#quran-jump-go','.quran-toggle-row strong','.quran-toggle-row small',
+   '.bottom-nav-item > span','#menu-edit-hint','.page-heading .quran-title-line h2','.page-heading .quran-title-eyebrow',
+   '#settings-back span','#settings-hub .settings-category-copy strong','#settings-hub .salat-settings-group h3',
+   '#settings-hub .settings-category-copy small:not([id])','.settings-return-label','#settings-language-panel p',
+   '#settings-notifications-panel [role=tab]','#settings-personalization-panel [role=tab]',
+   '.adhan-settings-heading-copy h3','.adhan-settings-heading-copy p','.adhan-prayer-option',
+   '#adhan-settings-card .adhan-status:not([id])','#adhan-settings-card .adhan-setting-row label',
+   '#adhan-notification-time option','#adhan-settings-card .adhan-setting-row>span','#salat-content-options h3',
+   '#adhan-settings-card summary','#adhan-phone>h3',
+   '[data-template-id=next-prayer-label]','[data-template-id=remaining-label]','.today-times-heading p','.today-times-heading h2',
+   '.compare-heading p','.compare-heading h2','.compare-heading .canva-tag','.monthly-prayer-hint span',
+   '.story-rail-title','.story-rail-note','.home-widgets-head h2','.home-widgets-head p','.home-widgets-note',
+   '.home-widget-label','.home-widget[data-home-widget=siyer] :is(p,strong,.home-widget-meta)',
+   '.home-widget[data-home-widget=qibla] :is(p,strong,.home-widget-meta)',
+   '.home-widget[data-home-widget=islam-history] :is(p,strong,.home-widget-meta)',
+   '.home-widget[data-home-widget=education] :is(p,strong,.home-widget-meta)',
+   '#location-onboarding :is(h2,h3,p:not([id]),label>span,button,option[value=""])','#settings-language-panel h3'
+  ];
+  for(const el of root.querySelectorAll(selectors.join(','))){
+   for(const node of el.childNodes){
+    if(node.nodeType!==3)continue;
+    const original=node.data,key=original.trim();
+    if(!Object.hasOwn(en,key))continue;
+    bindings.push(()=>{if(node.isConnected)node.data=original.replace(key,()=>t(key));});
+   }
+  }
+  for(const el of root.querySelectorAll('.bottom-nav,#extra-menu-panel,#settings-back,[data-settings-home],.salat-settings-group,.adhan-prayer-grid,[data-day-offset],#today-prayer-card')){
+   const name=el.getAttribute('aria-label');
+   if(name&&Object.hasOwn(en,name))bindings.push(()=>el.setAttribute('aria-label',t(name)));
+  }
+ }
+ function apply(){
+  document.documentElement.lang=lang;
+  bindings.forEach(fn=>fn());
+  document.querySelectorAll('[name=salat-ui-language]').forEach(el=>el.checked=el.value===lang);
+  document.getElementById('salat-language-summary').textContent=lang==='en'?'English':'Türkçe';
+  const title=document.querySelector('#settings-page .page-heading h2');
+  const active=document.querySelector('#settings-page .settings-detail:not([hidden])');
+  if(title&&active)title.textContent=document.querySelector('[data-settings-panel="'+active.id.slice(9,-6)+'"] strong')?.textContent||t('Ayarlar');
+ }
+ function set(next){
+  if(!['tr','en'].includes(next)||lang===next)return;
+  try{localStorage.setItem(storageKey,next);}catch{
+   apply();document.getElementById('salat-language-status').textContent=lang==='tr'?'Dil seçimi kaydedilemedi.':'Could not save language.';return;
+  }
+  lang=next;apply();
+  window.dispatchEvent(new CustomEvent('salat-language-change',{detail:{language:lang}}));
+ }
+ window.SalatUI=Object.freeze({t,locale,set,get language(){return lang;}});
+ document.documentElement.lang=lang;
+ document.addEventListener('DOMContentLoaded',()=>{
+  bind(document);apply();
+  window.addEventListener('salat-language-change',()=>{
+   const summary=document.getElementById('profile-menu-summary');
+   const key='Giriş, hesap oluşturma ve ortak ilerleme';
+   if(summary&&[key,en[key]].includes(summary.textContent))summary.textContent=t(key);
+  });
+  document.querySelectorAll('[name=salat-ui-language]').forEach(el=>el.addEventListener('change',()=>{if(el.checked)set(el.value);}));
+ });
+})();

@@ -18,6 +18,7 @@ vm.runInNewContext(nativeSource,{window,document:{getElementById:()=>null,addEve
 (async()=>{
  await window.NurNativeNotifications.sync({...settings,plan:events});
  const notifications=calls.scheduled[0];assert.equal(notifications.length,2);
+ assert.ok(notifications.every(n=>n.smallIcon==='ic_stat_nur' && n.largeIcon==='salat_notification_logo'));
  assert.equal(notifications.find(x=>x.extra.soundCategory==='prayer').sound,'nur_ezan_vakti_2.mp3');
  assert.equal(notifications.find(x=>x.extra.soundCategory==='before').sound,'nur_silent.wav');
  assert.equal(new Set(notifications.map(x=>x.id)).size,2);

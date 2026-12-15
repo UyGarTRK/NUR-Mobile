@@ -1,1 +1,12 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFFFF" android:pathData="M2,9h3v13H2zM19,9h3v13h-3zM1,8l2.5,-5L6,8zM18,8l2.5,-5L23,8zM7,13c0,-4 5,-5 5,-8 0,3 5,4 5,8zM7,14h10v8h-4v-5h-2v5H7z"/></vector>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Salât: hilal, cami ve açık kitap -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M12.8,1 A3.25,3.25 0,1 0,15.25,5 A2.8,2.8 0,0 1,12.8,1 Z
+        M4,15 V9 H3.5 L5,5.5 L6.5,9 H6 V15 Z
+        M18,15 V9 H17.5 L19,5.5 L20.5,9 H20 V15 Z
+        M7.5,15.2 C7,11 10.5,10.8 12,8 C13.5,10.8 17,11 16.5,15.2 Q14,15.5 12,17 Q10,15.5 7.5,15.2 Z
+        M1.5,17 Q7,15 12,18.5 Q17,15 22.5,17 L22.5,18.5 Q17,17 12,20.5 Q7,17 1.5,18.5 Z
+        M0.5,20.5 Q6,18.2 12,21.8 Q18,18.2 23.5,20.5 V22 Q17,20 12,23.5 Q7,20 0.5,22 Z" />
+</vector>

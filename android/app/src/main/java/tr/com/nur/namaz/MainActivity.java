@@ -47,6 +47,7 @@ public class MainActivity extends BridgeActivity {
         // no-title theme before that, rather than relying on BridgeActivity's
         // later theme switch after the ActionBar may already exist.
         setTheme(R.style.AppTheme_NoActionBar);
+        registerPlugin(ReligiousCalendarPlugin.class);
         registerPlugin(NurWidgetsPlugin.class);
         registerPlugin(NurLocationAccessPlugin.class);
         registerPlugin(NurUpdatesPlugin.class);
@@ -62,6 +63,12 @@ public class MainActivity extends BridgeActivity {
             prepareIntroWindow();
             showIntro();
         }
+    }
+
+    @Override public void onResume() {
+        super.onResume();
+        NurPrayerCard.refresh(this);
+        SeasonalIcon.refresh(this);
     }
 
     @Override protected void onNewIntent(android.content.Intent intent){super.onNewIntent(intent);setIntent(intent);}

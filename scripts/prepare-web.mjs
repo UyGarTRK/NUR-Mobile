@@ -10,6 +10,25 @@ const output=resolve(root,site?"site":process.argv.includes('--ai-preview')?"wor
 const source=resolve(root,"src/index.html");
 const destination=resolve(output,"index.html");
 let html=await readFile(source,"utf8");
+// Keep Android's offline launcher calendar in sync with the religious days screen.
+if(!site){
+ const block=html.split('const religiousDays=[')[1]?.split('];')[0] || '';
+ const dates=[];
+ for(const [,date,title] of block.matchAll(/\{date:"(\d{4}-\d{2}-\d{2})",title:"([^"]+)"/g)){
+  const icon=title==='Ramazan Bayramı'?'Ramazan':title==='Kurban Bayramı'?'Kurban':/Kandili|Kadir Gecesi/.test(title)?'Kandil':null;
+  if(!icon)continue;
+  const span=icon==='Kurban'?4:icon==='Ramazan'?3:1;
+  for(let i=0;i<span;i++)dates.push(new Date(Date.parse(date)+86400000*i).toISOString().slice(0,10)+'='+icon);
+ }
+ const future=JSON.parse(html.split("const bundledCalendar=")[1].split(";")[0]);
+ for(const [date,k] of future){
+  const icon=k===3?'Ramazan':k===5?'Kurban':k===1||k===8||k>=10?'Kandil':null;
+  if(icon)dates.push(date+'='+icon);
+ }
+ if(!['Kurban','Ramazan','Kandil'].every(k=>dates.some(d=>d.endsWith('='+k))))throw Error('Eksik özel gün takvimi');
+ await mkdir(resolve(root,'android/app/src/main/res/raw'),{recursive:true});
+ await writeFile(resolve(root,'android/app/src/main/res/raw/salat_icon_days.properties'),dates.join('\n')+'\n');
+}
 if(site) html=html.replace('<link rel="stylesheet" href="classic/home.css">','');
 else await cp(resolve(root,'src/classic'),resolve(output,'classic'),{recursive:true,filter:file=>!file.endsWith('.png')&&!file.endsWith('.js')});
 const history=await releaseHistory.createHistory();
@@ -50,7 +69,7 @@ if(!site){
   await cp(resolve(root,'android/app/src/main/res/drawable-nodpi',preview),resolve(output,'widgets',preview));
  }
 }
-for(const name of ["prophets.css","prophets-medallions.png","ilmihal.css","ilmihal.png","ilmihal-topics.png","fasting.js","fasting.css","fasting-medallions.png"]) await cp(resolve(root,"src",name),resolve(output,name));
+for(const name of ["ui-language.js","prophets.css","prophets-medallions.png","ilmihal.css","ilmihal.png","ilmihal-topics.png","fasting.js","fasting.css","fasting-medallions.png"]) await cp(resolve(root,"src",name),resolve(output,name));
 await cp(resolve(root,"src/mufassir-design"),resolve(output,"mufassir-design"),{recursive:true});
 const assets=resolve(output,"assets");
 await mkdir(assets,{recursive:true});

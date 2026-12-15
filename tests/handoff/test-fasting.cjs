@@ -1,8 +1,24 @@
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
 (async()=>{const server=require('http').createServer((q,r)=>{try{const f=path.resolve('www','.'+(q.url==='/'?'/index.html':q.url.split('?')[0]));r.setHeader('Content-Type',f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css':'text/javascript');r.end(fs.readFileSync(f));}catch{r.statusCode=404;r.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;try{browser=await chromium.launch({channel:'msedge',headless:true});const page=await browser.newPage({viewport:{width:390,height:844}});await page.route('https://**/*',r=>r.abort());await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.NurFasting&&window.NurAppBridge);await page.evaluate(()=>{NurAppBridge.navigate({page:'fasting'});document.querySelectorAll('[id*="onboarding"],[id*="splash"]').forEach(e=>e.remove());});await page.locator('#fasting-page').waitFor({state:'visible'});
+page.setDefaultTimeout(5000);
+const extra=await page.evaluate(()=>{
+ const options=()=>[...document.querySelector('#fasting-season').options].map(o=>o.text);
+ const labels=options().filter(s=>s.includes('2030'));
+ const rows=[['2036-01-01',0,1,1458],['2036-01-29',2,29,1458]];
+ syncCalendarView(rows);syncCalendarView(rows);
+ return [labels,options().filter(s=>s.includes('2036')).length,document.getElementById('salat-calendar-range').textContent,specialDays.filter(d=>d.date==='2035-12-03').length];
+});
+assert.deepEqual(extra,[['Ocak 2030 Ramazanı','Aralık 2030 Ramazanı'],1,'2036',1]);
+await page.evaluate(()=>syncCalendarView([]));
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.evaluate(()=>{
+ window.NurRamadanCalendar.prayerToday=()=>new Date(2026,11,14,12);
+ localStorage.setItem('nurFastingProgressV1',JSON.stringify({'2026-03-19':{type:'ramadan',status:'completed',note:'Eski kayıt'},'2026-07-14':{type:'makeup',status:'completed',note:'Kaza'}}));
+ NurFasting.refresh();
+});
 async function checkRamadan(page){
  const panel=page.locator('#fasting-ramadan'),days=panel.locator('button[data-ramadan]'),times=page.locator('#fasting-times');
- await panel.locator('summary').click();
+ await panel.locator(':scope > summary').click();
  await times.getByText(/konum seçin/).waitFor({timeout:3000});
  await page.evaluate(()=>localStorage.setItem('nurLocation',JSON.stringify({type:'manual',province:'Burdur',district:'Bucak'})));
  await page.route('**/calendarByCity/**',r=>{
@@ -25,11 +41,14 @@ async function checkRamadan(page){
  await page.selectOption('#fasting-season','2026-02-19');
  await days.first().click();
  await quick('completed').click();
- await page.evaluate(()=>{
-   document.getElementById('fasting-today').click();
-   for(let n=0;n<36&&!document.querySelector('#fasting-days [data-date="2026-02-19"]');n++)document.getElementById('fasting-prev').click();
-   document.querySelector('#fasting-days [data-date="2026-02-19"]').click();
- });
+ assert.equal(await page.locator('#fasting-page .fasting-days').count(),1);
+ assert.match(await page.textContent('#fasting-summary'),/2 gün tutuldu/);
+ assert.match(await page.textContent('#fasting-history'),/Eski kayıt/);
+ await page.click('#fasting-records > summary');
+ await page.locator('#fasting-history button').last().click();
+ assert.equal(await page.inputValue('#fasting-note'),'Eski kayıt');
+ assert.equal(await days.last().getAttribute('aria-pressed'),'true');
+ await days.first().click();
  assert.match(await page.locator('#fasting-history').textContent(),/Ramazan · Tutuldu/);
  await page.fill('#fasting-note','Notum');
  await page.selectOption('#fasting-status','missed');
@@ -39,8 +58,13 @@ async function checkRamadan(page){
  assert.match(await page.locator('#fasting-history').textContent(),/Tutuldu — Notum/);
  await page.evaluate(()=>document.getElementById('fasting-delete').click());
  assert.match(await panel.locator('#fasting-check-state').textContent(),/Henüz/);
- await page.evaluate(()=>document.getElementById('fasting-today').click());
- await panel.locator('summary').click();
+ await page.selectOption('#fasting-season','other');
+ assert.match(await page.textContent('#fasting-history'),/Kaza/);
+ await page.fill('#fasting-date','2026-02-20');
+ assert.equal(await page.inputValue('#fasting-season'),'2026-02-19');
+ assert.equal(await days.nth(1).getAttribute('aria-pressed'),'true');
+ await page.selectOption('#fasting-season','other');
+ await page.click('#fasting-today');
  console.log('PASS Ramadan');
 }
 for(const [id,count] of [['rules',4],['health',4],['verses',5]]){
@@ -73,8 +97,9 @@ assert.deepEqual(await page.evaluate(()=>{
 await page.evaluate(()=>document.querySelectorAll('#fasting-guide details').forEach(d=>d.open=false));
 await checkRamadan(page);
 const submit=()=>page.evaluate(()=>document.getElementById('fasting-form').requestSubmit());
-await page.locator('#fasting-type').selectOption('voluntary');await page.locator('#fasting-note').fill('Kişisel not');await submit();assert.match(await page.locator('#fasting-summary').textContent(),/1 gün tutuldu/);await page.reload();await page.waitForFunction(()=>window.NurFasting);await page.evaluate(()=>NurAppBridge.navigate({page:'fasting'}));assert.equal(await page.locator('#fasting-note').inputValue(),'Kişisel not');
-await page.evaluate(()=>{document.getElementById('fasting-next').click();document.querySelector('#fasting-days button').click();});await page.locator('#fasting-status').selectOption('completed');await submit();assert.match(await page.locator('#fasting-message').textContent(),/yalnızca/);await page.locator('#fasting-status').selectOption('planned');await submit();assert.match(await page.locator('#fasting-summary').textContent(),/1 gün planlandı/);
+await page.locator('#fasting-type').selectOption('voluntary');await page.locator('#fasting-note').fill('Kişisel not');await submit();assert.match(await page.locator('#fasting-summary').textContent(),/2 gün tutuldu/);await page.reload();await page.waitForFunction(()=>window.NurFasting);await page.evaluate(()=>{window.NurRamadanCalendar.prayerToday=()=>new Date(2026,11,14,12);NurAppBridge.navigate({page:'fasting'});document.querySelectorAll('[id*="onboarding"],[id*="splash"]').forEach(e=>e.remove())});
+await page.click('#fasting-ramadan > summary');await page.selectOption('#fasting-season','other');await page.click('#fasting-editor > summary');assert.equal(await page.locator('#fasting-note').inputValue(),'Kişisel not');
+await page.fill('#fasting-date','2027-01-12');await page.locator('#fasting-status').selectOption('completed');await submit();assert.match(await page.locator('#fasting-message').textContent(),/yalnızca/);await page.locator('#fasting-status').selectOption('planned');await submit();assert.match(await page.locator('#fasting-summary').textContent(),/1 gün planlandı/);
 for(const width of [320,390,768]){await page.setViewportSize({width,height:900});assert.ok(await page.locator('.fasting-shell').evaluate(e=>e.scrollWidth<=e.clientWidth+1));}
 await page.evaluate(()=>document.getElementById('fasting-delete').click());assert.match(await page.locator('#fasting-summary').textContent(),/0 gün planlandı/);
 await page.evaluate(()=>{localStorage.setItem('nurFastingProgressV1','broken');NurFasting.refresh();});await submit();assert.equal(await page.evaluate(()=>localStorage.getItem('nurFastingProgressV1')),'broken');
@@ -83,7 +108,8 @@ await page.reload();
 await page.waitForFunction(()=>window.NurFasting&&window.NurAppBridge);
 await page.evaluate(()=>{NurAppBridge.navigate({page:'fasting'});document.getElementById('fasting-verses').open=true;document.getElementById('fasting-topic').click()});
 await page.waitForFunction(()=>document.getElementById('quran-topic-reader-title').textContent==='Oruç'&&!document.getElementById('quran-topic-reader').hidden,null,{timeout:4000});
-console.log('PASS: guide, topic reader');
+assert.deepEqual(errors,[]);console.log('PASS: guide, topic reader');
 console.log('PASS: navigation, persistence, future-date guard, deletion, 320/390/768 layout, corrupt-data protection, cloud date merge.');}finally{await browser?.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
+
 
 

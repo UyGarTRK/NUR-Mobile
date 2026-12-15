@@ -2,7 +2,7 @@
   {
     "file": "LocalNotificationManager.kt",
     "original": "0e16b1554ccbf7182f60b33b9a12cce7151d28aac1976d58ac3f2d74ef0f1203",
-    "patched": "463fb442b05265e62382dd98f83f0456c9d329c50f2037b73677328c3b32eefb"
+    "patched": "baf704a7530fa0d7cc4f2d67aec4d8c9cb972a8f09d782110ab1b507e45ac72b"
   },
   {
     "file": "TimedNotificationPublisher.kt",

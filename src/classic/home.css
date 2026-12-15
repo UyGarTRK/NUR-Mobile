@@ -700,3 +700,10 @@ body.siyer-reading :is(#next-prayer-card.is-floating,#nur-bubble,#nur-greeting){
 .salat-theme{width:100%;aspect-ratio:1148/292;border-radius:4% / 16%;background:url(prayer-themes.webp) 50% 21.3% / 103.66% auto no-repeat}
 .salat-theme.pearl{background-position:50% 60.2%}
 .salat-theme.violet{aspect-ratio:1148/280;background-position:50% 97.55%}
+
+#settings-language-panel .section-card{padding:1rem;background:#fffdf7;border:1px solid #ddc79e;border-radius:17px}
+#settings-language-panel h3{margin:0 0 .85rem;font:700 1.13rem/1.3 "Playfair Display",serif;color:#173754}
+#settings-language-panel label{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.55rem 0;padding:.8rem;min-height:48px;border:1px solid #e3d5bc;border-radius:13px;color:#173754;font-weight:700}
+#settings-language-panel label:has(:checked){background:#f8efd9;border-color:#d4b36d}
+#settings-language-panel input{width:18px;height:18px;accent-color:#173754}
+#settings-language-panel .adhan-status{line-height:1.55;margin:.85rem 0 0}

@@ -1,16 +1,33 @@
 {
-  "baseVersionCode": 131,
+  "baseVersionCode": 132,
   "changes": [
-    "Asistanın karşılama ekranındaki cami görseli sohbet sırasında arka planda yarı saydam kalıyor.",
-    "Bildirim paneline Zümrüt ve Altın, Sedef ve Krem ve Gece Moru temaları eklendi. Yeni kurulumlarda vakit kartı Zümrüt ve Altın temasıyla açık gelir.",
-    "Uygulama Güncellemeleri ekranında sürüm kontrolü ve sürüm notları ayrı sekmelerde sunuluyor.",
-    "Otomatik konum ve ilk kurulum akışı yenilendi. Konum Defteri’nde ek il ve ilçeleri kaydedip aralarında geçiş yapabilirsiniz.",
-    "Bildirim ayarları Vakitler, Sesler ve Telefon sekmelerine ayrıldı. Bildirim seslerini dokunarak dinleyip Uygula ile kaydedebilirsiniz. Yeni kurulumlarda ön hatırlatma 10 dakika olarak ayarlandı.",
-    "Kişiselleştirme ekranında beş widget’ı görselleriyle inceleyebilir, Bildirim paneli sekmesinde vakit kartının görünümünü seçebilirsiniz.",
-    "Profil ekranında giriş, kayıt, profil bilgileri, bulut kaydı ve hesap güvenliği açılır bölümlerde düzenlendi.",
-    "Ayarlar menüsü yenilendi. Profil kartının altında Tercihlerim, Konum ve Yön ve Uygulama grupları yer alıyor. Altı ayar başlığı için yeni simgeler eklendi."
+    "Bildirim kartı tam vakitte yenilenecek şekilde düzenlendi. Yatsıdan sonra ertesi günün imsak vaktine geçiş ve geciken alarmlar için koruma eklendi.",
+    "Ayarlar bölümüne İngilizce arayüz önizlemesi eklendi. Dil seçimi bu cihazda saklanır. Türkçe ve İngilizce meâl seçimi, karşılaştırma ve çevrimdışı indirme listeleri dile göre ayrıldı.",
+    "İslam Tarihinde Bugün için ayrı bildirim seçeneği eklendi. Önizlemeye dokunduğunuzda olayın tarihi açılır.",
+    "Ekstra menüsüne İslam Tarihinde Bugün eklendi. Tarih seçerek kaynaklı olayları okuyabilir ve İslam Tarihi arşivindeki ilgili başlıklara geçebilirsiniz.",
+    "Dini günler takvimi 2035 sonuna kadar genişletildi. Diyanet yeni yılları yayımladığında uygulama takvimi, Ramazan dönemlerini ve özel gün simgelerini otomatik günceller.",
+    "Ana ekran simgesi cuma, kandil, Kadir Gecesi ve bayram günlerinde otomatik değişir. Diğer günlerde özgün Salât simgesi görünür.",
+    "Hikâyeler, günlük kartlar, dini günler, Cuma hutbesi ve Dini Gündem için önizlemeli bildirimler eklendi. Bildirime dokunarak içeriği açabilir, bildirim türlerini Ayarlar’dan seçebilirsiniz.",
+    "Ezan öncesi, ezan vakti, genel bildirimler ve vakit kartı için Salât logosu eklendi.",
+    "Oruç Günlüğü Ramazan İmsakiyesi ile birleştirildi. Seçtiğiniz günün vakitlerini, oruç durumunu ve notunu birlikte görebilir, Ramazan boyunca tuttuğunuz oruçları tek toplamda izleyebilirsiniz.",
+    "Temalı vakit kartları dar bildirimde de altı vakti ve kalan süreyi gösteriyor. Kartı açmak için üzerine dokunabilirsiniz.",
+    "Bildirim panelinden kaldırılan vakit kartı artık kapalı olarak kaydedilmiyor. Kartı Kişiselleştirme bölümünden kapatabilirsiniz."
   ],
   "history": [
+    {
+      "versionCode": 132,
+      "versionName": "0.3.20-test",
+      "changes": [
+        "Asistanın karşılama ekranındaki cami görseli sohbet sırasında arka planda yarı saydam kalıyor.",
+        "Bildirim paneline Zümrüt ve Altın, Sedef ve Krem ve Gece Moru temaları eklendi. Yeni kurulumlarda vakit kartı Zümrüt ve Altın temasıyla açık gelir.",
+        "Uygulama Güncellemeleri ekranında sürüm kontrolü ve sürüm notları ayrı sekmelerde sunuluyor.",
+        "Otomatik konum ve ilk kurulum akışı yenilendi. Konum Defteri’nde ek il ve ilçeleri kaydedip aralarında geçiş yapabilirsiniz.",
+        "Bildirim ayarları Vakitler, Sesler ve Telefon sekmelerine ayrıldı. Bildirim seslerini dokunarak dinleyip Uygula ile kaydedebilirsiniz. Yeni kurulumlarda ön hatırlatma 10 dakika olarak ayarlandı.",
+        "Kişiselleştirme ekranında beş widget’ı görselleriyle inceleyebilir, Bildirim paneli sekmesinde vakit kartının görünümünü seçebilirsiniz.",
+        "Profil ekranında giriş, kayıt, profil bilgileri, bulut kaydı ve hesap güvenliği açılır bölümlerde düzenlendi.",
+        "Ayarlar menüsü yenilendi. Profil kartının altında Tercihlerim, Konum ve Yön ve Uygulama grupları yer alıyor. Altı ayar başlığı için yeni simgeler eklendi."
+      ]
+    },
     {
       "versionCode": 131,
       "versionName": "0.3.19-test",
