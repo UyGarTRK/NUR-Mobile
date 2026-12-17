@@ -1,19 +1,35 @@
 {
-  "baseVersionCode": 132,
+  "baseVersionCode": 133,
   "changes": [
-    "Bildirim kartı tam vakitte yenilenecek şekilde düzenlendi. Yatsıdan sonra ertesi günün imsak vaktine geçiş ve geciken alarmlar için koruma eklendi.",
-    "Ayarlar bölümüne İngilizce arayüz önizlemesi eklendi. Dil seçimi bu cihazda saklanır. Türkçe ve İngilizce meâl seçimi, karşılaştırma ve çevrimdışı indirme listeleri dile göre ayrıldı.",
-    "İslam Tarihinde Bugün için ayrı bildirim seçeneği eklendi. Önizlemeye dokunduğunuzda olayın tarihi açılır.",
-    "Ekstra menüsüne İslam Tarihinde Bugün eklendi. Tarih seçerek kaynaklı olayları okuyabilir ve İslam Tarihi arşivindeki ilgili başlıklara geçebilirsiniz.",
-    "Dini günler takvimi 2035 sonuna kadar genişletildi. Diyanet yeni yılları yayımladığında uygulama takvimi, Ramazan dönemlerini ve özel gün simgelerini otomatik günceller.",
-    "Ana ekran simgesi cuma, kandil, Kadir Gecesi ve bayram günlerinde otomatik değişir. Diğer günlerde özgün Salât simgesi görünür.",
-    "Hikâyeler, günlük kartlar, dini günler, Cuma hutbesi ve Dini Gündem için önizlemeli bildirimler eklendi. Bildirime dokunarak içeriği açabilir, bildirim türlerini Ayarlar’dan seçebilirsiniz.",
-    "Ezan öncesi, ezan vakti, genel bildirimler ve vakit kartı için Salât logosu eklendi.",
-    "Oruç Günlüğü Ramazan İmsakiyesi ile birleştirildi. Seçtiğiniz günün vakitlerini, oruç durumunu ve notunu birlikte görebilir, Ramazan boyunca tuttuğunuz oruçları tek toplamda izleyebilirsiniz.",
-    "Temalı vakit kartları dar bildirimde de altı vakti ve kalan süreyi gösteriyor. Kartı açmak için üzerine dokunabilirsiniz.",
-    "Bildirim panelinden kaldırılan vakit kartı artık kapalı olarak kaydedilmiyor. Kartı Kişiselleştirme bölümünden kapatabilirsiniz."
+    "Ana sayfanın en üstünde aşağı çekerek namaz vakitlerini yenileyebilirsiniz. İnternet geri geldiğinde vakitler yeniden kontrol edilir.",
+    "Kur’an bölümünde Mushaf ve İniş sırası arasında geçiş yaparken sayfanın dikey konumu korunur.",
+    "İslâm Tarihi’nde 66 başlık ve sekiz dönem anlatımı genişletildi. Hz. Ömer’in hayatı dokuz bölümde anlatılıyor.",
+    "Ekstra menüsü üç gruba ayrıldı. Ana Sayfa sekmesi altın çemberle vurgulandı. Ayarlar ve Düzenle listenin altında sabit kaldı.",
+    "Ana sayfadaki tarihten imsakiyeye, hava durumundan yedi günlük gündüz ve gece tahminlerine ulaşabilirsiniz.",
+    "Ramazan bölümüne ayet ve hadis bağlantıları eklendi. Oruç Takibi tek takvimde toplandı.",
+    "Ramazan ayında ve oruç planlanan günlerde ana sayfaya sahur ve iftar sayaçları eklendi.",
+    "Meâl okuma ekranı birden çok meâli gösterecek şekilde yenilendi. Mushafta tam ekran okumaya kitap sayfası geçişi eklendi.",
+    "Cuma hutbesindeki dipnot bağlantılarının metin içinde görünmesi düzeltildi.",
+    "Günlük içerik ve hutbe bildirimlerinin ekran kilitliyken gecikmesini azaltmak için arka plan işlemleri güncellendi."
   ],
   "history": [
+    {
+      "versionCode": 133,
+      "versionName": "0.3.21-test",
+      "changes": [
+        "Bildirim kartı tam vakitte yenilenecek şekilde düzenlendi. Yatsıdan sonra ertesi günün imsak vaktine geçiş ve geciken alarmlar için koruma eklendi.",
+        "Ayarlar bölümüne İngilizce arayüz önizlemesi eklendi. Dil seçimi bu cihazda saklanır. Türkçe ve İngilizce meâl seçimi, karşılaştırma ve çevrimdışı indirme listeleri dile göre ayrıldı.",
+        "İslam Tarihinde Bugün için ayrı bildirim seçeneği eklendi. Önizlemeye dokunduğunuzda olayın tarihi açılır.",
+        "Ekstra menüsüne İslam Tarihinde Bugün eklendi. Tarih seçerek kaynaklı olayları okuyabilir ve İslam Tarihi arşivindeki ilgili başlıklara geçebilirsiniz.",
+        "Dini günler takvimi 2035 sonuna kadar genişletildi. Diyanet yeni yılları yayımladığında uygulama takvimi, Ramazan dönemlerini ve özel gün simgelerini otomatik günceller.",
+        "Ana ekran simgesi cuma, kandil, Kadir Gecesi ve bayram günlerinde otomatik değişir. Diğer günlerde özgün Salât simgesi görünür.",
+        "Hikâyeler, günlük kartlar, dini günler, Cuma hutbesi ve Dini Gündem için önizlemeli bildirimler eklendi. Bildirime dokunarak içeriği açabilir, bildirim türlerini Ayarlar’dan seçebilirsiniz.",
+        "Ezan öncesi, ezan vakti, genel bildirimler ve vakit kartı için Salât logosu eklendi.",
+        "Oruç Günlüğü Ramazan İmsakiyesi ile birleştirildi. Seçtiğiniz günün vakitlerini, oruç durumunu ve notunu birlikte görebilir, Ramazan boyunca tuttuğunuz oruçları tek toplamda izleyebilirsiniz.",
+        "Temalı vakit kartları dar bildirimde de altı vakti ve kalan süreyi gösteriyor. Kartı açmak için üzerine dokunabilirsiniz.",
+        "Bildirim panelinden kaldırılan vakit kartı artık kapalı olarak kaydedilmiyor. Kartı Kişiselleştirme bölümünden kapatabilirsiniz."
+      ]
+    },
     {
       "versionCode": 132,
       "versionName": "0.3.20-test",

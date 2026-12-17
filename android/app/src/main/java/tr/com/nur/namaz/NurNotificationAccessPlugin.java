@@ -23,6 +23,18 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 public class NurNotificationAccessPlugin extends Plugin {
     private Ringtone preview;
 
+    @PluginMethod public void sermonAlerts(PluginCall call) {
+        try {
+            String channel=call.getString("channel","");
+            boolean enabled=call.getBoolean("enabled",false);
+            if(enabled&&!channel.startsWith("nur-v3-general-")){call.reject("Geçersiz kanal");return;}
+            SermonJob.configure(getContext(),enabled,channel,call.getString("seen",""));
+            JSObject result=new JSObject();
+            if(enabled&&call.hasOption("date"))result.put("handled",SermonJob.publish(getContext(),call.getString("date",""),call.getString("summary","")));
+            call.resolve(result);
+        } catch(Exception ex){call.reject("Hutbe bildirimi ayarlanamadı",ex);}
+    }
+
     private void stopPreview() {
         if (preview != null) preview.stop();
         preview = null;

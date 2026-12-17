@@ -13,24 +13,42 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Karahanlılar, Türk topluluklarının İslâmlaşması ve Türkçe İslâmî kültürün gelişmesinde önemli bir hanedandır. Satuk Buğra Han ve haleflerinin dönemleri bu dönüşümle ilişkilendirilir. Hanedanın farklı kolları ve merkezleri bulunduğu için tarihi tek bir şehir üzerinden okunamaz."
+          "title": "Balasagun ve Kâşgar çevresi",
+          "text": "Karahanlı adı, tarihçilerin farklı unvanlarla anılan bir Türk hanedanına verdiği ortak addır. Hükümdarlar han, hakan, buğra ve arslan gibi unvanlar taşıdılar. Balasagun, Kâşgar ve çevresindeki şehirlerle bozkır toplulukları arasında kurulan bağlar hanedanın dayanağını oluşturdu. Ailenin farklı kollarına yönetim bölgeleri verilmesi birden çok merkezin aynı anda önem kazanmasına yol açtı."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Kâşgar, Balasagun ve Mâverâünnehir çevrelerindeki ilim ve şehir hayatı kültürel üretimi destekledi. Kutadgu Bilig ve Dîvânü lugāti’t-Türk bu tarihî ortamı anlamaya yardımcı olur. Türklerin İslâmiyet’i benimsemesi bütün topluluklarda aynı anda gerçekleşen tek bir olay değildir."
+          "title": "Satuk Buğra Han’ın hatırası",
+          "text": "Satuk Buğra Han’ın X. yüzyılda Müslüman oluşu hanedanın tarihinde önemli bir dönemeç kabul edilir. Onun din değiştirmesini anlatan menkıbeler olaylardan çok sonra yazıya geçirildi. Mâverâünnehir’in Müslüman şehirleriyle yapılan ticaret, sınır bölgelerinde yaşayan din âlimleri ve siyasî temaslar da bu dönüşüme katkıda bulundu. Çeşitli Türk topluluklarının İslâm’ı benimsemesi bölgeden bölgeye farklı zamanlarda gerçekleşti."
+        },
+        {
+          "title": "Buhara ve iki hanlık",
+          "text": "999’da Karahanlılar Buhara’ya girdiler ve Sâmânîlerin Mâverâünnehir’deki hâkimiyeti sona erdi. Gaznelilerle Ceyhun çevresinde rekabet başladı. XI. yüzyılda aile içindeki paylaşım doğu ve batı hanlıklarını ortaya çıkardı. Batıda Semerkant, doğuda Kâşgar ve Balasagun öne çıktı. Selçuklu ve ardından Karahıtay üstünlüğünü kabul eden kollar bir süre daha yerel idareyi sürdürdü. 1212’de Semerkant’taki son Karahanlı hükümdarının ölümüyle batı kolu sona erdi."
+        },
+        {
+          "title": "Türkçe bir saray ve ilim dili",
+          "text": "Yûsuf Has Hâcib, Kutadgu Bilig’i Kâşgar’da hükümdara sundu. Kâşgarlı Mahmud aynı yüzyılda Türk topluluklarının sözlerini, şiirlerini ve yer adlarını Arapça açıklamalarla derledi. Bu iki eserde saray görevlisinin sorumluluklarından çobanların kullandığı kelimelere kadar geniş bir hayat alanı görülür. Buhara’daki Kalân Minaresi ve Özkent’teki türbeler ise hanedanın tuğla işçiliğindeki birikimini günümüze taşır."
         }
       ],
       "sources": [
         {
           "label": "TDV İslâm Ansiklopedisi · Karahanlılar",
           "url": "https://islamansiklopedisi.org.tr/karahanlilar"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Kutadgu Bilig",
+          "url": "https://islamansiklopedisi.org.tr/kutadgu-bilig"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Kâşgarlı Mahmud",
+          "url": "https://islamansiklopedisi.org.tr/kasgarli-mahmud"
         }
       ],
       "related": [
         "yusuf-has-hacib",
         "kasgarli-mahmud",
-        "selcuklular"
+        "selcuklular",
+        "ahmed-yesevi",
+        "talas"
       ]
     },
     {
@@ -46,18 +64,34 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Gazne merkezli hanedan, Türk askerî yönetici çevrelerinden doğdu; Sebük Tegin ve Mahmud dönemlerinde güçlendi. Horasan ve Kuzey Hindistan’daki mücadeleler siyasî tarihinin önemli parçalarıdır."
+          "title": "Gazne’ye yerleşen kumandanlar",
+          "text": "Sâmânîlerin Horasan ordusunda yükselen Alp Tegin merkezdeki taht mücadelesini kaybedince güneye yöneldi. 963’te Gazne’yi ele geçirdi. Şehir Horasan ile Hindistan arasındaki geçiş yollarına yakındı. Alp Tegin’in ardından çeşitli kumandanlar burada yönetimi sürdürdüler. 977’de başa geçen Sebük Tegin çevredeki yerel güçlerle mücadele ederek ailesinin hâkimiyetini sağlamlaştırdı."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Saray ve şehir çevrelerinde Farsça edebiyat ile farklı ilim dalları gelişti. Bîrûnî’nin çalışmaları dönemin ilmî hareketliliğini gösterir. Gazneli yönetimi, farklı dilleri ve toplulukları bir araya getiren bir siyasî yapı olarak değerlendirilmelidir."
+          "title": "Mahmud’un saltanatı",
+          "text": "Sebük Tegin’in oğulları arasındaki mücadeleyi Mahmud kazandı. Sâmânîlerin çözülmesi sırasında Horasan’ı denetimi altına aldı. Abbâsî halifesiyle kurduğu bağ ve aldığı unvanlar otoritesini pekiştirdi. Kuzey Hindistan’a yaptığı seferler ganimet ve siyasî nüfuz sağlarken yerel halk ve ibadet merkezleri için ağır yıkımlara yol açtı. Pencap’ın bir bölümünde kalıcı Gazneli yönetimi kuruldu."
+        },
+        {
+          "title": "Gazne sarayında diller",
+          "text": "Türk kökenli bir askerî çevrenin yönettiği devlette yazışma ve edebiyatta Farsça, birçok bilim eserinde Arapça kullanıldı. Firdevsî’nin Şâhnâme’siyle Sultan Mahmud arasındaki ilişki sonradan çeşitli hikâyelere konu oldu. Bîrûnî Gazne çevresindeki çalışmalarında Hint dillerini ve bilim geleneklerini inceledi. Kâtip Beyhakī’nin eseri de saraydaki görüşmeler ve kararlar hakkında içeriden bir bakış sunar."
+        },
+        {
+          "title": "Horasan’dan Lahor’a",
+          "text": "Mahmud’un oğlu Mesud 1040’ta Dandanakan’da Selçuklulara yenildi. Horasan’ın kaybı hanedanın ağırlığını doğuya kaydırdı. XII. yüzyılda Gurluların Gazne üzerindeki baskısı artınca Lahor başlıca merkez haline geldi. Son hükümdar Hüsrev Melik’in 1186’da Gurlular tarafından esir alınmasıyla hanedan sona erdi. Lahor’da gelişen Farsça edebiyat ve bürokrasi geleneği sonraki yönetimlerde de sürdü."
         }
       ],
       "sources": [
         {
           "label": "TDV İslâm Ansiklopedisi · Gazneliler",
           "url": "https://islamansiklopedisi.org.tr/gazneliler"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Bîrûnî",
+          "url": "https://islamansiklopedisi.org.tr/biruni"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Büyük Selçuklular",
+          "url": "https://islamansiklopedisi.org.tr/selcuklular"
         }
       ],
       "related": [
@@ -78,18 +112,34 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Anadolu Selçuklu yönetimi, Kutalmışoğlu Süleyman Şah’ın faaliyetleriyle şekillendi. İznik ve daha sonra Konya siyasî merkezler oldu. Haçlı seferleri, Bizans’la ilişkiler ve komşu güçlerle mücadeleler devletin gelişimini etkiledi."
+          "title": "İznik’ten Konya’ya",
+          "text": "Kutalmışoğlu Süleyman Şah, Bizans iç mücadelelerinin yoğunlaştığı XI. yüzyılın sonlarında İznik’i merkez edindi. Oğlu I. Kılıcarslan döneminde Birinci Haçlı Seferi başladı. 1097’de İznik’in Bizans’a geçmesiyle Selçuklu yönetiminin ağırlığı Anadolu içlerine kaydı. Konya zamanla sarayın, idarenin ve ilim çevrelerinin toplandığı başkent haline geldi."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Ticaret yolları, kervansaraylar, medreseler ve şehir imarı önemli bir miras bıraktı. Kösedağ yenilgisinden sonra Moğol baskısı arttı; Anadolu’daki siyasî düzen zamanla beylikler çevresinde yeniden şekillendi."
+          "title": "Rakip beylikler ve Bizans",
+          "text": "Anadolu’daki Türk siyasi varlığı pek çok hanedana dağılmıştı. Selçuklular Orta Anadolu’da Dânişmendlilerle zaman zaman iş birliği yaptılar, zaman zaman mücadele ettiler. II. Kılıcarslan rakiplerini geriletti ve 1176’da Miryokefalon’da Bizans İmparatoru Manuel’in ordusunu yendi. Saltanatının sonlarında ülkeyi oğulları arasında paylaştırması yeni taht mücadelelerine yol açtı."
+        },
+        {
+          "title": "Limanlara ulaşan yollar",
+          "text": "Antalya’nın 1207’de, Sinop’un 1214’te alınmasıyla Selçuklular hem Akdeniz hem Karadeniz ticaretinde yer edindi. I. Alâeddin Keykubad zamanında Alâiye bir liman ve kışlık saray merkezi olarak gelişti. Konya ile Aksaray arasındaki Sultan Hanı gibi kervansaraylar yolculara ve yük hayvanlarına konaklama sağlıyordu. Limanlardan İç Anadolu’ya ulaşan mallar şehirlerin çarşılarında el değiştiriyordu."
+        },
+        {
+          "title": "Kösedağ sonrasında",
+          "text": "1240’taki Babaî ayaklanmasının ardından 1243’te Moğollar karşısında Kösedağ yenilgisi yaşandı. Sultanlar tahtta kaldılar ancak ödenecek vergiler ve tahta çıkacak kişiler konusunda Moğol, ardından İlhanlı etkisi arttı. Vezirler ve yerel beyler önemli kararları üstlendi. XIV. yüzyıl başında hanedanın hâkimiyeti sona ererken Anadolu’nun çeşitli bölgelerinde beylikler kendi merkezlerini kurdular."
         }
       ],
       "sources": [
         {
-          "label": "TDV İslâm Ansiklopedisi · Anadolu Selçukluları",
+          "label": "TDV İslâm Ansiklopedisi · Selçuklular",
           "url": "https://islamansiklopedisi.org.tr/selcuklular"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Anadolu Beylikleri",
+          "url": "https://islamansiklopedisi.org.tr/anadolu-beylikleri"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Malazgirt Muharebesi",
+          "url": "https://islamansiklopedisi.org.tr/malazgirt-muharebesi"
         }
       ],
       "related": [
@@ -112,18 +162,34 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Anadolu beylikleri tek bir dönemde kurulmuş tek bir devlet değildir. Malazgirt sonrasında oluşan ilk beyliklerle Selçuklu otoritesinin zayıflaması sırasında güçlenen sonraki beylikler farklı tarihî şartlarda ortaya çıktı."
+          "title": "Birden çok kuruluş dönemi",
+          "text": "Anadolu’daki beylikler farklı tarihlerde ve farklı siyasî şartlarda kuruldu. Malazgirt’ten sonraki dönemde Dânişmendliler Sivas ve çevresinde, Saltuklular Erzurum’da, Mengücüklüler Erzincan ve Divriği’de, Artuklular Güneydoğu Anadolu’da etkili oldu. Bu ailelerin toprakları arasında kesin ve sürekli sınırlar yoktu. Evlilikler, miras ve şehir ileri gelenlerinin tercihleri dengeleri değiştirebiliyordu."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Dânişmendliler, Artuklular, Karamanoğulları, Germiyanoğulları ve Aydınoğulları gibi yönetimler şehirleşme, mimari, ticaret ve Türkçe eser üretiminde iz bıraktı. Osmanlıların genişlemesiyle bu siyasî yapıların çoğu farklı zamanlarda Osmanlı yönetimine katıldı."
+          "title": "Selçuklu otoritesi zayıflarken",
+          "text": "XIII. yüzyılın ikinci yarısında Selçuklu sultanları Moğol üstünlüğünü kabul etmişti. Batıdaki uçlarda ve Toroslar’da güç toplayan Türkmen beyleri kendi adlarına para bastırmaya, antlaşmalar yapmaya ve şehirlerde eserler inşa ettirmeye başladılar. Karaman ve Germiyan beyleri iç kesimlerde, Candaroğulları Kastamonu ve Sinop çevresinde, Osmanlılar Söğüt ve Bursa yöresinde öne çıktı."
+        },
+        {
+          "title": "Denizle kurulan ilişki",
+          "text": "Menteşe, Aydın ve Saruhan beyleri için Ege limanları gelir ve dış ilişki imkânı sağlıyordu. Aydınoğlu Umur Bey Bizans’taki taht mücadelelerine katıldı. Limanlarda İtalyan tüccarlarla yapılan antlaşmalar, ticaretin çatışmalar sırasında da sürebildiğini gösterir. Beylik saraylarında Arapça ve Farsçadan Türkçeye eserler çevrildi. Birgi, Tire ve Manisa’daki yapılar bu merkezlerin zenginliğine tanıklık eder."
+        },
+        {
+          "title": "Osmanlı düzenine katılma",
+          "text": "Bazı topraklar evlilik, satın alma ve miras yoluyla, bazıları uzun savaşlar sonucunda Osmanlı yönetimine geçti. 1402 Ankara yenilgisi sonrasında Timur’un desteğiyle bir kısım beylikler yeniden kuruldu. Karamanoğullarıyla mücadele XV. yüzyılın büyük bölümünde sürdü. Dulkadır ve Ramazanoğulları gibi güneydeki aileler ise Osmanlı ve Memlük nüfuzu arasında kendilerine yer bulmaya çalıştılar."
         }
       ],
       "sources": [
         {
           "label": "TDV İslâm Ansiklopedisi · Anadolu Beylikleri",
           "url": "https://islamansiklopedisi.org.tr/anadolu-beylikleri"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Büyük Selçuklular",
+          "url": "https://islamansiklopedisi.org.tr/selcuklular"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Osmanlılar",
+          "url": "https://islamansiklopedisi.org.tr/osmanlilar"
         }
       ],
       "related": [
@@ -145,12 +211,20 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Ahmed Yesevî, Türkistan’daki tasavvuf geleneğinin önemli isimlerindendir. Hayatına dair bilgiler menkıbelerle iç içe aktarıldığından her ayrıntıyı kesin biyografik bilgi kabul etmemek gerekir."
+          "title": "Sayram’dan Yesi’ye",
+          "text": "Ahmed Yesevî’nin hayatını anlatan eserlerin önemli bölümü ölümünden sonra kaleme alındı. Gelenek onun Sayram’da doğduğunu ve küçük yaşta Yesi’ye gittiğini bildirir. Bugün Kazakistan’da Türkistan adıyla bilinen bu şehir, bozkır yollarıyla yerleşik tarım bölgelerinin buluştuğu bir merkezdi. Ahmed’in adı yüzyıllar boyunca bu şehirle birlikte anıldı."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Hikmet adı verilen şiirlerle dinî ve ahlâkî öğretinin Türkçe anlatımı Yesevî geleneğinin belirgin yönüdür. Dîvân-ı Hikmet’in eldeki nüshaları zaman içinde oluşmuş bir aktarımı yansıtır; bütün şiirlerin doğrudan kendisine aidiyeti aynı kesinlikte değildir."
+          "title": "Hocaları hakkında anlatılanlar",
+          "text": "Arslan Baba ile karşılaşması menkıbelerde manevî eğitiminin başlangıcı sayılır. Sonraki tarikat kaynakları Buhara’da Yûsuf el-Hemedânî’nin çevresinde yetiştiğini de nakleder. Bu bilgilerin tarih ve silsile ayrıntıları araştırmacılar arasında tartışmalıdır. Yesi’de çevresine toplanan insanlara hitap ederken Türkçeyi kullanması, onun hatırasının geniş topluluklara ulaşmasını sağlayan başlıca unsurlardan biridir."
+        },
+        {
+          "title": "Hikmetlerin dili",
+          "text": "Yesevî’ye bağlanan şiirlerde insan kendi kusurlarıyla yüzleşir, yoksulu gözetmeye ve gösterişten uzak durmaya çağrılır. Tekrarlar ve kısa dizeler sözlü aktarımı kolaylaştırdı. Dîvân-ı Hikmet adıyla bir araya gelen yazmalar arasında hem dil hem şiir sayısı bakımından büyük farklar vardır. Yesevî’nin izini sürdüren şairlerin metinleri de aynı mecmualara girdiği için her şiirin doğrudan ona ait olduğu söylenemez."
+        },
+        {
+          "title": "Türkistan’daki ziyaret yeri",
+          "text": "Yaygın kabule göre Ahmed Yesevî 1166’da Yesi’de vefat etti. Timur’un XIV. yüzyıl sonlarında mezarı üzerine yaptırmaya başladığı büyük külliye, bölgenin önemli ziyaret merkezlerinden biri haline geldi. Türbeyi ziyaret eden topluluklar hikmetleri ve menkıbeleri kendi bölgelerine taşıdılar. Yesevî’nin Türkistan dışındaki etkisini incelerken belgelenen ilişkilerle sonraki yüzyıllarda kurulmuş manevî bağları ayırmak gerekir."
         }
       ],
       "sources": [
@@ -177,12 +251,20 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Yunus Emre, Anadolu’da Türkçe tasavvuf şiirinin güçlü temsilcilerindendir. Hayatı, yaşadığı yerler ve mezarı hakkında farklı rivayetler vardır. Eserlerinin dilini ve düşüncesini tarihî çevresi içinde okumak önemlidir."
+          "title": "Şiirlerden izlenen bir hayat",
+          "text": "Yunus Emre’nin hayatı hakkında kendi devrinden kalan kayıtlar sınırlıdır. Şiirlerinde geçen adlar ve Risâletü’n-nushiyye’nin tarihi onu XIII. yüzyıl sonlarıyla XIV. yüzyıl başlarının Anadolu’suna yerleştirmemize yardım eder. Bu yıllarda Selçuklu siyasî düzeni çözülüyor, şehirlerle kırsal bölgeler arasında dervişler, şairler ve zanaatkârlar dolaşıyordu. Yunus’un doğduğu yer ve yolculuklarının ayrıntıları kesinlik kazanmış değildir."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Dîvan’ı ve Risâletü’n-nushiyye, ahlâk, insanın kendini tanıması ve tasavvufî eğitim konularını işler. Sonraki yüzyıllarda Yunus mahlasını kullanan şairlerin bulunması, şiirlerin aidiyetinde dikkatli olmayı gerektirir."
+          "title": "Tapduk Emre’nin kapısı",
+          "text": "Yunus’un şiirlerinde Tapduk Emre’nin adı geçer. Sonradan yazıya geçirilen anlatılarda kıtlık yaşayan Yunus’un buğday aramak üzere Hacı Bektâş-ı Velî’ye gidişi ve Tapduk’a yönlendirilişi anlatılır. Tekkeye yıllarca düzgün odun taşıması da bu menkıbe çevresindedir. Bu hikâyeler, sonraki kuşakların dervişlik eğitimini hizmet, sabır ve doğruluk üzerinden nasıl düşündüğünü gösterir."
+        },
+        {
+          "title": "İki ayrı söyleyiş",
+          "text": "Dîvan’daki şiirlerde ölüm, gurbet, ilâhî sevgi ve insanın kendini tanıma çabası kimi zaman bir yolculuk, kimi zaman bir konuşma biçiminde anlatılır. 1307–1308’e tarihlenen Risâletü’n-nushiyye’de ise akıl, öfke, cimrilik ve cömertlik gibi kavramlar hikâyenin kişileri haline gelir. Yunus bu yolla insanın kendi içindeki çekişmeleri Türkçe bir öğüt anlatısına dönüştürür."
+        },
+        {
+          "title": "Yazmalardan ilâhilere",
+          "text": "Şiirler mecmualara kopyalandı, bestelendi ve farklı yörelerde söylenmeye devam etti. Yunus adını kullanan başka şairlerin şiirleri de bu dolaşıma katıldı. Araştırmacılar yazma nüshaları, dil özelliklerini ve mahlasları karşılaştırarak şiirleri ayırmaya çalışırlar. Birçok yerde ona atfedilen mezar ve makamların bulunması, Anadolu’daki farklı toplulukların Yunus’u kendi hafızalarına nasıl kattığını gösterir."
         }
       ],
       "sources": [
@@ -209,17 +291,25 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Yûsuf Has Hâcib hakkında bilgiler büyük ölçüde Kutadgu Bilig ve ona eklenen girişlerden gelir. Balasagun’la bağlantılı müellif, eserini Kâşgar’da tamamlayıp Karahanlı hükümdarına sundu."
+          "title": "Balasagunlu bir şair",
+          "text": "Yûsuf Has Hâcib’in hayatına ilişkin bilgilerin büyük kısmı Kutadgu Bilig’in kendi beyitlerinden ve esere sonradan eklenmiş mukaddimelerden gelir. Balasagun’da yetiştiği ve kitabını Kâşgar’da tamamladığı kabul edilir. Dönemin şehirlerinde Türkçe, Arapça ve Farsça farklı çevrelerde kullanılıyordu. Yûsuf, devlet idaresi ve insanın iyi bir hayat sürmesi üzerine düşüncelerini Türkçe manzum bir eser halinde düzenledi."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Kutadgu Bilig, yönetim, adalet, akıl ve ahlâk meselelerini temsilî şahısların konuşmalarıyla işler. Bir hükümdar listesi veya olay kroniğinden çok, iyi yönetim ve insan hayatı üzerine düşünce eseridir; Türkçe İslâmî edebiyatın önemli kaynaklarındandır."
+          "title": "Hükümdara sunulan kitap",
+          "text": "1069–1070’te tamamlanan eser Karahanlı hükümdarı Tavgaç Buğra Han’a sunuldu. Mukaddimelere göre hükümdar şaire sarayın önemli görevlerinden has hâcibliği verdi. Hâcib, saraya gelenlerle hükümdar arasındaki görüşmelerin düzenlenmesinde rol oynuyordu. Kitapta hükümdarın çevresindeki görevlilerin davranışlarına, söz söyleme zamanına ve doğru kişinin doğru işe seçilmesine geniş yer ayrılması bu ortamı anlamamıza yardım eder."
+        },
+        {
+          "title": "Dört sesin konuşması",
+          "text": "Hükümdar Kün Togdı adaleti, vezir Ay Toldı kutu ve değişken talihi temsil eder. Vezirin oğlu Ögdülmiş aklı, yakınları Odgurmış ise hayatın sonunu ve dünyadan el çekme fikrini dile getirir. Sarayda hizmet etmekle inzivaya çekilmek arasındaki gerilim konuşmalar boyunca işlenir. Okur bir yöneticinin halka karşı görevlerini izlerken makam sahibi olmanın insana yüklediği ahlâkî sorularla da karşılaşır."
+        },
+        {
+          "title": "Üç yazmanın serüveni",
+          "text": "Eserin bilinen başlıca nüshaları bugün Viyana, Kahire ve Fergana adlarıyla anılır. Herat’ta Uygur harfleriyle istinsah edilen Viyana nüshası ile Arap harfli nüshalar arasında okuma farkları bulunur. Bu metinlerin karşılaştırılması hem eksik beyitleri tamamlamaya hem de XI. yüzyıl Türkçesinin kelime hazinesini anlamaya imkân verdi. Şairin hayatının son yılları hakkında ise güvenilir kayıtlar çok azdır."
         }
       ],
       "sources": [
         {
-          "label": "TDV İslâm Ansiklopedisi · Yûsuf Has Hâcib",
+          "label": "TDV İslâm Ansiklopedisi · Kutadgu Bilig",
           "url": "https://islamansiklopedisi.org.tr/kutadgu-bilig"
         }
       ],
@@ -241,12 +331,20 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Kâşgarlı Mahmud, Türk dillerinin söz varlığını ve kültürünü Arapça açıklamalarla aktaran Dîvânü lugāti’t-Türk’ün müellifidir. Doğum ve ölüm tarihleri kesin biçimde bilinmez; hayatının ayrıntıları sınırlı kaynaklardan çıkarılır."
+          "title": "Kâşgar çevresinden bir dil bilgini",
+          "text": "Mahmud b. Hüseyin’in hayatını öğrenmek için başlıca kaynak kendi eseri Dîvânü lugāti’t-Türk’tür. Ailesinin Barsgan ve Kâşgar’la bağları bulunduğu anlaşılır. Hanedanla akrabalığı ve memleketinden ayrılışı konusunda farklı görüşler vardır. Eserinde Türk toplulukları arasında dolaştığını ve konuşma biçimlerini incelediğini kendisi anlatır. Bu gözlemler kitabın hangi kelimeyi hangi topluluğa bağladığını anlamamızı sağlar."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Eseri kelimelerin yanında şiir, atasözü, boy adları ve coğrafî bilgiler içerir. Bu sebeple yalnız sözlük değil, dönemin dil ve kültür hayatını anlamaya yarayan temel bir kaynaktır. Eserdeki dünya haritası da tarihî coğrafya açısından dikkat çekicidir."
+          "title": "Arapça açıklanan Türkçe kelimeler",
+          "text": "XI. yüzyılın ikinci yarısında hazırlanan sözlük Arapça bilen okurlara Türkçeyi öğretmek amacı taşıyordu. Kâşgarlı kelimenin karşılığını verdikten sonra onu bir atasözü, şiir dizesi veya günlük konuşma örneği içinde gösterebildi. Oğuzlar ile başka toplulukların aynı sesi farklı söylemesi gibi ayrıntıları kaydetti. Bu karşılaştırmalar Türk dillerinin tarihî gelişimini araştıranlar için erken bir tanıklık oluşturur."
+        },
+        {
+          "title": "Haritada görülen dünya",
+          "text": "Eserdeki daire biçimli haritada Türk topluluklarının yaşadığı bölgeler belirgin bir yer tutar. Dağlar, nehirler, şehirler ve komşu halklar yazarın coğrafya tasavvuruna göre yerleştirilmiştir. Sözlükteki yer adlarıyla harita birlikte okunduğunda dönemin yolculukları ve topluluklar arası ilişkileri hakkında ipuçları bulunur. Avcılık, yemek, oyun ve mevsimlerle ilgili örnekler de gündelik hayatın izlerini taşır."
+        },
+        {
+          "title": "İstanbul’da bulunan nüsha",
+          "text": "Bilinen tek yazma, eserin hazırlanmasından yaklaşık iki yüzyıl sonra kopyalandı. XX. yüzyıl başlarında İstanbul’da Ali Emîrî Efendi’nin eline geçti. Kilisli Muallim Rifat’ın hazırladığı baskı kitabı daha geniş bir okur çevresine ulaştırdı. Sonraki çeviri ve dizin çalışmalarıyla araştırmacılar kelimeleri topluluklara, anlam alanlarına ve dil özelliklerine göre yeniden inceleyebildiler."
         }
       ],
       "sources": [
@@ -273,12 +371,20 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "751’de Talas çevresinde Abbâsî kuvvetleriyle Tang Çin ordusu karşılaştı. Karlukların savaşın seyrindeki rolü ve bölgesel güç rekabeti, olayı Orta Asya tarihi açısından önemli kılar."
+          "title": "İpek yolu şehirlerinde rekabet",
+          "text": "VIII. yüzyıl ortalarında Batı Türkistan’daki şehirlerin yöneticileri, güçlü komşuları arasında kendi konumlarını korumaya çalışıyordu. Çin’deki Tang hanedanı batıdaki geçitler ve ticaret merkezleriyle yakından ilgileniyordu. Mâverâünnehir’de ise Emevîlerden Abbâsîlere geçen bir yönetim vardı. Taşkent ve Fergana çevresindeki yerel çekişmeler, bu iki büyük siyasî gücü aynı anlaşmazlığın içine çekti."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Savaş Türkler ile Müslümanlar arasındaki ilişkilerin geliştiği daha geniş bir sürecin parçasıdır. Bütün Türk topluluklarının bu savaşın hemen ardından Müslüman olduğunu söylemek doğru değildir; dinî dönüşüm farklı bölgelerde uzun zamana yayıldı."
+          "title": "Taşkent’ten yardım çağrısı",
+          "text": "Tang kumandanı Gao Xianzhi’nin Taşkent’e müdahalesi ve şehir hükümdarının öldürülmesi üzerine hükümdarın oğlu yardım aradı. Horasan’daki Abbâsî yöneticisi Ebû Müslim, Ziyâd b. Sâlih’i bölgeye gönderdi. Fergana kuvvetleri Tang ordusuna katıldı. Böylece nehir vadisindeki mücadelede yerel hükümdarlar ve Türk toplulukları da kendi çıkarları doğrultusunda yer aldılar."
+        },
+        {
+          "title": "751’de Talas kıyısı",
+          "text": "Talas nehri yakınında günler süren çatışmalar sırasında Karlukların müdahalesi Tang kuvvetlerinin yenilgisinde önemli rol oynadı. Çin ordusunun bir bölümü doğuya çekildi. Tang yönetiminin birkaç yıl sonra kendi ülkesinde büyük bir isyanla karşılaşması da batıdaki askerî varlığını sınırladı. Bölgedeki şehirler ve Türk toplulukları arasındaki siyasî rekabet ise savaştan sonra devam etti."
+        },
+        {
+          "title": "Kâğıt ve İslâmlaşma tartışmaları",
+          "text": "Yaygın bir anlatı, esir alınan Çinli ustaların Semerkant’ta kâğıt üretimine katkısını Talas’a bağlar. Kâğıdın Orta Asya’da daha önce de kullanılması, bir malzemenin dolaşımı ile yerel üretim bilgisinin yayılmasını ayırmayı gerektirir. Türklerin İslâm’la teması da savaştan önce başlamıştı. Ticaret, göç, dinî öğretim ve Karahanlılar gibi hanedanların tercihleri sonraki yüzyıllarda farklı toplulukları farklı zamanlarda etkiledi."
         }
       ],
       "sources": [
@@ -305,18 +411,30 @@
       ],
       "sections": [
         {
-          "title": "Tarihî çerçeve",
-          "text": "Ahîlik, Anadolu’da fütüvvet anlayışıyla ilişkili dinî, ahlâkî ve meslekî dayanışma çevrelerini ifade eder. Ahî Evran bu geleneğin tanınmış isimlerinden biridir. Meslek öğrenimi, yardımlaşma ve davranış ilkeleri birlikte ele alınır."
+          "title": "Fütüvvetten şehir hayatına",
+          "text": "Ahîliğin köklerinde cömertlik, dürüstlük ve yolcuya yardım gibi davranışları işleyen fütüvvet geleneği bulunur. Abbâsî Halifesi Nâsır-Lidînillâh’ın fütüvvet çevrelerini yeniden düzenleme girişimleri Anadolu’daki saray ve derviş çevreleriyle de bağlantı kurdu. XIII. yüzyılda Anadolu’ya gelen zanaatkârlar yeni şehirlerde iş, barınma ve dayanışma imkânları arıyorlardı."
         },
         {
-          "title": "Kültürel miras ve değerlendirme",
-          "text": "Şehir hayatı ve esnaf örgütlenmesindeki etkisi zamanla değişmiştir. Ahîlik ile daha sonraki bütün lonca uygulamalarını hiçbir fark gözetmeden aynı yapı saymak yerine dönem ve bölge farklılıklarını dikkate almak gerekir."
+          "title": "Ahî Evran ve zanaatkârlar",
+          "text": "Deri işçiliğiyle ilişkilendirilen Ahî Evran’ın adı özellikle Kayseri ve Kırşehir’deki esnaf geleneklerinde yaşadı. Hakkındaki tarihî kayıtlarla menkıbeler zamanla iç içe geçti. Bir zanaatı öğrenen gencin ustasının yanında meslek becerisi kazanması, malın kusurunu saklamaması ve verdiği sözde durması bekleniyordu. Fütüvvetnâmeler bu çevrelerin ideal saydığı davranışları ve kabul törenlerini anlatır."
+        },
+        {
+          "title": "Bir yolcunun gözünden",
+          "text": "XIV. yüzyılda Anadolu’yu dolaşan İbn Battûta birçok şehirde ahîlerin kendisini nasıl ağırladığını kaydeder. Gündüz çalışan gençler kazançlarından ayırdıkları paylarla zaviyenin masraflarına katılıyor, akşam gelen misafirlere yemek sunuyorlardı. Seyyahın aktardığı ağırlama rekabeti, şehirlerde birden fazla grubun bulunabildiğini de gösterir. Siyasî otoritenin zayıfladığı bazı merkezlerde ahîler şehir düzeninde etkili oldular."
+        },
+        {
+          "title": "Osmanlı şehirlerinde devamlılık",
+          "text": "Osmanlı yönetimi güçlendikçe şehirlerin idaresi ve pazarların denetimi kadılarla başka görevliler etrafında düzenlendi. Ahîlere ait zaviyeler, vakıflar ve meslek gelenekleri varlıklarını sürdürdü. Daha sonraki lonca ve gedik düzenlerinde ustalık, dükkân açma ve üretim hakkı farklı kurallara bağlandı. Bu kurumlar arasındaki sürekliliği anlamak için her şehrin esnaf kayıtlarını ve vakfiyelerini kendi dönemi içinde incelemek gerekir."
         }
       ],
       "sources": [
         {
-          "label": "TDV İslâm Ansiklopedisi · Ahîlik ve Esnaf Kültürü",
+          "label": "TDV İslâm Ansiklopedisi · Ahîlik",
           "url": "https://islamansiklopedisi.org.tr/ahilik"
+        },
+        {
+          "label": "TDV İslâm Ansiklopedisi · Anadolu Beylikleri",
+          "url": "https://islamansiklopedisi.org.tr/anadolu-beylikleri"
         }
       ],
       "related": [

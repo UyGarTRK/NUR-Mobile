@@ -707,3 +707,65 @@ body.siyer-reading :is(#next-prayer-card.is-floating,#nur-bubble,#nur-greeting){
 #settings-language-panel label:has(:checked){background:#f8efd9;border-color:#d4b36d}
 #settings-language-panel input{width:18px;height:18px;accent-color:#173754}
 #settings-language-panel .adhan-status{line-height:1.55;margin:.85rem 0 0}
+
+html:has(body.classic-home){overscroll-behavior-y:contain}
+body:not(.classic-home) #salat-prayer-pull,#salat-prayer-pull[hidden]{display:none!important}
+#salat-prayer-pull{
+ position:fixed;top:calc(var(--safe-top,0px) + 12px);left:50%;transform:translateX(-50%);
+ z-index:48;pointer-events:none;max-width:90vw;width:max-content;text-align:center;
+ padding:.55rem .95rem;border:1px solid #d6ae5a;border-radius:2rem;
+ color:#fff6df;background:#102c46;box-shadow:0 4px 14px #07192d33;
+ font:inherit;font-size:.83rem;font-weight:600;
+}
+
+/* Altın Şerit — only the expanded home card. */
+#next-prayer-card #fasting-strip{display:none}
+#next-prayer-card.has-fast:not(.is-compact):not(.is-floating) #next-prayer-detail{display:none}
+#next-prayer-card.has-fast:not(.is-compact):not(.is-floating) #fasting-strip:not([hidden]){
+ grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px;
+ border-top:1px solid #d9a847b3;padding:8px 1% 5px;margin-top:2px;
+ color:#fff8e8;text-align:left;font:500 clamp(12px,3.4vw,16px)/1.35 'DM Sans',sans-serif;
+}
+#fasting-strip small{display:block;color:#f8daa0;font-size:.9em;margin-top:1px}
+#fasting-countdown{font:700 clamp(17px,5.4vw,27px)/1.2 'DM Sans',sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+#next-prayer-card.has-fast:not(.is-compact):not(.is-floating) #next-prayer-name[data-prayer-time]::after{
+ content:attr(data-prayer-time);display:inline-block;vertical-align:middle;margin-inline-start:.45rem;
+ font:600 clamp(11px,3.3vw,16px)/1 'DM Sans',sans-serif;color:#ffe3a4;
+}
+
+/* Gruplu Ekstra menüsü */
+#extra-menu-panel {display:flex;flex-direction:column;overflow:hidden}
+.extra-heading {display:flex;align-items:center;gap:.55rem;padding:.7rem 1rem .35rem;color:#ac7c2a}
+.extra-heading h2 {font:700 1.55rem 'Playfair Display',serif;color:#102944}
+.extra-heading>span {font-size:1.45rem}
+#extra-close {margin-left:auto;width:40px;height:40px;border-radius:50%;background:#fffaf0;border:1px solid #e4d5b8;color:#14334c;font-size:1.5rem}
+.is-editing #extra-close {visibility:hidden}
+#extra-groups {min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 .9rem .8rem}
+#extra-groups h3 {margin:1rem .3rem .5rem;color:#885e1f;font:700 .74rem 'DM Sans',sans-serif;letter-spacing:.12em}
+#extra-groups section:first-child h3 {margin-top:.4rem}
+.extra-rows {background:#fffefa;border:1px solid #e7d8be;border-radius:1rem;overflow:hidden}
+.extra-rows .bottom-nav-item {width:100%;min-height:3.25rem;flex-direction:row;justify-content:start;text-align:left;gap:.8rem;padding:.42rem .85rem;border-radius:0;color:#132e47!important}
+.extra-rows .bottom-nav-item+.bottom-nav-item {border-top:1px solid #efe5d3}
+.extra-rows .bottom-nav-item span {font-size:.9rem!important}
+.extra-rows .bottom-nav-item:after {content:"";margin-left:auto;width:.48rem;height:.48rem;border:solid #b78a3e;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.extra-rows .bottom-nav-item:active {background:#fcf0d6}
+#extra-menu-content {flex:none;padding:.55rem .9rem 1rem;border-top:1px solid #eadabd}
+#extra-menu-content .bottom-nav-item {justify-content:center;min-height:3rem;padding:.3rem;gap:.4rem;background:#fffaf0}
+#extra-menu-content .ai-menu-icon {width:2rem;height:2rem}
+#extra-menu-content .bottom-nav-item span {font-size:.84rem!important}
+#extra-menu-panel:not(.is-editing) #menu-edit-hint {display:none}
+#extra-menu-toggle[aria-expanded=true] {background:#12344e!important;color:#fffaf0!important}
+.bottom-nav .bottom-nav-home {
+  --diameter:clamp(56px,18vw,74px);
+  width:var(--diameter);height:var(--diameter);min-height:0;aspect-ratio:1;
+  border-radius:50%;border:2px solid #d6a347;padding:0;gap:0;
+  box-shadow:0 0 0 2px #fff9e9,0 0 0 3px #bd8a38,0 6px 14px #07192d38!important;
+}
+.bottom-nav .bottom-nav-home .ai-menu-icon {width:50%;height:50%}
+.bottom-nav .bottom-nav-home span {background:none;font-size:clamp(8px,2.4vw,10px)!important;padding:0 0 5%}
+@media(max-height:480px){
+  .extra-heading {padding-block:0}
+  #extra-menu-content {padding-block:.25rem .75rem;gap:.2rem}
+  #menu-edit-hint {font-size:.7rem;line-height:1.15;margin:0}
+}
+body.extra-visible #nur-bubble {visibility:hidden!important;pointer-events:none!important}

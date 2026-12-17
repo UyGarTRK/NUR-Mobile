@@ -21,7 +21,7 @@ window.createSalatSearch=function(sections){
   const list=[],d=NurAppBridge.library(),add=(page,kind,id,title,body,source,more={},extra)=>list.push(doc(title,body,{page,kind,id,...more},source,extra));
   editions=d.editions;
   for(const [page,title] of Object.entries(sections))if(page==='home'||document.getElementById(page+'-page'))add(page,'page',page,title,[]);
-  add('fasting','ramadan','ramadan','Ramazan İmsakiyesi','Ramazan günlerini seçerek imsak ve iftar vakitlerine bakabilir, oruç günlüğüne kayıt ekleyebilirsiniz.');
+  add('ramadan','ramadan','ramadan','Ramazan İmsakiyesi','Ramazan günlerini seçerek imsak ve iftar vakitlerine bakabilir, oruç günlüğüne kayıt ekleyebilirsiniz.');
   add('fasting','journal','journal','Oruç Günlüğüm','Takvimden bir gün seçin, tuttuğunuz veya planladığınız oruçları kaydedin.','Oruç Takibi',{},'oruç günlüğü takibi');
   add('hijri','page','hijri','Hicri Takvim','Hicri ay ve yıl seçebilir veya miladi bir tarih girerek günün karşılığını bulabilirsiniz.');
   add('qibla','direction','compass','Kıble yönü',document.querySelector('.qibla-intro')?.textContent,'Kıble',{},'pusula kıbleyi bulma');

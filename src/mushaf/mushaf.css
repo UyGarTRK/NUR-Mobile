@@ -69,3 +69,5 @@
 #nur-mushaf.is-full-page .mushaf-toolbar{display:none}
 @media(max-width:360px){#nur-mushaf .mushaf-header{padding-inline:.65rem;gap:.55rem}#nur-mushaf .mushaf-toolbar label,#nur-mushaf #mushaf-full{font-size:.7rem}#nur-mushaf .mushaf-toolbar select{max-width:3.7rem;font-size:.78rem}#nur-mushaf .mushaf-source{font-size:.55rem}}
 @media(max-height:500px) and (orientation:landscape){#nur-mushaf .mushaf-header{grid-template-columns:auto minmax(100px,1fr) auto;gap:.6rem;padding-block:calc(var(--safe-top,0px) + .25rem) .3rem}#nur-mushaf .mushaf-surah-heading{grid-row:1;grid-column:2;margin:0 .3rem;padding-block:0}#nur-mushaf #mushaf-resume{grid-column:3}#nur-mushaf .mushaf-header small{display:none}#nur-mushaf #mushaf-surah{font-size:1rem}}
+
+#nur-mushaf.is-full-page .mushaf-sheet{position:relative}
