@@ -59,56 +59,89 @@ function setupRamadan($,api,getRecord,save,onSelect){
      action.onclick=()=>save(false,key,status);
    }
  }
+ function setPair(nodes,schedule){
+   const [a,b]=nodes;
+   a.textContent=schedule?.find(t=>t.key==='Fajr')?.time||'—';
+   b.textContent=schedule?.find(t=>t.key==='Maghrib')?.time||'—';
+ }
  async function showDay(key){
-   const token=++request,location=api.parseSavedLocation();
-   const button=grid.querySelector('[data-ramadan="'+key+'"]');
-   for(const cell of grid.querySelectorAll('button'))cell.setAttribute('aria-pressed',String(cell===button));
-   $('ramadan-title').textContent=button?.dataset.title||format(key,{dateStyle:'full'});
+   const token=++request,location=api.parseSavedLocation(),buttons=[...grid.children];
+   const button=buttons.find(b=>b.dataset.ramadan===key);
+   if(!button)return;
+   for(const cell of buttons)cell.setAttribute('aria-pressed',String(cell===button));
+   $('ramadan-title').textContent=button.dataset.title;
    current=key;updateMarks();
-   $('place').textContent=api.locationLabel(location);
+   $('place').textContent=location?api.locationLabel(location):'Konum seçilmedi';
    $('retry').hidden=true;times.classList.remove('has-times');
-   if(!location){times.textContent='Vakitleri görmek için konum seçin.';return;}
-   const id=api.prayerLocationSignature(location),month=key.slice(0,7);
+   const pair=[$('dawn'),$('dusk')],id=location?api.prayerLocationSignature(location):null;
    if(signature!==id){months.clear();signature=id;}
-   times.textContent='Vakitler yükleniyor…';
-   try{
-     let schedule=api.cachedDay(id,key);
-     if(!api.validPrayerSchedule(schedule)){
-       const date=parse(key);
-       if(!months.has(month))months.set(month,api.fetchPrayerMonthData(location,date.getFullYear(),date.getMonth()+1));
+   setPair(pair);
+   const pending=new Map();
+   function fill(cell,schedule){
+     const slots=cell.querySelectorAll('time');
+     setPair(slots,schedule);
+     cell.setAttribute('aria-description',schedule?'İmsak '+slots[0].textContent+', İftar '+slots[1].textContent:'Vakitler henüz alınamadı');
+     if(cell!==button)return;
+     setPair(pair,schedule);
+     if(!schedule)return;
+     times.classList.add('has-times');
+     times.replaceChildren(...schedule.filter(t=>!['Fajr','Maghrib'].includes(t.key)).map(item=>{
+       const slot=document.createElement('span'),time=document.createElement('strong');
+       slot.textContent=item.label;time.textContent=item.time;slot.append(time);return slot;
+     }));
+   }
+   times.textContent=location?'Vakitler yükleniyor…':'Vakitleri görmek için konum seçin.';
+   for(const cell of buttons){
+     const date=cell.dataset.ramadan,month=date.slice(0,7);
+     const cached=location&&api.cachedDay(id,date);
+     if(cached&&api.validPrayerSchedule(cached)){fill(cell,cached);continue;}
+     fill(cell,null);
+     if(!pending.has(month))pending.set(month,[]);
+     pending.get(month).push(cell);
+   }
+   if(!location)return;
+   await Promise.all([...pending].map(async([month,cells])=>{
+     try{
+       const [year,m]=month.split('-').map(Number);
+       if(!months.has(month))months.set(month,api.fetchPrayerMonthData(location,year,m));
        const rows=await months.get(month);
        if(token!==request)return;
-       schedule=rows.find(row=>row.date===key)?.schedule;
-       if(!api.validPrayerSchedule(schedule))throw Error();
+       if(id!==api.prayerLocationSignature(api.parseSavedLocation()))return showDay(key);
+       let missing=false;
+       for(const cell of cells){
+         const schedule=rows.find(row=>row.date===cell.dataset.ramadan)?.schedule;
+         if(schedule&&api.validPrayerSchedule(schedule))fill(cell,schedule);
+         else missing=true;
+       }
+       if(missing)throw Error();
+     }catch{
+       if(token!==request)return;
+       months.delete(month);
+       if(!times.classList.contains('has-times')&&cells.includes(button))times.textContent='Bu günün vakitleri alınamadı.';
+       $('retry').hidden=false;
      }
-     if(id!==api.prayerLocationSignature(api.parseSavedLocation()))return showDay(key);
-     times.classList.add('has-times');
-     times.replaceChildren(...schedule.map(item=>{
-       const slot=document.createElement('span'),time=document.createElement('strong');
-       slot.textContent=item.key==='Maghrib'?'İftar (Akşam)':item.label;
-       time.textContent=item.time;slot.append(time);slot.dataset.key=item.key;return slot;
-     }));
-   }catch{
-     if(token!==request)return;
-     months.delete(month);times.textContent='Bu günün vakitleri alınamadı.';$('retry').hidden=false;
-   }
+   }));
  }
  function renderSeason(preferred){
+   ++request;
    const days=seasons[select.selectedIndex],now=today();
-   $('season-view').hidden=!days; $('open-day').hidden=!days; $('times').parentElement.hidden=!days;
+   $('season-view').hidden=!days;
    grid.replaceChildren();
    if(!days)return;
-   $('range').textContent=`${short(days[0])} – ${short(days[days.length-1])} · ${days.length} gün`;
+   $('range').textContent=short(days[0])+' – '+short(days.at(-1))+' · '+days.length+' gün';
    days.forEach((key,i)=>{
-     const b=document.createElement('button'),small=document.createElement('small');
-     if(!i)b.style.gridColumnStart=String((parse(key).getDay()+6)%7+1);
-     b.type='button';b.dataset.ramadan=key;b.textContent=String(i+1);
-     small.textContent=format(key,{day:'numeric',month:'short'});b.append(document.createElement('span'),small);
-     b.dataset.title=`${i+1} Ramazan · ${format(key,{dateStyle:'full'})}`;
+     const b=document.createElement('button');
+     b.type='button';b.dataset.ramadan=key;
+     b.innerHTML='<b></b><small></small><time></time><time></time><span></span>';
+     b.firstElementChild.textContent=i+1;
+     b.querySelector('small').textContent=format(key,{day:'numeric',month:'short'});
+     b.dataset.title=(i+1)+' Ramazan · '+format(key,{day:'numeric',month:'long',weekday:'long'});
      if(key===now)b.setAttribute('aria-current','date');
      b.onclick=()=>showDay(key);grid.append(b);
    });
-   showDay(days.includes(preferred)?preferred:days.includes(now)?now:days[0]);
+   const key=days.includes(preferred)?preferred:days.includes(now)?now:days[0];
+   showDay(key);
+   grid.scrollTop=Math.max(0,(days.indexOf(key)-3)*grid.firstElementChild.offsetHeight);
  }
  function goTo(key){
    const date=parse(key),now=today(),month=date.getMonth(),year=date.getFullYear();

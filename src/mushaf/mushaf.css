@@ -71,3 +71,11 @@
 @media(max-height:500px) and (orientation:landscape){#nur-mushaf .mushaf-header{grid-template-columns:auto minmax(100px,1fr) auto;gap:.6rem;padding-block:calc(var(--safe-top,0px) + .25rem) .3rem}#nur-mushaf .mushaf-surah-heading{grid-row:1;grid-column:2;margin:0 .3rem;padding-block:0}#nur-mushaf #mushaf-resume{grid-column:3}#nur-mushaf .mushaf-header small{display:none}#nur-mushaf #mushaf-surah{font-size:1rem}}
 
 #nur-mushaf.is-full-page .mushaf-sheet{position:relative}
+#nur-mushaf .mushaf-book:before,#nur-mushaf .mushaf-book:after{display:none}
+#nur-mushaf.is-full-page .mushaf-book{padding-top:54px}
+#nur-mushaf #mushaf-meal{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(91vw,26rem);max-height:78vh;overflow:auto;overscroll-behavior:contain;padding:1.4rem;border:1px solid #b58a42;box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #e2cc98,0 12px 48px #07192d44;border-radius:1.3rem;background:#fffaf0;color:#112d44;text-align:left}
+#mushaf-meal::backdrop{background:#081c32a8}
+#nur-mushaf #mushaf-meal button{float:right;min-width:44px;font-size:1.4rem}
+#mushaf-meal h2{font:700 1.3rem/1.4 Georgia,serif;margin:0 0 .35rem;color:#112d44}
+#mushaf-meal strong{color:#835918;font-size:.84rem}
+#mushaf-meal p{clear:both;line-height:1.75;margin:1rem 0 0;padding-top:.85rem;border-top:1px solid #dcc088}

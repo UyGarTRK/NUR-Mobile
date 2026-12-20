@@ -1,18 +1,29 @@
 {
-  "baseVersionCode": 133,
+  "baseVersionCode": 135,
   "changes": [
-    "Ana sayfanın en üstünde aşağı çekerek namaz vakitlerini yenileyebilirsiniz. İnternet geri geldiğinde vakitler yeniden kontrol edilir.",
-    "Kur’an bölümünde Mushaf ve İniş sırası arasında geçiş yaparken sayfanın dikey konumu korunur.",
-    "İslâm Tarihi’nde 66 başlık ve sekiz dönem anlatımı genişletildi. Hz. Ömer’in hayatı dokuz bölümde anlatılıyor.",
-    "Ekstra menüsü üç gruba ayrıldı. Ana Sayfa sekmesi altın çemberle vurgulandı. Ayarlar ve Düzenle listenin altında sabit kaldı.",
-    "Ana sayfadaki tarihten imsakiyeye, hava durumundan yedi günlük gündüz ve gece tahminlerine ulaşabilirsiniz.",
-    "Ramazan bölümüne ayet ve hadis bağlantıları eklendi. Oruç Takibi tek takvimde toplandı.",
-    "Ramazan ayında ve oruç planlanan günlerde ana sayfaya sahur ve iftar sayaçları eklendi.",
-    "Meâl okuma ekranı birden çok meâli gösterecek şekilde yenilendi. Mushafta tam ekran okumaya kitap sayfası geçişi eklendi.",
-    "Cuma hutbesindeki dipnot bağlantılarının metin içinde görünmesi düzeltildi.",
-    "Günlük içerik ve hutbe bildirimlerinin ekran kilitliyken gecikmesini azaltmak için arka plan işlemleri güncellendi."
+    "Kur’an Oku’da tüm Mushaf sayfaları Altın Rûmî çerçeveyle ekrana uyarlanıyor. Bir ayete dokunarak seçtiğiniz kaynaktan meâlini okuyabilirsiniz.",
+    "Ramazan İmsakiyesi’nde günlük imsak ve iftar saatlerini listeden karşılaştırabilir, seçtiğiniz günün tüm vakitlerini görebilirsiniz.",
+    "Aylık imsakiye bağlantı kesildiğinde kayıtlı günleri gösterir. Üç günlük görünümde eksik vakitler günlük servisten ayrıca istenir.",
+    "Menülerde ve okuma ekranlarında uzun basınca metin seçimi ve kopyalama kapatıldı. Yazı giriş alanlarında düzenleme korunuyor.",
+    "Keşfet ve Devam Et bölümüne İslam Tarihinde Bugün kısayolu eklendi. Günün olayını veya okuma önerisini ana sayfada görebilirsiniz."
   ],
   "history": [
+    {
+      "versionCode": 135,
+      "versionName": "0.3.22-test",
+      "changes": [
+        "Ana sayfanın en üstünde aşağı çekerek namaz vakitlerini yenileyebilirsiniz. İnternet geri geldiğinde vakitler yeniden kontrol edilir.",
+        "Kur’an bölümünde Mushaf ve İniş sırası arasında geçiş yaparken sayfanın dikey konumu korunur.",
+        "İslâm Tarihi’nde 66 başlık ve sekiz dönem anlatımı genişletildi. Hz. Ömer’in hayatı dokuz bölümde anlatılıyor.",
+        "Ekstra menüsü üç gruba ayrıldı. Ana Sayfa sekmesi altın çemberle vurgulandı. Ayarlar ve Düzenle listenin altında sabit kaldı.",
+        "Ana sayfadaki tarihten imsakiyeye, hava durumundan yedi günlük gündüz ve gece tahminlerine ulaşabilirsiniz.",
+        "Ramazan bölümüne ayet ve hadis bağlantıları eklendi. Oruç Takibi tek takvimde toplandı.",
+        "Ramazan ayında ve oruç planlanan günlerde ana sayfaya sahur ve iftar sayaçları eklendi.",
+        "Meâl okuma ekranı birden çok meâli gösterecek şekilde yenilendi. Mushafta tam ekran okumaya kitap sayfası geçişi eklendi.",
+        "Cuma hutbesindeki dipnot bağlantılarının metin içinde görünmesi düzeltildi.",
+        "Günlük içerik ve hutbe bildirimlerinin ekran kilitliyken gecikmesini azaltmak için arka plan işlemleri güncellendi."
+      ]
+    },
     {
       "versionCode": 133,
       "versionName": "0.3.21-test",

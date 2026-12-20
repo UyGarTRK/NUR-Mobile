@@ -29,6 +29,21 @@ function card(row,reading){
   extra.href='https://cdn.tbmm.gov.tr/TbmmWeb/Yayinlar/MeclisHaberDergisi/d40f38ad-eea5-4546-8e8a-44d9827b2cb4.pdf#page=19';extra.target='_blank';extra.rel='noopener noreferrer';
  }
 }
+function readingFor(d){
+ return records[Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000+1000000)%records.length];
+}
+const shortcut=document.querySelector('[data-home-widget="history-today"]');
+let previewDate;
+function refreshShortcut(){
+ const d=today();
+ if(!shortcut||previewDate===+d)return;
+ const k=key(d),event=events.find(row=>row[0]===k),reading=event?null:readingFor(d);
+ shortcut.querySelector('strong').textContent=event?event[2]:reading.title;
+ shortcut.querySelector('p').textContent=event?event[3]:reading.summary;
+ shortcut.querySelector('.home-widget-meta').textContent=event?label(k)+' '+event[1]:'Günün okuma önerisi';
+ previewDate=+d;
+}
+shortcut?.addEventListener('click',()=>choose(today()));
 function render(){
  const k=key(selected),matches=events.filter(r=>r[0]===k);
  date.value=String(selected.getFullYear()).padStart(4,'0')+'-'+k;
@@ -38,7 +53,7 @@ function render(){
  if(matches.length)matches.forEach(row=>card(row,false));
  else{
   node(view,'p',label(k)+' için arşivde henüz tarihli bir olay yok.','ht-note');
-  const r=records[Math.floor(Date.UTC(selected.getFullYear(),selected.getMonth(),selected.getDate())/86400000+1000000)%records.length];
+  const r=readingFor(selected);
   card(['',r.date,r.title,r.summary,r.id,'manuscripts'],true);
  }
  node(view,'h3','Yaklaşan tarihler');
@@ -72,9 +87,9 @@ function choose(d){selected=d;follow=+selected===+today();render();}
 date.onchange=()=>{const d=new Date(date.value+'T12:00:00');if(!isNaN(d))choose(d);else render();};
 root.querySelector('[data-today]').onclick=()=>choose(today());
 root.querySelectorAll('[data-shift]').forEach(btn=>btn.onclick=()=>{const d=new Date(selected);d.setDate(d.getDate()+Number(btn.dataset.shift));choose(d);});
-function refresh(){if(!root.hidden&&(follow||!view.childElementCount))choose(today());}
+function refresh(){refreshShortcut();if(!root.hidden&&(follow||!view.childElementCount))choose(today());}
 new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-setInterval(()=>{if(!document.hidden&&+selected!==+today())refresh();},60000);
+setInterval(()=>{if(!document.hidden){refreshShortcut();if(+selected!==+today())refresh();}},60000);
 refresh();
 })();

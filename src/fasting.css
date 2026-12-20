@@ -77,3 +77,37 @@
 #ramadan-readings .guide-item button{display:block;width:100%;margin-top:8px;text-align:left;font-weight:600;line-height:1.4}
 #ramadan-readings .guide-item button small{display:block;margin-top:4px;font-size:.78rem;color:#70521e}
 #ramadan-readings .guide-item button:active{background:#f5dfac}
+
+/* Ramazan — İmsakiye Defteri */
+#ramadan-page #fasting-ramadan{padding:0 10px 14px;background:linear-gradient(115deg,#fffdf7,#faf0dc);border:1px solid #caa054;border-radius:17px;box-shadow:inset 0 0 0 3px #fff8e7,inset 0 0 0 4px #e4c995,0 6px 18px #3d291015;overflow:hidden}
+#fasting-ramadan .ledger-heading{margin:0 -10px 10px;padding:12px 0;background:linear-gradient(110deg,#102e47,#06182e);color:#fff4d8;border-bottom:3px double #dfb965;text-align:center;font-size:clamp(1.06rem,5vw,1.4rem)}
+.ledger-heading:before,.ledger-heading:after{content:'۞';color:#ebc574;margin:0 .55em;font:1rem serif}
+.ledger-tools{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:6px;margin:10px 0}
+#ramadan-page .ledger-tools :is(select,#fasting-place){display:flex;align-items:center;justify-content:center;min-width:0;width:100%;box-sizing:border-box;background:#fffaf1;color:#192e43;border:1px solid #d4b16b;border-radius:9px;font:700 clamp(.72rem,3.5vw,.94rem)/1.3 'DM Sans',sans-serif;text-align:center;padding:5px;min-height:42px;overflow-wrap:anywhere}
+#fasting-place:before{content:'';flex:none;width:11px;height:14px;margin-right:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cpath fill='%238d6028' fill-rule='evenodd' d='M6 16Q0 9 0 6a6 6 0 1 1 12 0Q12 9 6 16M4 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0'/%3E%3C/svg%3E") center/contain no-repeat}
+.ledger-scene{position:relative;isolation:isolate;border:3px double #ebc26c;border-radius:15px;background:linear-gradient(#091c35b0,transparent 60%),linear-gradient(90deg,transparent,#0c1a32c9 66%),url(classic/mosque.webp) center 73%/cover;color:#fff5d7;padding:10px 6px 18px;text-align:center;text-shadow:0 2px 5px #07162e}
+.ledger-scene:before,.ledger-scene:after{content:'';position:absolute;inset:0;z-index:-1;background:url(quran-design/corner.svg) left top/29px no-repeat}
+.ledger-scene:after{transform:rotate(180deg)}
+#ramadan-page #fasting-ramadan #fasting-ramadan-title{color:#fff8e7;margin:0 9px 18px;font-size:clamp(.93rem,4.2vw,1.25rem)}
+.ledger-pair{display:grid;grid-template-columns:1fr 1fr;width:68%;margin-left:auto;font:700 1rem 'Playfair Display',serif}
+.ledger-pair div+div{border-left:1px solid #efcb84}
+.ledger-pair strong{display:block;font-size:clamp(1.26rem,6.3vw,2rem);line-height:1.4}
+#fasting-times{margin:6px 0 9px;text-align:center;font-size:.85rem}
+#fasting-times.has-times{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+#fasting-times span{display:flex;flex-direction:column;background:none;font-size:.73rem;padding:3px 0;border-radius:0}
+#fasting-times span+span{border-left:1px solid #e5cca1}
+#fasting-times strong{font-size:.87rem}
+.ledger-table{border:1px solid #c69b51;border-radius:11px;overflow:hidden;background:#fffaf0}
+#ramadan-page #fasting-ramadan-days button,.ledger-head{display:grid;grid-template-columns:18% 30% 24% 24% 4%;width:100%;align-items:center;text-align:center;padding:0 4px;box-sizing:border-box}
+.ledger-head{background:linear-gradient(#fcebbd,#e6bd6e);color:#3d2a15;min-height:36px;font:700 .92rem 'Playfair Display',serif}
+#fasting-ramadan-days{overflow:auto;max-height:min(324px,43vh);scrollbar-width:thin}
+#ramadan-page #fasting-ramadan-days button{position:relative;background:none;color:#152c44;border:0;border-top:1px solid #edd8b3;border-radius:0;min-height:46px;font:600 clamp(.82rem,3.9vw,1rem) 'DM Sans',sans-serif;font-variant-numeric:tabular-nums}
+#fasting-ramadan-days button small{margin:0;font:inherit}
+#fasting-ramadan-days button span{position:absolute;left:15%;color:#b78b36}
+#fasting-ramadan-days button:after{content:'›';color:#a5772e;font-size:1.2rem}
+#fasting-ramadan-days button[aria-current=date] b{text-decoration:underline #c19340 2px;text-underline-offset:4px}
+#ramadan-page #fasting-ramadan-days button[aria-pressed=true]{background:linear-gradient(110deg,#173d59,#071a33);color:#ffda88;box-shadow:inset 0 0 0 1px #c09444;border-radius:7px}
+#fasting-ramadan .fasting-legend{text-align:center;font-size:.76rem;margin:5px 0}
+#ramadan-page #fasting-open-day{width:100%;background:#102e47;color:#ffedc6;margin-top:6px}
+
+#ramadan-page #fasting-ramadan .ledger-tools select{margin:0;height:100%}

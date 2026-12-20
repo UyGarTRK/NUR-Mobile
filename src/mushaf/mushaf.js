@@ -17,6 +17,7 @@ view.innerHTML=`<header class="mushaf-header"><button id="mushaf-back" type="but
 document.body.append(view);
 function saved(){try{const v=JSON.parse(localStorage.getItem(key));return v?.edition===metadata?.edition&&Number.isInteger(v.page)&&v.page>=0&&v.page<=604?v:null;}catch{return null;}}
 async function load(){
+ if(!layout){const rows=await (await fetch(new URL('layout.json',base))).json();if(rows.length!==605)throw Error();layout=rows;}
  if(!metadata){const r=await fetch(new URL('manifest.json',base));if(!r.ok)throw Error('Mushaf dizini açılamadı.');metadata=await r.json();const names=JSON.parse(document.getElementById('nur-surah-about').textContent).surahs;for(let n=1;n<=114;n++)byId('mushaf-surah').add(new Option(n+'. '+names[String(n)].name,String(n)));byId('mushaf-surah').disabled=false;}
  if(!documentPromise){documentPromise=(async()=>{const lib=await import('./vendor/pdf.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.mjs',base).href;const result=await lib.getDocument({url:new URL('diyanet-949-2018.pdf',base).href,standardFontDataUrl:new URL('vendor/standard_fonts/',base).href,wasmUrl:new URL('vendor/wasm/',base).href,isEvalSupported:false,enableXfa:false}).promise;if(result.numPages!==metadata.pdfPageCount)throw Error('Mushaf sürümü doğrulanamadı.');return result;})().catch(e=>{documentPromise=null;throw e;});}
  pdf=await documentPromise;return pdf;
@@ -27,13 +28,103 @@ function recordVisible(n){
   try{localStorage.setItem(key,JSON.stringify({edition:metadata.edition,page:n,updatedAt:Date.now()}));}catch{byId('mushaf-state').textContent='Sayfa açıldı; okuma konumu bu cihazda kaydedilemedi.';}
   window.dispatchEvent(new CustomEvent('nur-mushaf-page-visible',{detail:{edition:metadata.edition,page:n,pdfPage:n+2}}));
 }
+function frame(w,h,dpr){
+ if(w<1||h<1)return
+ const gold='#deb96b',ink='#997031'
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const path=(d,stroke,fill='none',sw=.8)=>'<path d="'+d+'" stroke="'+stroke+'" fill="'+fill+'" stroke-width="'+sw+'"/>'
+ const rect=(b,c,t,r=0)=>'<rect x="'+b+'" y="'+b+'" width="'+(w-2*b)+'" height="'+(h-2*b)+'" rx="'+r+'" fill="none" stroke="'+c+'" stroke-width="'+t+'"/>'
+ const flower=(x,y,r,fill,petal)=>'<g transform="translate('+x+' '+y+') scale('+r/10+')"><circle r="10" fill="'+fill+'" stroke="'+gold+'"/>'+repeat(8,i=>'<g transform="rotate('+45*i+')">'+path('M0 0Q-4 -5 0 -9Q4 -5 0 0',gold,petal,.5)+'</g>')+'<circle r="2.4" fill="'+gold+'"/></g>'
+ const corners=fn=>repeat(4,i=>'<g transform="translate('+(i%2?w:0)+' '+(i>1?h:0)+') scale('+(i%2?-1:1)+' '+(i>1?-1:1)+')">'+fn()+'</g>')
+ const sides=fn=>'<g>'+fn(w,true)+'</g><g transform="translate('+w+' '+h+') rotate(180)">'+fn(w,true)+'</g><g transform="translate('+w+' 0) rotate(90)">'+fn(h,false)+'</g><g transform="translate(0 '+h+') rotate(-90)">'+fn(h,false)+'</g>'
+ let s='<defs><linearGradient id="leaf" x2="100%" y2="85%"><stop stop-color="#89511a"/><stop offset=".23" stop-color="#e4b65c"/><stop offset=".48" stop-color="#a46a21"/><stop offset=".74" stop-color="#ebc477"/><stop offset="1" stop-color="#90591e"/></linearGradient></defs>'
+ {
+ s+=rect(3,'url(#leaf)',1.4,12)+rect(7,'url(#leaf)',.65,9)+rect(13,'url(#leaf)',1,8)
+ const scroll=path('M1 49C1 33 20 27 15 16S1 19 10 22Q14 21 12 18M6 54Q6 41 12 34Q15 30 14 42Q9 45 6 54M6 29C-2 16 22 3 26 7Q15 8 6 29',ink,'#e4bd69',.7)
+ s+=corners(()=>'<g transform="translate(1 1) scale(.76)">'+scroll+'<g transform="scale(-1 1) rotate(90) scale(1 -1)"></g><g transform="matrix(0 1 1 0 0 0)">'+scroll+'</g>'+flower(11,11,8.4,'#fff7da','#b48537')+'</g>')
+ s+=sides(l=>'<g transform="translate('+l/2+' 8)">'+path('M-48 0Q-20 -1 -10 -6L0 0L10 -6Q20 -1 48 0Q20 1 10 6L0 0L-10 6Q-20 1 -48 0',ink,'#ffedbd')+flower(0,0,7.6,'#fff9dc','#bf8a35')+'</g>')
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w*dpr+'" height="'+h*dpr+'" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>'
+}
+let layout;
 function paintPage(pdfPage,n){
-  const viewport=pdfPage.getViewport({scale:1});pageRatio=viewport.width/viewport.height;const targetWidth=fitWidth()*zoom,scale=targetWidth/viewport.width;
-  // Bound PDF raster size on Android.
-  const ratio=Math.min(devicePixelRatio||1,2,Math.sqrt((fullPage&&zoom===1?2200000:4500000)/(targetWidth*targetWidth*viewport.height/viewport.width)));
-  const rendered=pdfPage.getViewport({scale:scale*ratio}),canvas=document.createElement('canvas');canvas.width=Math.floor(rendered.width);canvas.height=Math.floor(rendered.height);canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Diyanet mushafı — '+label(n));
-  const task=pdfPage.render({canvasContext:canvas.getContext('2d'),viewport:rendered});
-  return {task,canvas,targetWidth};
+ const [left,right,cuts,lines]=layout[n],top=cuts[0],width=right-left,height=cuts.at(-1)-top;
+ const w=viewport.clientWidth,h=viewport.clientHeight;
+ const pad=Math.min(19,w*.055,h*.05),scale=Math.min((w-2*pad)/width,(h-2*pad)/height);
+ const extra=Math.max(0,Math.min(h-2*pad-height*scale,height*scale*.49));
+ const W=width*scale+2*pad,H=height*scale+extra+2*pad;
+ // All pages share the same sheet for the page-turn animation.
+ pageRatio=w/h;
+ const targetWidth=fitWidth()*zoom,ratio=Math.min(Math.max(2,devicePixelRatio),3,Math.sqrt((fullPage&&zoom===1?2200000:4500000)/(w*h*zoom*zoom)))*zoom;
+ const canvas=document.createElement('canvas'),src=document.createElement('canvas');
+ canvas.width=Math.floor(w*ratio);canvas.height=Math.floor(canvas.width/pageRatio);
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Diyanet mushafı — '+label(n));
+ const density=scale*ratio;
+ src.width=Math.ceil(width*density);src.height=Math.ceil(height*density);
+ const job=pdfPage.render({canvasContext:src.getContext('2d'),viewport:pdfPage.getViewport({scale:density}),transform:[1,0,0,1,-left*density,-top*density]});
+ const task={cancel:()=>job.cancel(),promise:job.promise.then(async()=>{
+  const ctx=canvas.getContext('2d'),x=(w-W)/2,y=(h-H)/2;
+  ctx.scale(canvas.width/w,canvas.height/h);
+  ctx.fillStyle='#fff4d5';ctx.fillRect(0,0,w,h);
+  ctx.fillStyle=n<2?'#fff':'#fff9dc';ctx.fillRect(x+pad*.72,y+pad*.72,W-pad*1.44,H-pad*1.44);
+  // Remove only the pale paper fringe of the two illuminated pages.
+  if(n<2){
+   const paper=src.getContext("2d"),strip=Math.ceil(3*density);
+   for(const offset of [0,src.width-strip]){
+    const pixels=paper.getImageData(offset,0,strip,src.height),data=pixels.data;
+    for(let i=0;i<data.length;i+=4)if(data[i]>235&&data[i+1]>215&&data[i+2]>180)data[i]=data[i+1]=data[i+2]=255;
+    paper.putImageData(pixels,offset,0);
+   }
+  }
+  const bands=cuts.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  const gap=extra/Math.max(1,bands.length-2);
+  canvas.hits=[];
+  // Zero cuts bind neighboring lines when ink crosses the nominal boundary.
+  for(let k=0;k<bands.length-1;k++){
+   const i=bands[k],j=bands[k+1],a=cuts[i]-top,b=cuts[j]-top;
+   const dy=y+pad+a*scale+k*gap,dh=(b-a)*scale;
+   if(n<2){ctx.fillStyle='#fff';ctx.fillRect(x+pad*.72,dy,W-pad*1.44,dh);}
+   ctx.drawImage(src,0,a*density,width*density,(b-a)*density,x+pad,dy,width*scale,dh);
+   for(let r=i;r<j;r++)for(const [l,u,s,v] of lines[r]){
+    canvas.hits.push({l:(x+pad+(l-left)*scale)/w,r:(x+pad+(u-left)*scale)/w,
+     t:(dy+dh*(r-i)/(j-i)-(r===i&&k?gap/2:0))/h,
+     b:(dy+dh*(r+1-i)/(j-i)+(r===j-1&&j<lines.length?gap/2:0))/h,s,v});
+   }
+  }
+  src.width=src.height=0;
+  const img=new Image();
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(frame(W*19/pad,H*19/pad,ratio));
+  await img.decode();ctx.drawImage(img,x,y,W,H);
+ })};
+ return {task,canvas,targetWidth};
+}
+
+const meal=document.createElement('dialog');
+meal.id='mushaf-meal';
+meal.setAttribute('aria-labelledby','mushaf-meal-title');
+meal.innerHTML='<button type="button" aria-label="Kapat">×</button><h2 id="mushaf-meal-title"></h2><strong></strong><p aria-live="polite" translate="no"></p>';
+view.append(meal);
+meal.querySelector('button').onclick=()=>meal.close();
+meal.onclick=e=>{const r=meal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)meal.close();};
+let request=0;
+async function tapAt({clientX,clientY}){
+ const c=sheet.firstElementChild;
+ if(!c?.hits||sheet.hidden||turn||meal.open)return;
+ const rect=c.getBoundingClientRect(),x=(clientX-rect.left)/rect.width,y=(clientY-rect.top)/rect.height;
+ const hit=c.hits.find(a=>x>=a.l&&x<a.r&&y>=a.t&&y<a.b);
+ if(!hit)return;
+ const {s,v}=hit,select=byId('quran-translation-select'),source=select.value,id=++request;
+ const en=source.startsWith('en.'),text=meal.querySelector('p');
+ byId('mushaf-meal-title').textContent=byId('mushaf-surah').options[s].textContent+' · '+(en?'Verse '+v:v+'. ayet');
+ meal.querySelector('strong').textContent=select.selectedOptions[0]?.textContent||'';
+ text.textContent=en?'Loading…':'Meâl yükleniyor…';
+ meal.showModal();
+ try{
+  const result=await loadQuranTopicAyah({surahNumber:s,ayahNumber:v},source);
+  if(id===request&&meal.open&&select.value===source)text.textContent=result.translation;
+ }catch{
+  if(id===request&&meal.open)text.textContent=en?'Selected translation unavailable. Check your connection or downloads.':'Seçili meâl açılamadı. İnternet bağlantınızı veya çevrimdışı meâllerinizi kontrol edin.';
+ }
 }
 async function show(n,{resetScroll=true}={}){
  if(!opened||!Number.isInteger(n)||n<0||n>604)return;resetTurns();page=n;const current=++token;renderTask?.cancel();renderTask=null;controls();byId('mushaf-retry').hidden=true;const keepPage=!resetScroll&&renderedPage===n&&byId('mushaf-sheet').firstChild;byId('mushaf-state').textContent=keepPage?'':'Mushaf sayfası hazırlanıyor…';byId('mushaf-position').textContent=label(page);byId('mushaf-sheet').hidden=!keepPage;if(resetScroll)clearGesture();
@@ -51,7 +142,7 @@ async function show(n,{resetScroll=true}={}){
 async function open(surah){if(opened)return;opened=true;const opening=++token;pendingSurah=surah;renderedPage=null;lastWidth=0;returnFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';view.hidden=false;byId('mushaf-back').focus();zoom=1;byId('mushaf-state').textContent='Mushaf açılıyor…';
  try{await load();if(!opened||opening!==token)return;const position=saved();byId('mushaf-resume').hidden=false;byId('mushaf-resume').disabled=!position;byId('mushaf-resume').onclick=()=>{if(position){zoom=1;show(position.page);}};pendingSurah=null;await show(Number(metadata.surahStarts[String(surah)])||0);}catch{if(!opened||opening!==token)return;byId('mushaf-state').textContent='Mushaf açılamadı. Yeniden deneyin.';byId('mushaf-retry').hidden=false;}
 }
-function close(restore=true){if(!opened)return;setFullPage(false,false);opened=false;clearGesture();renderedPage=null;pendingSurah=null;++token;clearTimeout(resizeTimer);renderTask?.cancel();renderTask=null;view.hidden=true;byId('mushaf-sheet').replaceChildren();document.body.style.overflow=previousOverflow;if(restore)returnFocus?.focus({preventScroll:true});}
+function close(restore=true){if(meal.open){meal.close();if(restore)return;}if(!opened)return;setFullPage(false,false);opened=false;clearGesture();renderedPage=null;pendingSurah=null;++token;clearTimeout(resizeTimer);renderTask?.cancel();renderTask=null;view.hidden=true;byId('mushaf-sheet').replaceChildren();document.body.style.overflow=previousOverflow;if(restore)returnFocus?.focus({preventScroll:true});}
 window.NurMushaf={open,close,isOpen:()=>opened,resume:async()=>{await load();const position=saved();await open(1);if(position)await show(position.page);}};
 for(let n=0;n<=604;n++)byId('mushaf-page').add(new Option(n===0?'Fâtiha':String(n),String(n)));
 for(let n=1;n<=30;n++)byId('mushaf-juz').add(new Option(String(n),String(n)));
@@ -201,7 +292,7 @@ function setFullPage(value,redraw=true){
 }
 byId('mushaf-full').onclick=()=>setFullPage(true);
 byId('mushaf-full-exit').onclick=()=>setFullPage(false);
-viewport.addEventListener('click',e=>{if(fullPage&&Date.now()>fullTapUntil&&e.detail<=1)setFullPage(false);});
+viewport.addEventListener('click',e=>{if(Date.now()>fullTapUntil&&e.detail<=1)tapAt(e);});
 function invalidateRender(){resetTurns();++token;renderTask?.cancel();renderTask=null;}
 function setZoom(n){if(renderedPage===null||sheet.hidden)return;clearGesture();invalidateRender();const point={x:viewport.clientWidth/2,y:viewport.clientHeight/2};applyZoom(n,anchorAt(point),point);show(page,{resetScroll:false});}
 byId('mushaf-plus').onclick=()=>setZoom(zoom+.25);byId('mushaf-minus').onclick=()=>setZoom(zoom-.25);byId('mushaf-fit').onclick=()=>{zoom=1;show(page);};
@@ -245,7 +336,7 @@ function endGesture(e,cancelled=false){
   settleTurn(!cancelled&&!multi&&(turn.t>.34||turn.t>.11&&distance/(performance.now()-old.time)>.6));
   return;
  }
- if(fullPage&&!cancelled&&!multi&&old.kind==='pan'&&e.changedTouches.length){const p=localPoint(e.changedTouches[0]);if(Math.hypot(p.x-old.start.x,p.y-old.start.y)<10){setFullPage(false);return;}}
+ if(!cancelled&&!multi&&old.kind==='pan'&&e.changedTouches.length){const p=localPoint(e.changedTouches[0]);if(Math.hypot(p.x-old.start.x,p.y-old.start.y)<10){tapAt(e.changedTouches[0]);return;}}
  if(!cancelled&&!multi&&old.kind==='pan'&&old.startZoom===1&&zoom===1&&e.changedTouches.length){
   const p=localPoint(e.changedTouches[0]),dx=p.x-old.start.x,dy=p.y-old.start.y;
   const canTurn=!fullPage||old.maxLeft<=2||(dx<0?old.startLeft>=old.maxLeft-2:old.startLeft<=2);
@@ -255,6 +346,6 @@ function endGesture(e,cancelled=false){
 }
 viewport.addEventListener('touchend',e=>endGesture(e),{passive:false});
 viewport.addEventListener('touchcancel',e=>endGesture(e,true),{passive:false});
-view.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();if(fullPage)setFullPage(false);else close();return;}if(e.target.closest('select,input'))return;if(e.key==='ArrowRight'){e.preventDefault();turnBy(1);}if(e.key==='ArrowLeft'){e.preventDefault();turnBy(-1);}if(e.key==='Tab'){const focusable=[...view.querySelectorAll('button,select')].filter(x=>!x.disabled&&!x.hidden&&x.getClientRects().length);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+view.addEventListener('keydown',e=>{if(meal.open)return;if(e.key==='Escape'){e.preventDefault();if(fullPage)setFullPage(false);else close();return;}if(e.target.closest('select,input'))return;if(e.key==='ArrowRight'){e.preventDefault();turnBy(1);}if(e.key==='ArrowLeft'){e.preventDefault();turnBy(-1);}if(e.key==='Tab'){const focusable=[...view.querySelectorAll('button,select')].filter(x=>!x.disabled&&!x.hidden&&x.getClientRects().length);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
 new ResizeObserver(()=>{const width=viewport.clientWidth;const size=width+':'+viewport.clientHeight;if(size===lastWidth)return;lastWidth=size;if(!opened||renderedPage===null)return;resetTurns();clearGesture();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{zoom=1;clearGesture();show(page);},180);}).observe(viewport);
 document.getElementById('quran-start-mushaf')?.addEventListener('click',()=>open(Number(document.getElementById('quran-intro-number').textContent)));

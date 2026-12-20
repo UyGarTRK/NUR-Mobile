@@ -769,3 +769,5 @@ body:not(.classic-home) #salat-prayer-pull,#salat-prayer-pull[hidden]{display:no
   #menu-edit-hint {font-size:.7rem;line-height:1.15;margin:0}
 }
 body.extra-visible #nur-bubble {visibility:hidden!important;pointer-events:none!important}
+
+.home-widgets [data-home-widget="history-today"] .home-widget-label{text-transform:uppercase}

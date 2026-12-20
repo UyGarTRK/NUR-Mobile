@@ -1,5 +1,6 @@
 // Web-only adaptations. The canonical Android HTML is never modified.
 export function prepareSite(html) {
+  html=html.replace(/<!-- mobile-text-policy -->[\s\S]*?<!-- \/mobile-text-policy -->/,"");
   function replaceOnce(before, after) {
     if (!html.includes(before)) throw new Error('Web uyarlama noktası bulunamadı: '+before);
     html=html.replace(before, after);
