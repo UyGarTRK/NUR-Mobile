@@ -30,6 +30,41 @@ export async function runTransaction(db,fn){let revision=0,write=null;const resu
  async function current(p){return p.evaluate(()=>JSON.parse(localStorage.getItem('nurQuranBookmark')||'null')?.ayah);}
  async function waitCloud(n){for(let i=0;i<100;i++){if(JSON.parse(JSON.parse(rows.get(ref('alice')).payload).nurQuranBookmark).ayah===n)return;await new Promise(r=>setTimeout(r,100));}throw Error('cloud did not reach '+n);}
  try{
+  if(process.argv.includes("--hatim")){
+ const hatim={selected:0,books:[{name:'Ramazan',parts:Array.from({length:30},()=>({read:false,note:''})),position:{part:2,chapter:1,verse:176,reader:24}}]};
+ hatim.books[0].parts[0].read=true;
+ hatim.books[0].parts[1].note='İkinci cüz';
+ const a=await device();
+ await a.p.evaluate(h=>{
+  localStorage.setItem('salat.hatim.v1:guest',JSON.stringify({...h,books:[{...h.books[0],name:'Misafir'}]}));
+  localStorage.setItem('salat.hatim.v1:alice',JSON.stringify(h));
+ },hatim);
+ await login(a.p,'alice');
+ const cloud=()=>JSON.parse(JSON.parse(rows.get(ref('alice')).payload).nurHatimProgressV1);
+ assert.deepEqual(cloud(),hatim);
+ const b=await device();await login(b.p,'alice');
+ const get=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('salat.hatim.v1:alice')));
+ assert.deepEqual(await get(b.p),hatim);
+ await b.p.addScriptTag({content:'const htButton=document.createElement("button");htButton.id="quran-choose-hatim";document.body.append(htButton);'});
+ await b.p.addScriptTag({path:'src/quran-design/hatim.js'});
+ await b.p.evaluate(()=>document.querySelector('#quran-choose-hatim').click());
+ assert.match(await b.p.locator('#ht-resume').innerText(),/Bakara · 177/);
+ await b.p.locator('#ht-back').click();
+ await a.context.setOffline(true);
+ const note=(p,i,text)=>p.evaluate(([i,text])=>{
+  const k='salat.hatim.v1:alice',h=JSON.parse(localStorage.getItem(k));h.books[0].parts[i].note=text;localStorage.setItem(k,JSON.stringify(h));
+ },[i,text]);
+ await note(a.p,3,'Dördüncü');await note(b.p,4,'Beşinci');
+ const waitFor=async(i,text)=>{for(let n=0;n<65;n++){if(cloud().books[0].parts[i].note===text)return;await new Promise(r=>setTimeout(r,100))}throw Error('Missing cloud update '+i)};
+ await waitFor(4,'Beşinci');await a.context.setOffline(false);await waitFor(3,'Dördüncü');
+ assert.equal(cloud().books[0].parts[4].note,'Beşinci');
+ await a.p.locator('#account-logout').click();await a.p.locator('#account-auth-form').waitFor({state:'visible'});
+ await login(a.p,'bob');
+ assert.ok(!await a.p.evaluate(()=>window.NurAccount.snapshot().values.nurHatimProgressV1));
+ assert.deepEqual(errors,[]);
+ console.log('PASS: preexisting hatim, cross-device resume, offline notes and separate accounts (simulated Firebase)');
+  return;
+  }
   const a=await device();await bookmark(a.p,5);await login(a.p,'alice');assert.equal(await current(a.p),10,'login loads cloud');assert.equal(await a.p.evaluate(()=>JSON.parse(localStorage.getItem('nurAccountGuestV2')).nurQuranBookmark),JSON.stringify({surah:2,ayah:5}));
   await bookmark(a.p,11);await waitCloud(11);
   await a.p.locator('#account-logout').click();await a.p.locator('#account-auth-form').waitFor({state:'visible'});assert.equal(await current(a.p),5,'logout restores guest');

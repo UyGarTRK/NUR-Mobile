@@ -9,10 +9,10 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
 
  await page.locator('#quran-first-meal-select').selectOption('tr.diyanet');await page.locator('#quran-first-meal-continue').click();await page.locator('#quran-offline-offer').waitFor({state:'visible'});
  for(const [width,height] of [[320,640],[390,844],[844,390],[768,1024]]){await page.setViewportSize({width,height});const box=await page.locator('#quran-offline-offer').boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1);assert.ok(Math.abs(box.x+box.width/2-width/2)<2);assert.ok(Math.abs(box.y+box.height/2-height/2)<2);assert.ok(await page.locator('[data-yes]').isVisible());}
- await page.setViewportSize({width:390,height:844});await page.screenshot({path:'docs/quran-design-offer.png'});await page.locator('[data-later]').click();await page.locator('#quran-surah-list button').first().waitFor();
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:'docs/quran-design-offer.png'});await page.locator('[data-later]').click();
 
  await page.route('https://api.alquran.cloud/v1/ayah/*/editions/*',r=>r.fulfill({json:{data:[{edition:{identifier:'quran-simple'},text:'بِسْمِ اللَّهِ'},{edition:{identifier:'tr.diyanet'},text:'Test meâli'}]}}));
- await page.locator('#quran-topics-tab').click();
+ await page.click('#quran-choose-topics');
  const titles=await page.locator('[data-open-quran-topic]').evaluateAll(es=>es.map(e=>e.dataset.openQuranTopic));assert.ok(titles.length>100);assert.deepEqual(titles,[...titles].sort((a,b)=>a.localeCompare(b,'tr')));assert.equal(new Set(titles).size,titles.length);
  assert.ok(await page.locator('#quran-topic-alphabet button').count()>15);
  for(const width of [320,390,600]){await page.setViewportSize({width,height:844});assert.ok(await page.locator('#quran-topic-view').evaluate(e=>e.scrollWidth<=e.clientWidth+1));assert.ok(await page.locator('.quran-topic-item').evaluateAll(es=>es.every(e=>e.scrollWidth<=e.clientWidth+1)));}
@@ -27,9 +27,9 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  await page.locator('#quran-topic-reader-jump').click();await page.locator('#quran-topic-jump-category').selectOption('Ahlak');await page.locator('#quran-topic-jump-select').selectOption('İlim');await page.locator('#quran-topic-jump-go').click();await page.waitForFunction(()=>document.getElementById('quran-topic-reader-title').textContent==='İlim'&&document.querySelectorAll('.quran-topic-reading-card').length===12);
  await page.locator('#quran-topic-reader-back').click();assert.equal(await page.locator('#quran-topic-search').inputValue(),'Antlaşmalar');await page.locator('#quran-topic-search').fill('');
  await page.route('https://api.alquran.cloud/v1/ayah/*/editions/*',r=>r.abort());await page.locator('[data-open-quran-topic="Dua"]').click();await page.waitForFunction(()=>document.getElementById('quran-topic-reader-state').textContent.includes('yüklenemedi'));await page.locator('#quran-topic-reader-back').click();assert.ok(await page.locator('#quran-topic-view').isVisible());
- await page.locator('#quran-surahs-tab').click();assert.ok(await page.locator('#quran-surahs-view').isVisible());assert.deepEqual(errors,[]);
+ await page.click('#quran-modes-back');await page.click('#quran-start-reading');assert.ok(await page.locator('#quran-surahs-view').isVisible());assert.deepEqual(errors,[]);
 
- await page.locator('#quran-topics-tab').click();
+ await page.click('#quran-modes-back');await page.click('#quran-choose-topics');
  await page.locator('#quran-topic-search').fill('giybet');assert.ok(await page.locator('[data-open-quran-topic="Gıybet ve Kötü Zan"]').isVisible());
  await page.locator('#quran-topic-search').fill('ashabi sebt');assert.ok(await page.locator('[data-open-quran-topic="Cumartesi Yasağı"]').isVisible());
  await page.locator('#quran-topic-search').fill('2:255');const matched=await page.locator('[data-open-quran-topic]').evaluateAll(es=>es.map(e=>e.dataset.openQuranTopic));assert.ok(matched.length);assert.ok(matched.includes('Şefaat'));assert.ok(!matched.includes('Dua'));

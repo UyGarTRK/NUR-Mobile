@@ -37,12 +37,20 @@ let previewDate;
 function refreshShortcut(){
  const d=today();
  if(!shortcut||previewDate===+d)return;
+ if(window.SalatUI?.language==='en'){
+  shortcut.querySelector('strong').textContent='On this day';
+  shortcut.querySelector('p').textContent='Explore events and biographies for this date. Full articles are in Turkish.';
+  shortcut.querySelector('.home-widget-meta').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+  previewDate=+d;
+  return;
+ }
  const k=key(d),event=events.find(row=>row[0]===k),reading=event?null:readingFor(d);
  shortcut.querySelector('strong').textContent=event?event[2]:reading.title;
  shortcut.querySelector('p').textContent=event?event[3]:reading.summary;
  shortcut.querySelector('.home-widget-meta').textContent=event?label(k)+' '+event[1]:'Günün okuma önerisi';
  previewDate=+d;
 }
+window.addEventListener('salat-language-change',()=>{previewDate=null;refreshShortcut()});
 shortcut?.addEventListener('click',()=>choose(today()));
 function render(){
  const k=key(selected),matches=events.filter(r=>r[0]===k);

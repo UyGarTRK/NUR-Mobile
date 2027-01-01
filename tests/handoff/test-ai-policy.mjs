@@ -1,0 +1,14 @@
+import {strict as assert} from 'node:assert';
+import {augment,requestFor} from '../../src/assistant-ai.mjs';
+const local={text:'Yerel yanıt',actions:[{entry:{page:'ilmihal'}}],evidence:[{title:'Başlık',excerpt:'İçerik',kind:'guide',secret:'private'}],private:'private'};
+let calls=0;
+const options={active:()=>true,approve:()=>true,generate:async payload=>{calls++;assert.ok(!payload.includes('private'));return JSON.stringify({answer:'Özet',ids:[0],actions:['invalid']})}};
+assert.equal(requestFor('konumum',local),undefined);
+assert.equal(requestFor('test@domain.local',local),undefined);
+assert.equal(requestFor('istatistiklerim',{text:'private'}),undefined);
+for(const patch of [{approve:()=>false},{active:()=>false},{generate:async()=>{throw Error()}},{generate:async()=>'{}'},{generate:async()=>'{"answer":"yanıt","ids":[9]}'}])assert.equal(await augment('Soru',local,{...options,...patch}),local);
+assert.equal(calls,0);
+const answer=await augment('Soru',local,options);
+assert.deepEqual(answer.actions,local.actions);
+assert.equal(answer.text,'Özet');
+console.log('PASS consent, privacy, source IDs, fallback and navigation');

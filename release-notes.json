@@ -1,13 +1,26 @@
 {
-  "baseVersionCode": 135,
+  "baseVersionCode": 136,
   "changes": [
-    "Kur’an Oku’da tüm Mushaf sayfaları Altın Rûmî çerçeveyle ekrana uyarlanıyor. Bir ayete dokunarak seçtiğiniz kaynaktan meâlini okuyabilirsiniz.",
-    "Ramazan İmsakiyesi’nde günlük imsak ve iftar saatlerini listeden karşılaştırabilir, seçtiğiniz günün tüm vakitlerini görebilirsiniz.",
-    "Aylık imsakiye bağlantı kesildiğinde kayıtlı günleri gösterir. Üç günlük görünümde eksik vakitler günlük servisten ayrıca istenir.",
-    "Menülerde ve okuma ekranlarında uzun basınca metin seçimi ve kopyalama kapatıldı. Yazı giriş alanlarında düzenleme korunuyor.",
-    "Keşfet ve Devam Et bölümüne İslam Tarihinde Bugün kısayolu eklendi. Günün olayını veya okuma önerisini ana sayfada görebilirsiniz."
+    "Kur’an girişinde meâl kaynağını seçip Meâl, Mushaf, Tilavet, Hatim, Tefsir ve Konu Fihristi ekranlarına ulaşabilirsiniz.",
+    "Meâl ve Mushaf için ayrı yer işaretleriyle okumaya devam edebilirsiniz.",
+    "Tilavette ayet ve sûre tekrarı, sırayla dinleme, beş oynatıcı görünümü ve ana ekran widget’ları eklendi.",
+    "Hatimlerinize isim verebilir, 30 cüzü notlarla takip edebilir ve hesabınızla kaldığınız ayeti eşitleyebilirsiniz.",
+    "Türkçe Muhtasar Tefsiri 114 sûre ve 6.236 ayet için çevrimdışı kullanılabilir.",
+    "Eğitim bölümü öğrenme yollarıyla yenilendi. İngilizce arayüz ve dil seçimi geliştirildi.",
+    "Android’de ezan ve hatırlatma sesi önizlemeleri bildirim ses düzeyini kullanır."
   ],
   "history": [
+    {
+      "versionCode": 136,
+      "versionName": "0.3.23-test",
+      "changes": [
+        "Kur’an Oku’da tüm Mushaf sayfaları Altın Rûmî çerçeveyle ekrana uyarlanıyor. Bir ayete dokunarak seçtiğiniz kaynaktan meâlini okuyabilirsiniz.",
+        "Ramazan İmsakiyesi’nde günlük imsak ve iftar saatlerini listeden karşılaştırabilir, seçtiğiniz günün tüm vakitlerini görebilirsiniz.",
+        "Aylık imsakiye bağlantı kesildiğinde kayıtlı günleri gösterir. Üç günlük görünümde eksik vakitler günlük servisten ayrıca istenir.",
+        "Menülerde ve okuma ekranlarında uzun basınca metin seçimi ve kopyalama kapatıldı. Yazı giriş alanlarında düzenleme korunuyor.",
+        "Keşfet ve Devam Et bölümüne İslam Tarihinde Bugün kısayolu eklendi. Günün olayını veya okuma önerisini ana sayfada görebilirsiniz."
+      ]
+    },
     {
       "versionCode": 135,
       "versionName": "0.3.22-test",

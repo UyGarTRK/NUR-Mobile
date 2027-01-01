@@ -150,3 +150,25 @@ html body #nur-mushaf .mushaf-viewport.is-dragging{cursor:grabbing;user-select:n
 @media(pointer:fine){html body #nur-mushaf .mushaf-viewport{cursor:grab}}
 /* Desktop readers retain mouse-operated page and zoom controls. */
 @media(min-width:900px){html body #nur-mushaf:not(.is-full-page) .mushaf-nav{display:flex}html body #nur-mushaf:not(.is-full-page) .mushaf-toolbar{display:flex;justify-content:center;gap:.6rem}html body #nur-mushaf .mushaf-desktop-zoom{display:inline-flex;gap:.3rem}}
+
+/* Match the shared panorama and grouped navigation at browser widths. */
+body.classic-home .app-surface #dynamic-prayer-hero{--overlap:0px;padding-bottom:38px!important}
+body[data-site-page]:not([data-site-page="home"]) .app-surface #dynamic-prayer-hero{display:none}
+.app-surface #dynamic-prayer-hero .location-panel{width:fit-content;max-width:100%}
+.site-discover nav h3{grid-column:1/-1;color:#855f24;font:700 12px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 8px 5px;border-bottom:1px solid #ebdfc6}
+.site-discover nav{overscroll-behavior:contain}
+.site-discover nav a{color:#142f49;font-weight:700;line-height:1.3}
+.site-discover nav a span:last-child{min-width:0;overflow-wrap:anywhere}
+@media(min-width:760px){
+ .app-surface .panorama-info{max-width:600px}
+ .app-surface #dynamic-prayer-hero::before{background-position:center 64%}
+ .site-agenda-wrap{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .site-discover nav{grid-template-columns:1fr}
+ .site-header-inner{gap:6px;padding-inline:10px}
+ .site-brand{font-size:22px}
+ .site-discover summary{gap:4px;padding:8px}
+}
+
+#salat-prayer-pull{top:calc(var(--site-header) + 10px)!important}

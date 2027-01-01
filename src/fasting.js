@@ -1,5 +1,13 @@
 (() => {
 'use strict';
+const t=SalatUI.t,en=()=>SalatUI.language==='en';
+const captions=[];
+function caption(node,key,english){
+ const value=()=>en()&&english?english:t(key);
+ const text=document.createTextNode(value());
+ node.append(text);
+ captions.push(()=>text.data=value());
+}
 const KEY='nurFastingProgressV1',types={ramadan:'Ramazan',makeup:'Kaza',voluntary:'Nafile',vow:'Adak'},states={completed:'Tutuldu',planned:'Planlandı',missed:'Tutulmadı'},marks={completed:'●',planned:'◇',missed:'−'};
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parse=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))throw Error();const [y,m,d]=k.split('-').map(Number),v=new Date(y,m-1,d,12);if(dateKey(v)!==k)throw Error();return v;};
@@ -19,15 +27,16 @@ function setupRamadan($,api,getRecord,save,onSelect){
  }
  buildSeasons();
  const today=()=>dateKey(api.prayerToday());
- const format=(key,options)=>parse(key).toLocaleDateString('tr-TR',options);
+ const format=(key,options)=>parse(key).toLocaleDateString(SalatUI.locale(),options);
  const short=k=>format(k,{day:'numeric',month:'long'});
  function options(){
  select.replaceChildren();
  for(const [start] of seasons){
    const year=start.slice(0,4),twice=seasons.filter(([k])=>k.startsWith(year)).length>1;
-   select.add(new Option((twice?format(start,{month:'long'})+' ':'')+year+' Ramazanı',start));
+   const month=twice?format(start,{month:'long'})+' ':'';
+     select.add(new Option(en()?'Ramadan · '+month+year:month+year+' Ramazanı',start));
  }
- if(!seasons.length)select.add(new Option('Ramazan günleri henüz yayımlanmadı',''));
+ if(!seasons.length)select.add(new Option(t('Ramazan günleri henüz yayımlanmadı'),''));
  }
  options();
  window.addEventListener('salat-calendar-updated',()=>{
@@ -43,15 +52,15 @@ function setupRamadan($,api,getRecord,save,onSelect){
    for(const cell of $('days').children){
      const r=getRecord(cell.dataset.date);
      cell.querySelector('span').textContent=r?marks[r.status]:'';
-     cell.setAttribute('aria-label',cell.dataset.title+(r?', '+types[r.type]+', '+states[r.status]:''));
+     cell.setAttribute('aria-label',cell.dataset.title+(r?', '+t(types[r.type])+', '+t(states[r.status]):''));
    }
    for(const cell of grid.children){
      const r=getRecord(cell.dataset.ramadan);
      cell.querySelector('span').textContent=r?marks[r.status]:'';
-     cell.setAttribute('aria-label',cell.dataset.title+(r?', '+types[r.type]+', '+states[r.status]:''));
+     cell.setAttribute('aria-label',cell.dataset.title+(r?', '+t(types[r.type])+', '+t(states[r.status]):''));
    }
    const key=$('date').value,r=getRecord(key),future=key>today();
-   $('check-state').textContent='Oruç Günlüğü · '+(r?types[r.type]+' · '+states[r.status]:'Henüz işaretlenmedi');
+   $('check-state').textContent=t('Oruç Günlüğü')+' · '+(r?t(types[r.type])+' · '+t(states[r.status]):t('Henüz işaretlenmedi'));
    for(const action of $('check').querySelectorAll('[data-status]')){
      const status=action.dataset.status;
      action.hidden=future!==(status==='planned');
@@ -71,7 +80,7 @@ function setupRamadan($,api,getRecord,save,onSelect){
    for(const cell of buttons)cell.setAttribute('aria-pressed',String(cell===button));
    $('ramadan-title').textContent=button.dataset.title;
    current=key;updateMarks();
-   $('place').textContent=location?api.locationLabel(location):'Konum seçilmedi';
+   $('place').textContent=location?api.locationLabel(location):t('Konum seçilmedi');
    $('retry').hidden=true;times.classList.remove('has-times');
    const pair=[$('dawn'),$('dusk')],id=location?api.prayerLocationSignature(location):null;
    if(signature!==id){months.clear();signature=id;}
@@ -80,17 +89,17 @@ function setupRamadan($,api,getRecord,save,onSelect){
    function fill(cell,schedule){
      const slots=cell.querySelectorAll('time');
      setPair(slots,schedule);
-     cell.setAttribute('aria-description',schedule?'İmsak '+slots[0].textContent+', İftar '+slots[1].textContent:'Vakitler henüz alınamadı');
+     cell.setAttribute('aria-description',schedule?t('İmsak')+' '+slots[0].textContent+', '+t('İftar')+' '+slots[1].textContent:t('Vakitler henüz alınamadı'));
      if(cell!==button)return;
      setPair(pair,schedule);
      if(!schedule)return;
      times.classList.add('has-times');
      times.replaceChildren(...schedule.filter(t=>!['Fajr','Maghrib'].includes(t.key)).map(item=>{
        const slot=document.createElement('span'),time=document.createElement('strong');
-       slot.textContent=item.label;time.textContent=item.time;slot.append(time);return slot;
+       slot.textContent=t(item.label);time.textContent=item.time;slot.append(time);return slot;
      }));
    }
-   times.textContent=location?'Vakitler yükleniyor…':'Vakitleri görmek için konum seçin.';
+   times.textContent=location?t('Vakitler yükleniyor…'):t('Vakitleri görmek için konum seçin.');
    for(const cell of buttons){
      const date=cell.dataset.ramadan,month=date.slice(0,7);
      const cached=location&&api.cachedDay(id,date);
@@ -117,7 +126,7 @@ function setupRamadan($,api,getRecord,save,onSelect){
      }catch{
        if(token!==request)return;
        months.delete(month);
-       if(!times.classList.contains('has-times')&&cells.includes(button))times.textContent='Bu günün vakitleri alınamadı.';
+       if(!times.classList.contains('has-times')&&cells.includes(button))times.textContent=t('Bu günün vakitleri alınamadı.');
        $('retry').hidden=false;
      }
    }));
@@ -128,14 +137,14 @@ function setupRamadan($,api,getRecord,save,onSelect){
    $('season-view').hidden=!days;
    grid.replaceChildren();
    if(!days)return;
-   $('range').textContent=short(days[0])+' – '+short(days.at(-1))+' · '+days.length+' gün';
+   $('range').textContent=short(days[0])+' – '+short(days.at(-1))+' · '+days.length+(en()?' days':' gün');
    days.forEach((key,i)=>{
      const b=document.createElement('button');
      b.type='button';b.dataset.ramadan=key;
      b.innerHTML='<b></b><small></small><time></time><time></time><span></span>';
      b.firstElementChild.textContent=i+1;
      b.querySelector('small').textContent=format(key,{day:'numeric',month:'short'});
-     b.dataset.title=(i+1)+' Ramazan · '+format(key,{day:'numeric',month:'long',weekday:'long'});
+     b.dataset.title=(i+1)+' '+t('Ramazan')+' · '+format(key,{day:'numeric',month:'long',weekday:'long'});
      if(key===now)b.setAttribute('aria-current','date');
      b.onclick=()=>showDay(key);grid.append(b);
    });
@@ -185,7 +194,11 @@ function setupRamadan($,api,getRecord,save,onSelect){
  };
  $('today').onclick=()=>goTo(today());
  $('retry').onclick=()=>showDay(current);
- return {updateMarks,goTo,seasonFor,refreshLocation(){
+ return {updateMarks,goTo,seasonFor,localize(){
+   const year=select.value;
+   options();select.value=year;
+   if(!panel.hidden)renderSeason(current);
+ },refreshLocation(){
    if(!panel.hidden){selectSeason();renderSeason(current);}
  }};
 }
@@ -220,12 +233,12 @@ function setupRamadanReadings(){
   const root=document.getElementById(id),quran=id==='ramadan-verses';
   for(const [title,intro,refs] of topics){
    const item=document.createElement('details'),heading=document.createElement('summary'),p=document.createElement('p');
-   item.className='guide-item';item.setAttribute('name',id+'-topics');heading.textContent=title;p.textContent=intro;
+   item.className='guide-item';item.setAttribute('name',id+'-topics');caption(heading,title);caption(p,intro);
    item.append(heading,p);
    for(const [number,label] of refs){
     const b=document.createElement('button'),source=document.createElement('small'),surah=number<6?97:2;
-    b.type='button';b.textContent=label;
-    source.textContent=quran?(surah===97?'Kadr 97/':'Bakara 2/')+number:'Sahîh-i Buhârî · '+number;
+    b.type='button';caption(b,label);
+    caption(source,quran?(surah===97?'Kadr 97/':'Bakara 2/'):'Sahîh-i Buhârî ·');source.append((quran?'':' ')+number);
     b.append(source);
     b.onclick=()=>window.NurAppBridge.navigate(quran?
      {page:'quran',kind:'quran-verse',surah,ayah:number,ramadanOrigin:b}:
@@ -247,14 +260,15 @@ function setupGuide($){
    item.open=!$('rulings').childElementCount;
    $('rulings').append(item);
    const title=document.createElement('summary');
-   title.textContent=entry.title;
+   const copy=window.SalatWorshipEN.localize(entry);
+   caption(title,entry.title,copy.title);
    item.append(title);
-   for(const text of entry.body){
-     const p=document.createElement('p');p.textContent=text;item.append(p);
+   for(const [i,text] of entry.body.entries()){
+     const p=document.createElement('p');caption(p,text,copy.body[i]);item.append(p);
    }
    const link=document.createElement('a');
    link.href=entry.url;link.target='_blank';link.rel='noopener';
-   link.textContent=entry.source;link.className='fasting-legend';item.append(link);
+   caption(link,entry.source,copy.source+' (Turkish)');link.className='fasting-legend';item.append(link);
  }
  // Keep one topic open per section on WebViews without native details grouping.
  for(const item of guide.querySelectorAll('.guide-item')){
@@ -282,7 +296,7 @@ function init(){
  const $=id=>document.getElementById('fasting-'+id);const today=()=>dateKey(window.NurRamadanCalendar.prayerToday());let selected,records={},broken=false;
  setupGuide($);
  setupRamadanReadings();
- const message=text=>$('message').textContent=text;
+ let feedback='';const message=text=>{feedback=text;$('message').textContent=t(text);};
  function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');if(!v||typeof v!=='object'||Array.isArray(v))throw Error();for(const [k,r]of Object.entries(v)){parse(k);if(!r||!Object.hasOwn(types,r.type)||!Object.hasOwn(states,r.status)||typeof r.note!=='string'||r.note.length>300)throw Error();}records=v;broken=false;}catch{broken=true;message('Kayıtlar okunamadı. Mevcut verilerinizin üzerine yazılmadı.');}}
  function editor(){
    const r=records[selected];
@@ -296,13 +310,13 @@ function init(){
    const entries=Object.entries(records).sort(([a],[b])=>a.localeCompare(b));
    const monthly=entries.filter(([key])=>key.slice(0,7)===selected.slice(0,7));
    const count=status=>monthly.filter(([,r])=>r.status===status).length;
-   $('summary').textContent=`${$('month').textContent} · ${count('completed')} gün tutuldu · ${count('planned')} gün planlandı · ${count('missed')} gün tutulmadı`;
+   $('summary').textContent=en()?`${$('month').textContent} · Fasted ${count('completed')} · Planned ${count('planned')} · Did not fast ${count('missed')}`:`${$('month').textContent} · ${count('completed')} gün tutuldu · ${count('planned')} gün planlandı · ${count('missed')} gün tutulmadı`;
    $('history').replaceChildren();
-   if(!entries.length)$('history').textContent='Henüz kayıt yok.';
+   if(!entries.length)$('history').textContent=t('Henüz kayıt yok.');
    for(const [key,r] of entries){
      const b=document.createElement('button');
      b.type='button';b.className='fasting-record';
-     b.textContent=parse(key).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+' · '+types[r.type]+' · '+states[r.status]+(r.note?' — '+r.note:'');
+     b.textContent=parse(key).toLocaleDateString(SalatUI.locale(),{day:'numeric',month:'long',year:'numeric'})+' · '+t(types[r.type])+' · '+t(states[r.status])+(r.note?' — '+r.note:'');
      b.onclick=()=>{ramadan.goTo(key);$('editor').open=true;$('selected').scrollIntoView({block:'center'});};
      $('history').append(b);
    }
@@ -312,6 +326,14 @@ function init(){
  });
  const refreshLocation=ramadan.refreshLocation;
  function refresh(){read();ramadan.goTo(selected||today());refreshLocation();}
+ window.addEventListener('salat-language-change',()=>{
+   captions.forEach(update=>update());
+   ramadan.localize();
+   const draft=[$('type').value,$('status').value,$('note').value],previous=feedback;
+   ramadan.goTo(selected||today());
+   [$('type').value,$('status').value,$('note').value]=draft;
+   message(previous);
+ });
  window.NurFasting={refresh,refreshLocation,
    isFastDay(key){
      if(ramadan.seasonFor(key))return true;
@@ -322,7 +344,7 @@ function init(){
  function save(remove=false,key=selected,quickStatus){
    if(!key)return;
    read();
-   const error=text=>{message(text);if(quickStatus)$('check-state').textContent=text;};
+   const error=text=>{message(text);if(quickStatus)$('check-state').textContent=t(text);};
    if(broken)return error('Kayıtlar okunamadı. Mevcut verilerinizin üzerine yazılmadı.');
    const status=quickStatus||$('status').value;
    const now=window.NurRamadanCalendar.prayerToday();

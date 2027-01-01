@@ -1,0 +1,58 @@
+
+body{display:block;background:#fbf7ed;padding:0 12px;font-family:'DM Sans',system-ui,sans-serif}
+main{width:100%;margin:auto;border:0;background:transparent;box-shadow:none;border-radius:0}
+header,body.tracking header{display:flex;align-items:center;justify-content:center;gap:14px;position:relative;border:1px solid #bd9146;border-radius:19px;background:linear-gradient(125deg,#10283f,#143a49);padding:9px;box-shadow:inset 0 0 0 4px #12324a,inset 0 0 0 5px #ad8845}
+header:before,header:after{content:'';width:36px;height:1px;background:linear-gradient(90deg,transparent,#e3bf70)}
+header:after{transform:rotate(180deg)}
+header img{width:68px;height:49px;object-fit:contain}header small{font-size:10px}h1,h2{font:700 24px/1.25 'Playfair Display',Georgia,serif;margin:0}
+section,body.tracking section{padding:0 2px;display:block}
+.row,.voice{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:10px;margin:10px 0}
+.voice{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr)}
+.row label,.voice label{min-width:0;font-size:12px;color:#835b22}
+select,.sourceRow select{font-size:14px;color:#122f46;min-height:40px;margin:2px 0 0;background:#fffdf7;border-radius:11px}
+.tabs{margin:8px 0 12px}.tabs button{min-height:36px}
+#card{margin-top:23px;padding:0 14px 16px;background:url('../quran-design/corner.svg') no-repeat right top/56px,linear-gradient(130deg,#fffdf8,#fbf2df)}
+#arabic{font-family:'Noto Naskh Arabic',serif;line-height:1.85}#translation{font:500 16px/1.5 'DM Sans',sans-serif}
+#info,#status{font:500 12px 'DM Sans',sans-serif;text-align:center;margin:5px 0}
+progress{display:block}audio{height:36px;margin:6px 0}.nav button{min-height:42px;font-weight:600}
+#options{border-block:1px solid #dfc995;padding:10px 0;font-size:14px}summary{cursor:pointer;font-weight:700}
+.sourceTitle{font-size:12px;margin-top:10px}.sourceRow{margin-top:3px}.modes{margin-bottom:0}
+.list-top{display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px}.order{display:flex;background:#efe8d8;border-radius:12px;padding:4px}
+.order button{padding:6px 10px;min-height:34px;font-size:13px;border:0;background:none}
+.order button[aria-pressed=true]{background:white;box-shadow:0 2px 4px #10283f18;font-weight:700}
+#search{width:100%;min-height:44px;margin-bottom:12px;padding:10px;border:1px solid #d9bd83;border-radius:12px;background:#fffdf8;font:14px 'DM Sans',sans-serif}
+#quran-page .quran-surah-button[aria-current=true]{box-shadow:inset 0 0 0 2px #b98d43;background:#fff1cc}
+#quran-page .quran-surah-arabic{font-family:'Noto Naskh Arabic',serif}
+#chapters{margin-bottom:20px}
+@media(max-width:355px){body{padding:0 6px}.nav button,select{font-size:12px}.voice{gap:5px}}
+@media(prefers-reduced-motion:no-preference){#reading{transition:opacity .2s}}
+.nav{grid-template-columns:1fr}
+.sourceRow[hidden]{display:none}
+#reading{max-height:none;overflow:visible;padding:0 3px}
+#reading details{padding:0 0 5px}
+#reading summary{display:flex;align-items:center;justify-content:space-between;text-align:left;font-size:14px;min-height:44px;color:#80581a;list-style:none}
+#reading summary::-webkit-details-marker{display:none}
+#reading summary:after{content:"";border:solid #99712b;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg);margin-right:6px}
+#reading details[open] summary:after{transform:rotate(225deg)}
+#mealBox{border-top:1px solid #dacaab}
+#reading #arabic,#reading #translation{max-height:34svh;min-height:clamp(68px,11svh,124px);overflow:auto;margin:0;padding:6px 0 12px;align-content:safe center}
+#reading #arabic{font-size:clamp(26px,7.5vw,34px)}
+#reading #translation{font-size:17px;line-height:1.65}
+#reading details:only-of-type p,#reading:has(details:not([open])) details[open] p{max-height:50svh}
+#loadState:empty{display:none}
+#card{padding-bottom:8px}
+body.tracking h1{font-size:20px}
+
+/* Tilavet bookmark */
+#resume[hidden],#retry[hidden]{display:none}
+#resume,#save-verse{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #c9a65e;font:600 14px 'DM Sans',sans-serif;border-radius:14px;color:#15354b;background:#fffbf2}
+#resume{margin-top:12px;text-align:left;padding:12px;background:linear-gradient(125deg,#10283f,#143a49);color:#fff9ed}
+#resume svg,#save-verse svg{width:21px;height:21px;fill:none;stroke:#a67b32;stroke-width:1.7;flex:none}
+#resume svg,#save-verse[aria-pressed=true] svg{fill:#f2cb80;stroke:#e8bd69}
+#resume small,#resume strong,#saved-reader{display:block}
+#resume small{color:#f3cf8d;letter-spacing:1.4px;text-transform:uppercase;font-size:11px}
+#resume strong{font:700 19px/1.4 'Playfair Display',Georgia,serif}
+#saved-reader{font-size:12px;font-weight:400}
+#resume>span:last-child{margin-left:auto;color:#f3cf8d;font-size:26px}
+#save-verse{min-height:42px;justify-content:center}
+#save-message{text-align:center;font-size:13px;color:#80581a}

@@ -29,7 +29,7 @@ window.addEventListener('nur-app-ready',()=>{
     if(placement==='append')anchor.append(bar);else anchor.before(bar);
     refresh();return refresh;
   };
-  const pages=new Set(['home','quran','qibla','sermon','dhikr','hijri','religious-days','siyer','duas','hadiths','islam-history','mufassirs','education','tasbihat','esma','religious-agenda','prophets','ilmihal']);
+  const pages=new Set();
   let restoring=false;
   let closeDrawer=()=>document.querySelector('.site-discover')?.removeAttribute('open');
   const current=()=>{const id=location.hash.slice(1);return pages.has(id)?id:'home';};
@@ -50,6 +50,7 @@ window.addEventListener('nur-app-ready',()=>{
   }
   window.addEventListener('hashchange',restore);
   window.addEventListener('nur-app-ready',()=>{
+    document.querySelectorAll('.site-primary a').forEach(a=>pages.add(a.hash.slice(1)));
     document.body.dataset.sitePage='home';
     const city=document.querySelector('[data-template-id="city-name"]');
     const modal=document.getElementById('location-onboarding');
@@ -87,10 +88,19 @@ window.addEventListener('nur-app-ready',()=>{
     };
     summary.setAttribute('aria-expanded','false');
     summary.addEventListener('click',event=>{event.preventDefault();if(discover.open&&!closing){closeDrawer();return;}animation?.cancel();closing=false;discover.open=true;summary.setAttribute('aria-expanded','true');if(!reduced())animation=panel.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});});
+    const groups=[];
+    const addGroup=(label,ids)=>{
+      const items=overflow.filter(a=>ids.includes(a.hash.slice(1))).sort((a,b)=>ids.indexOf(a.hash.slice(1))-ids.indexOf(b.hash.slice(1)));
+      const heading=document.createElement('h3');heading.textContent=label;
+      panel.append(heading,...items);groups.push({heading,items});
+    };
+    addGroup('Hızlı erişim',['home','quran','qibla','sermon']);
+    document.querySelectorAll('#extra-groups section').forEach(group=>addGroup(group.querySelector('h3').textContent,[...group.querySelectorAll('[data-menu-id]')].map(el=>el.dataset.menuId).filter(id=>!['quran','qibla','sermon'].includes(id))));
     function fitNavigation(){
       const active=document.activeElement;links.forEach(a=>a.hidden=false);
       const available=primary.clientWidth;let used=0;
       links.forEach((a,i)=>{const width=a.getBoundingClientRect().width;const fits=used+width+(used?6:0)<=available; a.hidden=!fits;if(fits)used+=width+(used?6:0);overflow[i].hidden=fits;});
+      groups.forEach(({heading,items})=>heading.hidden=items.every(a=>a.hidden));
       if(active?.hidden){summary.focus();}
       
     }

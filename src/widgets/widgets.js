@@ -15,7 +15,8 @@ async function run(){
   if(owner()!==who)return;
   await plugin.snapshot({data:{owner:who,selection:read('nurDhikrSelection'),count:read('nurDhikrCount',0),bookmark:read('nurQuranBookmark'),mushaf:read('nurMushafPositionV1')},prayers:window.NUR_PRAYER_CARD_DATA,verses:pool()});
   const action=await plugin.route();if(owner()!==who)return;
-  if(action.route==='mushaf')await window.NurMushaf.resume();
+  if(action.route==='tilavet')window.openSalatTilavet();
+  else if(action.route==='mushaf')await window.NurMushaf.resume();
   else if(action.route==='meal')await window.NurAppBridge.navigate({page:'quran',kind:'bookmark'});
   else if(action.route==='verse'&&action.verse?.surah)await window.NurAppBridge.navigate({page:'quran',kind:'quran-verse',surah:action.verse.surah,ayah:action.verse.ayah});
   else if(action.route==='dhikr'||action.route==='home')await window.NurAppBridge.navigate({page:action.route});

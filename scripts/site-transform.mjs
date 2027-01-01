@@ -5,12 +5,12 @@ export function prepareSite(html) {
     if (!html.includes(before)) throw new Error('Web uyarlama noktası bulunamadı: '+before);
     html=html.replace(before, after);
   }
-  replaceOnce("frame-src 'none'", "frame-src 'self'");
+  if(!html.includes("frame-src 'self'"))replaceOnce("frame-src 'none'", "frame-src 'self'");
   replaceOnce('const top=target==="home"?0:Math.max(0,window.scrollY+element.getBoundingClientRect().top);window.scrollTo({top,behavior});', "window.scrollTo({top:0,behavior:'instant'});");
   replaceOnce("window.scrollTo({top:Math.max(0,window.scrollY+heading.getBoundingClientRect().top),behavior:'auto'});", "window.scrollTo({top:0,behavior:'instant'});");
   // Web reading stays in the document flow; keep the original controls and handlers.
   replaceOnce("const quranActionBar=readerSurface.querySelector('.quran-action-bar');", "const quranActionBar=readerSurface.querySelector('.quran-action-bar');readerSurface.prepend(quranActionBar);");
-  replaceOnce('previousScroll=reader.scrollTop,source=quranSource()', 'previousScroll=window.scrollY,source=quranSource()');
+  replaceOnce('previousScroll=reader.scrollTop,source=', 'previousScroll=window.scrollY,source=');
   replaceOnce('reader.scrollTop=preserveScroll?previousScroll:0;', `requestAnimationFrame(()=>window.scrollTo({top:preserveScroll?previousScroll:0,behavior:'instant'}));`);
   replaceOnce('initializeStoryViewer();', `initializeStoryViewer();
       const mapMonths=new Map(),mapQueue=[];let mapActive=0;
@@ -21,9 +21,9 @@ export function prepareSite(html) {
         if(!mapMonths.has(key)){const promise=new Promise((resolve,reject)=>{mapQueue.push(async()=>{try{const days=await fetchPrayerMonthData(mapLocation(province,district),today.getFullYear(),today.getMonth()+1);resolve(days.filter(day=>validPrayerSchedule(day.schedule)));}catch(e){mapMonths.delete(key);reject(e);}});mapRun();});mapMonths.set(key,promise);}return mapMonths.get(key);}
       window.NurSitePrayerMap={current:parseSavedLocation,today:mapDate,month:mapMonth,
         async select(province,district){const request=++prayerRequestId,days=await mapMonth(province,district);if(request!==prayerRequestId)return false;const day=days.find(d=>d.date===mapDate());if(!day)throw new Error('Bugünün vakitleri alınamadı; mevcut konum korundu.');const timings=Object.fromEntries(day.schedule.map(p=>[p.key,p.time]));const date=mapDate().split('-').reverse().join('-');applyPrayerResponse({data:{timings,date:{gregorian:{date}}}},mapLocation(province,district));return true;}};`);
-  replaceOnce('function showPage(page,key=page) {', 'function showPage(page,key=page) {\n        if(page==="settings"){page="home";key="home";}');
+  replaceOnce('function showPage(page,key=page,{deferSurahs=false}={}) {', 'function showPage(page,key=page,{deferSurahs=false}={}) {\n        if(page==="settings"){page="home";key="home";}');
   replaceOnce('if(!initialLocation){onboarding.hidden=false;document.body.style.overflow="hidden";}', 'if(!initialLocation){onboarding.hidden=true;}');
-  replaceOnce('if(leavingHome)floatNextPrayerCard();currentPage=target;', 'if(leavingHome)floatNextPrayerCard();currentPage=target;window.dispatchEvent(new CustomEvent("nur-site-page",{detail:target}));');
+  replaceOnce('if(leavingHome)floatNextPrayerCard();currentPage=target;', 'currentPage=target;window.dispatchEvent(new CustomEvent("nur-site-page",{detail:target}));');
   // Exclude hidden settings from the assistant's searchable page catalog.
   replaceOnce('function renderQuranAyah(){','function renderQuranAyah(){\n      window.nurSiteAyahRefresh?.();window.nurSiteNextSurahRefresh?.();');
   replaceOnce('initializeStoryViewer();', `initializeStoryViewer();
@@ -44,7 +44,26 @@ export function prepareSite(html) {
   html=html.replace('Ana Sayfa, Ekstra, Ayarlar ve Düzenle sabittir.','Ana Sayfa, Ekstra ve Düzenle sabittir.');
   html=html.replace('Bu seçim yalnızca ilk açılışta sorulur. Daha sonra Ayarlar bölümünden manuel olarak değiştirebilirsiniz.','Konumunuzu seçin. Daha sonra ana ekrandaki konum adına dokunarak değiştirebilirsiniz.');
   html=html.replaceAll('Konum hazırlanıyor…','Konum seçilmedi').replaceAll('İlk konum seçiminizi yapın.','Namaz vakitleri için dilerseniz konum seçebilirsiniz.').replaceAll('Konum bekleniyor','Konumla birlikte hava durumu gösterilir');
-  const sections=[['home','Ana Sayfa'],['quran','Kur’an'],['prophets','Peygamberler Tarihi'],['ilmihal','İlmihal'],['education','Eğitim'],['religious-agenda','Dini Gündem'],['qibla','Kıble'],['sermon','Cuma Hutbesi'],['dhikr','Zikirmatik'],['hijri','Hicri Takvim'],['religious-days','Dini Günler'],['siyer','Siyer'],['duas','Dualar'],['hadiths','Hadisler'],['islam-history','İslam Tarihi'],['mufassirs','İslam Müfessirleri'],['tasbihat','Tesbihat'],['esma','Esmâ-i Hüsnâ']];
+  replaceOnce("if(!document.getElementById('nur-site-style'))installPrayerPull(home);","installPrayerPull(home);");
+  // Avoid ten concurrent archive requests. Reuse complete texts and fetch older entries on demand.
+  replaceOnce('remote=await Promise.all(remote.slice(0,10).map(completeRemoteSermon));',`
+    remote=normalizeSermons(remote).slice(0,10).map(item=>{
+      const prior=sermonArchive.find(old=>old.date===item.date&&old.link===item.link&&old.title===item.title);
+      return prior?.text?.length>900&&!(item.text?.length>900)?{...item,text:prior.text}:item;
+    });
+    if(remote.length)remote[0]=await completeRemoteSermon(remote[0]);`);
+  replaceOnce('function openSermonReader(item){',`
+    let activeSermon=null;
+    function openSermonReader(item){
+      activeSermon=item;
+      if(item.link&&!(item.text?.length>900)){
+        completeRemoteSermon(item).then(full=>{
+          if(!(full.text?.length>900))return;
+          item.text=full.text;
+          if(activeSermon===item)document.getElementById('sermon-full-text').innerHTML=sermonTextHtml(full.text);
+        });
+      }`);
+  const sections=[['home','Ana Sayfa'],['quran','Kur’an'],['prophets','Peygamberler Tarihi'],['ilmihal','İlmihal'],['education','Eğitim'],['religious-agenda','Dini Gündem'],['qibla','Kıble'],['sermon','Cuma Hutbesi'],['dhikr','Zikirmatik'],['hijri','Hicri Takvim'],['religious-days','Dini Günler'],['siyer','Siyer'],['duas','Dualar'],['hadiths','Hadisler'],['islam-history','İslam Tarihi'],['mufassirs','İslam Müfessirleri'],['tasbihat','Tesbihat'],['esma','Esmâ-i Hüsnâ'],['ramadan','Ramazan'],['fasting','Oruç Takibi'],['history-today','İslam Tarihinde Bugün']];
   html=html.replace(/(<body\b[^>]*>)/i,`$1<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="#home" aria-label="Salât Ana Sayfa">Salât<span>UyGar Medya</span></a><nav class="site-primary" aria-label="Ana gezinme">${sections.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav><details class="site-discover"><summary aria-label="Diğer bölümler"><span>Diğer</span><span class="site-chevron" aria-hidden="true">⌄</span></summary><nav aria-label="Tüm bölümler">${sections.map(([id,name])=>`<a href="#${id}">${name}</a>`).join('')}</nav></details></div></header>`);
   html=html.replace('</body>','<footer class="site-footer"><a href="#home">Salât</a><p>UyGar Medya · Namaz, Kur’an ve İbadet Rehberi</p><a href="#prophets">Peygamberler Tarihi</a> · <a href="#ilmihal">İlmihal</a></footer></body>');
   return html.replace('</head>', `<meta name="description" content="Salât · UyGar Medya. Namaz vakitleri, Kur’an ve meal, Peygamberler Tarihi, İlmihal ve kaynaklı dinî içerikler.">
@@ -52,3 +71,5 @@ export function prepareSite(html) {
 <link rel="stylesheet" href="assets/site-layout.css">
 <script src="assets/site-runtime.js"></script></head>`);
 }
+
+

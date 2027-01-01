@@ -1,8 +1,9 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 (async()=>{
+ const webRoot=path.resolve(process.argv[2]||'www');
  const server=require('node:http').createServer((q,r)=>{
-  const f=path.resolve('www','.'+(q.url==='/'?'/index.html':q.url.split('?')[0]));
-  if(!f.startsWith(path.resolve('www')+path.sep)||!fs.existsSync(f)){r.statusCode=404;return r.end()}
+  const f=path.resolve(webRoot,'.'+(q.url==='/'?'/index.html':q.url.split('?')[0]));
+  if(!f.startsWith(webRoot+path.sep)||!fs.existsSync(f)){r.statusCode=404;return r.end()}
   r.setHeader('Content-Type',f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css':f.endsWith('.mp3')?'audio/mpeg':'text/javascript');
   fs.createReadStream(f).pipe(r);
  });
@@ -50,6 +51,22 @@ await page.click('#adhan-times-tab');
 assert.equal((await sounds())[0],defaults[0]);
 assert.equal(await page.locator('#adhan-sounds details[open]').count(),0);
 await page.selectOption('#adhan-notification-time','15');
+await page.click('#adhan-sounds-tab');
+const baseline=await page.evaluate(()=>{
+ window.nativeCalls=[];
+ NurNativeNotifications.isNative=()=>true;
+ NurNativeNotifications.previewSystemSound=async(play,file)=>nativeCalls.push(play?file:'stop');
+ return plays;
+});
+for(const [category,id] of [['before','ezan_oncesi_1'],['prayer','ezan_vakti_1']]){
+ await page.click('[data-sound-category='+category+'] summary');
+ await page.click('[data-sound-id='+id+']');
+ assert.equal(await page.evaluate(()=>nativeCalls.at(-1)),'nur_'+id+'.mp3');
+}
+await page.click('#adhan-times-tab');
+assert.equal(await page.evaluate(()=>nativeCalls.at(-1)),'stop');
+assert.equal(await page.evaluate(()=>plays),baseline);
+console.log('PASS native prayer previews bypass media and stop on tab change');
 await page.reload();await page.waitForFunction(()=>window.NurNotificationSounds);
 assert.equal((await sounds())[2],'ezan_vakti_2');assert.equal(await page.inputValue('#adhan-notification-time'),'15');
 console.log('PASS 9 previews, defaults, Apply and persistence');

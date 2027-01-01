@@ -6,10 +6,10 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  await page.route('https://api.alquran.cloud/v1/surah/*/editions/*',r=>r.fulfill({json:{data:['quran-simple','tr.diyanet'].map(identifier=>({edition:{identifier},ayahs:[1,2].map(n=>({number:n,numberInSurah:n,text:'Test '+n}))}))}}));
  await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.NurAppBridge&&window.NurMushaf);
  await page.evaluate(()=>{document.getElementById('location-onboarding').hidden=true;document.body.style.overflow='';document.getElementById('nur-greeting').hidden=true;document.getElementById('nur-native-splash')?.remove();window.NurAppBridge.navigate({page:'quran'});});
- await page.locator('#quran-first-meal-select').selectOption('tr.diyanet');await page.locator('#quran-first-meal-continue').click();await page.locator('#quran-offline-offer [data-later]').click();await page.locator('#quran-surah-list button').first().click();
- assert(await page.locator('#quran-start-reading').isVisible());assert(await page.locator('#quran-start-mushaf').isVisible());
+ await page.locator('#quran-first-meal-select').selectOption('tr.diyanet');await page.locator('#quran-first-meal-continue').click();await page.locator('#quran-offline-offer [data-later]').click();
+ assert(await page.locator('#quran-start-reading').isVisible());assert(await page.locator('#quran-choose-mushaf').isVisible());
  fs.mkdirSync('docs/mushaf-preview',{recursive:true});await page.screenshot({path:'docs/mushaf-preview/choices.png'});
- await page.locator('#quran-start-mushaf').click();
+ await page.click('#quran-choose-mushaf');await page.locator('#quran-surah-list button').first().click();await page.click('#quran-open-selected');
  const rendered=async n=>{await page.waitForFunction(n=>document.querySelector('#mushaf-sheet canvas')?.getAttribute('aria-label')===('Diyanet mushafı — '+(n===0?'Fâtiha':`Sayfa ${n} / 604`))&&!document.getElementById('mushaf-sheet').hidden,n,{timeout:60000});};
  await rendered(0);
  assert.equal(await page.locator('#mushaf-surah option').count(),115);
@@ -42,10 +42,11 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  await page.locator('#mushaf-surah').selectOption('7');await rendered(150);await page.locator('#mushaf-surah').evaluate(e=>e.blur());await page.screenshot({path:'docs/mushaf-preview/design4-araf.png'});
  await page.locator('#mushaf-juz').selectOption('30');await rendered(581);
  await page.locator('#mushaf-page').selectOption('604');await rendered(604);assert(await page.locator('#mushaf-next').isDisabled());await page.screenshot({path:'docs/mushaf-preview/last-page.png'});
+ await page.locator('#mushaf-resume').click();
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nurMushafPositionV1')).page),604);
- await page.locator('#mushaf-back').click();assert(await page.locator('#quran-intro-view').isVisible());await page.locator('#quran-start-mushaf').click();await rendered(0);await page.locator('#mushaf-resume').click();await rendered(604);
- await page.locator('#mushaf-back').click();await page.locator('#quran-start-reading').click();await page.locator('#quran-reader-view').waitFor({state:'visible'});await page.locator('#quran-reader-back').click();
- for(const width of [320,530]){await page.setViewportSize({width,height:800});await page.locator('#quran-start-mushaf').click();await rendered(0);assert(await page.locator('#nur-mushaf').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.screenshot({path:'docs/mushaf-preview/reader-'+width+'.png'});await page.locator('#mushaf-back').click();}
+ await page.locator('#mushaf-back').click();assert(await page.locator('#quran-intro-view').isVisible());await page.locator('#quran-open-selected').click();await rendered(0);await page.locator('#mushaf-back').click();await page.click('#quran-intro-back');await page.locator('#mushaf-bookmark-ribbon').click();await rendered(604);
+ await page.locator('#mushaf-back').click();await page.click('#quran-modes-back');await page.click('#quran-start-reading');await page.locator('#quran-surah-list button').first().click();await page.click('#quran-open-selected');await page.locator('#quran-reader-view').waitFor({state:'visible'});await page.locator('#quran-reader-back').click();
+ await page.click('#quran-intro-back');await page.click('#quran-modes-back');await page.click('#quran-choose-mushaf');await page.locator('#quran-surah-list button').first().click();for(const width of [320,530]){await page.setViewportSize({width,height:800});await page.locator('#quran-open-selected').click();await rendered(0);assert(await page.locator('#nur-mushaf').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await page.screenshot({path:'docs/mushaf-preview/reader-'+width+'.png'});await page.locator('#mushaf-back').click();}
  await page.evaluate(()=>{window.NurMushaf.open(1);window.NurMushaf.close();window.NurMushaf.open(3);});await rendered(49);await page.waitForTimeout(700);assert.equal(await page.locator('#mushaf-state').textContent(),'');assert(await page.locator('#mushaf-sheet canvas').isVisible());await page.locator('#mushaf-back').click();
  assert.deepEqual(errors,[]);console.log('PASS: anchored pinch/pan/minimum zoom/no accidental page turn, real offline PDF pages, 0/1/49/581/604, zoom, resume, bounds, meal reader return, 320/390/530 layouts. Not an Android device test.');
  }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});

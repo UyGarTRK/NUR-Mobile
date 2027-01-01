@@ -3,6 +3,815 @@
  'use strict';
  const storageKey='salat.ui.language.v1';
  const en=Object.freeze({
+
+  "ÂDEM’DEN MUHAMMED’E": "FROM ADAM TO MUHAMMAD",
+  "Bir Davet, Nice Hayat": "One message, many lives",
+  "Peygamber adı ara": "Search by prophet’s name",
+  "Okuma sırası": "Reading order",
+  "Bu adla eşleşen peygamber bulunamadı. Farklı bir yazılış deneyin.": "No matching name. Try another spelling.",
+  "Liste bir okuma sırasıdır; kesin bir tarih çizelgesi değildir. Bazı peygamberler aynı dönemde yaşamıştır; bazılarının dönemi bilinmez.": "This reading order is approximate. Some prophets lived at the same time. For others, dates remain unknown.",
+  "Kur’an’daki anlatımlar özetlenmiştir; doğrudan meal alıntısı değildir. Diğer kaynaklar ayrı başlıkta sunulur. Kur’an dışında aktarılmış olması, bir rivayetin tek başına zayıf olduğu anlamına gelmez.": "These summaries retell the Qur’anic accounts. Reports from other sources appear separately, each with its own evidence.",
+  "Yaşadığı dönem": "Historical setting",
+  "Hayatı": "Life",
+  "Dönem ve hayat bilgisi · TDV": "Biography and dates · TDV (Turkish)",
+  "Kur’an’da anlatılanlar": "In the Qur’an",
+  "Âyetlerin özetidir, doğrudan meal değildir.": "A brief retelling. Open a verse to read your chosen translation.",
+  "İlgili âyetleri Kur’an bölümünde aç": "Open related verses in the Qur’an reader",
+  "Kur’an kıssaları": "Qur’anic accounts",
+  "Diğer kaynaklar ve rivayetler": "Other sources and traditions",
+  "Hadisler ve diğer rivayetler": "Hadith and later reports",
+  "Âyet bağlantıları uygulamanın Kur’an bölümünü açar. Âyet aralıklarında ilk âyet açılır; kaydırarak devam edebilirsiniz. Özetler çevrimdışı okunabilir; âyetleri yüklemek ve dış kaynakları açmak için internet gerekir.": "Tap a reference to open the first verse and swipe to continue. Summaries are available offline. External sources and translations you haven’t downloaded require internet access.",
+  "Siyer bölümünü aç": "Explore the Prophet’s life",
+  "HAYÂT-I NEBEVÎ": "SEERAH",
+  "Siyer içerik türü": "Biography sections",
+  "Siyer okuma sayfası": "Biography reader",
+  "Aramanızla eşleşen içerik bulunamadı.": "No results. Try another search.",
+  "KAYNAKLI SİYER, ŞEMÂİL VE KUR’AN": "SEERAH, CHARACTER AND THE QUR’AN",
+  "Onun Hayatını ve Örnekliğini Tanıyın": "Explore the Prophet’s life and example",
+  "Hz. Muhammed’in (s.a.v.) hayatını kronolojik dosyalarla, günlük yaşayışını güvenilir rivayetlerle ve Kur’an’da bildirilen özelliklerini ayet başlıklarıyla okuyun.": "Follow Muhammad’s life in order, explore accounts of his daily habits and discover how the Qur’an describes his mission.",
+ "KAYNAKLI İBADET REHBERİ":"WORSHIP GUIDE WITH SOURCES","İbadet Rehberi":"Worship guide","İbadet başlıkları":"Acts of worship","Konu ara":"Search topics","Aramanıza uygun konu bulunamadı.":"No topics match your search.","Mezheplere Göre Görüşler":"Views of the schools of Islamic law",
+ "Mezhebe özgü hükümler ilgili görüşün adıyla belirtilir. Karşılaştırmalar başlıca farklılıkları içerir; her mezhebin bütün ayrıntılarını kapsamaz.":"Each ruling specific to a school of Islamic law names that school. The comparisons highlight the main differences and leave out some finer details.",
+
+  "DUA REHBERİ": "SUPPLICATION GUIDE",
+  "Dua veya konu ara…": "Search by prayer or topic…",
+  "Dualarda ara": "Search supplications",
+  "Dua kategorileri": "Supplication categories",
+  "Dua konu fihristi": "Supplication topics",
+  "Tümünü göster": "Show all",
+  "Daha fazla dua göster": "Show more",
+  "Aramanızla eşleşen bir dua bulunamadı.": "No supplications match your search.",
+  "DUA OKUMA": "SUPPLICATION",
+  "ARAPÇA METİN": "ARABIC",
+  "TÜRKÇE OKUNUŞ": "TRANSLITERATION",
+  "ANLAMI": "MEANING",
+  "NAMAZ TESBİHATI": "DHIKR AFTER PRAYER",
+  "Kaynaklı Tesbihat Rehberi": "A guide to dhikr",
+  "Namaz sonrası ve günlük zikirleri Arapça metni, okunuşu, anlamı, vakti ve kaynak bilgisiyle okuyun; dilediğinizi tek dokunuşla Zikirmatik'e aktarın.": "Explore daily dhikr and learn what to say after prayer. Each entry includes the Arabic, pronunciation, meaning and source. Tap to start counting.",
+  "kaynaklı zikir": "entries with references",
+  "Zikirmatik bağlantılı": "Works with the dhikr counter",
+  "Tesbih, anlam veya kaynak ara…": "Search dhikr, meanings or sources…",
+  "Tesbihat kategorileri": "Dhikr categories",
+  "Aramanızla eşleşen tesbihat bulunamadı.": "No dhikr entries match your search.",
+  "Tesbihat okuma ekranı": "Dhikr details",
+  "OKUNUŞU": "TRANSLITERATION",
+  "NE ZAMAN / KAÇ KEZ?": "WHEN AND HOW OFTEN",
+  "Zikirmatiğe aktar": "Open in dhikr counter",
+  "Zikirmatik’e aktar": "Open in dhikr counter",
+  "Aktarıldığında hedef tekrar sayısı Zikirmatik ekranına taşınır; sayaç sıfırdan başlar.": "The counter will start at zero with this target.",
+  "MÂRİFET VE ZİKİR": "KNOWLEDGE AND REMEMBRANCE",
+  "GÜZEL İSİMLER": "THE BEAUTIFUL NAMES",
+  "Allah’ı İsimleriyle Tanımak": "Knowing Allah through His names",
+  "Bölüm hakkında": "About this section",
+  "Esmâ-i Hüsnâ; Allah’a nisbet edilen, O’nun yüceliğini ve kemalini ifade eden güzel isimleri anlatır. Bu bölüm isimleri yalnızca sıralamak yerine anlamları, Kur’an’daki bağlamları ve insanın hayatına bakan yönleriyle ele alacak şekilde hazırlanmıştır.": "The Beautiful Names of Allah express His majesty and perfection. Explore their meanings and reflect on how they shape your daily life.",
+  "İsim veya anlam ara…": "Search by name or meaning…",
+  "Esmâ-i Hüsnâ içinde ara": "Search the Names of Allah",
+  "Aramanızla eşleşen bir isim bulunamadı.": "No names match your search.",
+  "Bu ekranda İslâm dünyasında yaygınlaşan Tirmizî tertibi esas alınmıştır. Doksan dokuz sayısı Allah’ın isimlerinin yalnızca bunlardan ibaret olduğu anlamına gelmez.": "The names follow the familiar order associated with al-Tirmidhi. Allah’s names are not limited to these 99.",
+  "Esmâ-i Hüsnâ okuma ekranı": "Name details",
+  "İsimler listesine dön": "Back to names",
+  "ESMÂ-İ HÜSNÂ": "NAMES OF ALLAH",
+  "Kısa anlam, ismin bütün teolojik kapsamını tüketmez. Ayrıntılı açıklamalar ilerleyen aşamada Kur’an ayetleri ve güvenilir kaynaklarla genişletilecektir.": "Each name has a depth of meaning that a short English explanation can only begin to convey.",
+  "Diğer isimler için sağa veya sola kaydırın": "Swipe left or right to explore other names",
+ "BİSMİLLAHİRRAHMANİRRAHİM":"BISMILLAH AR-RAHMAN AR-RAHIM","YENİ HİKÂYE":"NEW STORY","Hikâye ilerlemesi":"Story progress","Hikâye görüntüleyici":"Story viewer","Hikâye işlemleri":"Story actions","Hikâye beğenisini kaldır":"Unlike story","Zikirmatik geçmiş dönemi":"Dhikr history period","Biyografi · Eserler":"Life and works",
+ "Paylaşım görseli hazırlanamadı. Hikâyeyi yeniden açıp deneyebilirsiniz.":"Couldn’t prepare the image for sharing. Reopen the story to try again.",
+ "Paylaşım tamamlanamadı. Tekrar deneyin.":"Couldn’t share the story. Try again.",
+ "Metin ve arka plan birlikte kaydedildi. Görseli dilediğiniz uygulamada paylaşabilirsiniz.":"Story saved as an image. You can share it in any app.",
+  "AYLIK İMSAKİYE": "MONTHLY PRAYER TIMES",
+  "GÜNLÜK NAMAZ VAKİTLERİ": "DAILY PRAYER TIMES",
+  "Aylık imsakiyeye dönmek için ekrana dokunun": "Tap to return to the monthly timetable",
+  "Ramazan orucu, şartlarını taşıyan Müslümanlar için farzdır. Oruç niyetle, fecr-i sâdıktan yani imsak vaktinden güneşin batışına kadar yeme, içme ve cinsel ilişkiden uzak durularak tutulur. Sahurun bitişi güneşin doğuşu değildir.": "Fasting during Ramadan is obligatory for Muslims who meet the conditions. With the intention to fast, one abstains from food, drink and sexual intercourse from true dawn until sunset. Suhoor ends at dawn, before sunrise.",
+  "Hastalık ve yolculuk gibi mazeretler ile sürekli güç yetirememe aynı hükümde değildir. Geçici mazeretlerde kaza, sürekli yetersizlikte ise fidye hükümleri gündeme gelir. Kaza, fidye ve kefâret birbirinin yerine gelişigüzel kullanılabilecek seçenekler değildir.": "Temporary reasons such as illness or travel differ from a lasting inability to fast. A missed fast may need to be made up, while permanent inability may call for fidyah. Making up a fast, fidyah and expiation each have distinct conditions.",
+  "Niyetin özü kalben oruç tutmaya karar vermektir; sadece dil ile söylemek şart değildir. Oruç için sahura kalkmak da niyet sayılır.": "Intention means deciding in your heart to fast. It need not be spoken aloud. Getting up for suhoor in order to fast also counts as intention.",
+  "Hanefîlerde kaza, kefâret ve günü belirlenmemiş adak oruçlarına imsak öncesinde niyet edilir. Ramazan, belirli gün adağı ve nafilelerde ise oruca aykırı bir iş yapılmaması gibi şartlarla gündüzden niyet imkânı bulunur. En güvenli ortak uygulama, her günün orucuna imsak öncesinde niyet etmektir.": "In the Hanafi school, make-up fasts, expiatory fasts and vows without a fixed date require intention before dawn. For Ramadan, fixed-date vows and voluntary fasts, intention during the day is possible under certain conditions, including that nothing has invalidated the fast. The safest shared practice is to intend each fast before dawn.",
+  "Ramazanda tutulamayan oruçlar uygun günlerde kaza edilir; art arda tutulmaları şart değildir. Ramazan Bayramı’nın ilk günü ve Kurban Bayramı’nın dört gününde oruç tutulmaz.": "Missed Ramadan fasts can be made up on suitable days. They need not be consecutive. Fasting is prohibited on the first day of Eid al-Fitr and all four days of Eid al-Adha.",
+  "Kaza borcunu imkân bulunca tamamlamak gerekir. Mazeretin sürmesi ile mazeretsiz geciktirmek aynı değildir.": "Make up missed fasts when able. A continuing valid reason differs from an unjustified delay.",
+  "İleri yaş veya iyileşme ümidi bulunmayan hastalık sebebiyle oruç tutamayan ve sonradan kaza etmesi de mümkün olmayan kişi için fidye söz konusu olur. Gücü yeten kişinin oruç yerine ödeme yapması şeklinde bir seçenek değildir.": "Fidyah applies when old age or an illness with no prospect of recovery prevents both fasting and making up the fast later. It is not an alternative payment for someone able to fast.",
+  "Her gün için bir fidye verilir. Tutar, fitre ölçüsüyle değerlendirilir; yıllara göre değiştiği için burada sabit para miktarı belirtilmez. Geçici hastalıkta esas olan iyileşince kazadır.": "One fidyah is due for each day. The amount follows the rate of Zakat al-Fitr, which varies by year. For temporary illness, the usual course is to make up the fast after recovery.",
+  "Muharrem": "Muharram",
+  "Safer": "Safar",
+  "Rebîülevvel": "Rabi al-Awwal",
+  "Rebîülâhir": "Rabi al-Thani",
+  "Cemâziyel-evvel": "Jumada al-Awwal",
+  "Cemâziyelâhir": "Jumada al-Thani",
+  "Receb": "Rajab",
+  "Şaban": "Sha’ban",
+  "Şevval": "Shawwal",
+  "Zilkade": "Dhul-Qadah",
+  "Zilhicce": "Dhul-Hijjah",
+  "HİCRİ VE MİLADİ TAKVİM": "HIJRI AND GREGORIAN CALENDAR",
+  "SEÇİLEN HİCRİ TARİH": "SELECTED HIJRI DATE",
+  "Aşağıdaki takvimden bir gün seçebilirsiniz.": "Select a day in the calendar below.",
+  "Hicri yıl": "Hijri year",
+  "Hicri ay": "Hijri month",
+  "Miladi tarihe göre seç": "Select a Gregorian date",
+  "Tarihe Git": "Go to date",
+  "Bu Hicri Aydaki Dini Günler": "Holy days this Hijri month",
+  "Yaklaşan Dini Günler · 2026–": "Upcoming holy days · 2026–",
+  "Yaklaşan Resmî Günler · 2026–2028": "Upcoming public holidays · 2026–2028",
+  "HİCRİ VE MİLADİ TAKİP": "HIJRI AND GREGORIAN DATES",
+  "Resmî Günler": "Public holidays",
+  "Yaklaşan Dini Günler": "Upcoming holy days",
+  "Yaklaşan Resmî Günler": "Upcoming public holidays",
+  "Ulusal bayramlar ve genel tatiller yaklaşan tarihten başlayarak sıralanır. Başlığa dokunarak günün anlam ve önemini okuyabilirsiniz.": "National and public holidays are listed in date order. Tap a title to learn about the occasion.",
+  "Bugünden sonraki iki yıl öncelikli gösterilir. Geçmiş günler Hicri Takvim üzerinde işaretli kalır.": "The next two years are shown first. Past events remain marked on the Hijri calendar.",
+  "Hicri takvim": "Hijri calendar",
+  "Hicri yıl seçin": "Choose a Hijri year",
+  "Hicri ay seçin": "Choose a Hijri month",
+  "Miladi tarih seçin": "Choose a Gregorian date",
+  "Hicri ay günleri": "Days of the Hijri month",
+  "Önemli günler takvimi": "Calendar of special dates",
+  "Gün türü seçimi": "Select occasion type",
+  "Ayın günleri": "Days of the month",
+  "Tarihe git": "Go to date",
+  "Ramazan günleri": "Days of Ramadan",
+  "Ramazan okumaları": "Ramadan readings",
+  "Ay takvimi": "Lunar calendar",
+  "Bu Aydaki Özel Günler": "Special dates this month",
+  "Takvimden başka bir gün seçebilirsiniz.": "Select another day in the calendar.",
+  "Dini": "Religious",
+  "Resmî": "Public",
+  "GÜNLÜK TAKİP": "DAILY TRACKING",
+  "● Tutuldu · ◇ Planlandı · − Tutulmadı": "● Fasted · ◇ Planned · − Did not fast",
+  "Tuttum": "Fasted",
+  "Tutmadım": "Did not fast",
+  "Tutuldu": "Fasted",
+  "Tutulmadı": "Did not fast",
+  "Planlandı": "Planned",
+  "Planladım": "Planned",
+  "Planla": "Plan",
+  "Oruç türü, not ve düzenleme": "Fast type, notes and editing",
+  "Oruç türü": "Type of fast",
+  "Kaza": "Make-up",
+  "Nafile": "Voluntary",
+  "Adak": "Vowed",
+  "Durum": "Status",
+  "Not (isteğe bağlı)": "Note (optional)",
+  "Kaydı sil": "Delete entry",
+  "Kayıtlarım": "My entries",
+  "Bulut eşitlemesi açıksa kayıtlarınız diğer cihazlarınıza da aktarılır.": "Cloud sync shares your entries across your devices when enabled.",
+  "Oruç Rehberi": "Fasting guide",
+  "Oruç Kaideleri": "Rules of fasting",
+  "Niyet, vakitler, kaza ve fidye": "Intention, times, make-up fasts and fidyah",
+  "Oruç ve Sağlık": "Fasting and health",
+  "Sahur, iftar ve dengeli beslenme": "Suhoor, iftar and balanced meals",
+  "Oruç öncesi sağlık değerlendirmesi": "Health checks before fasting",
+  "Sahurda ne yemeli?": "What should I eat for suhoor?",
+  "İftarda nasıl başlamalı?": "How should I break my fast?",
+  "İftar ile sahur arasında": "Between iftar and suhoor",
+  "Kaynaklar:": "Sources",
+  "Sağlık Bakanlığı": "Ministry of Health",
+  "Gümüşhane İl Sağlık Müdürlüğü": "Gümüşhane Provincial Health Directorate",
+  "Hastalık ve kolaylık âyetleri": "Verses on illness and concessions",
+  "Kur’an’da Oruç": "Fasting in the Qur’an",
+  "Âyetler ve Konu Fihristi": "Verses and topic index",
+  "Orucun amacı ve takvâ": "Fasting and God-consciousness",
+  "Orucun farz kılınması ve takvâ arasındaki bağ.": "How the obligation to fast relates to mindfulness of Allah.",
+  "Hastalık, yolculuk ve fidye": "Illness, travel and fidyah",
+  "Hastalık ve yolculuk hâlinde orucun başka günlerde tamamlanması.": "Making up fasts missed through illness or travel.",
+  "Ramazan, Kur’an ve kolaylık": "Ramadan, the Qur’an and ease",
+  "Kur’an’ın indirildiği ay ve ibadette kolaylık ilkesi.": "The month of revelation and the principle of ease in worship.",
+  "İmsak, iftar ve orucun sınırları": "Dawn, iftar and the limits of the fast",
+  "İmsak vaktinin başlangıcı ve orucun tamamlanacağı vakit.": "When the fast begins and ends.",
+  "Allah’ın yakınlığı ve dua": "Allah’s nearness and supplication",
+  "Ramazan âyetleri arasında duanın yeri.": "The place of supplication in the verses on Ramadan.",
+  "Oruç konusuyla birlikte ele alınan Duhân 3–6 ve Kadr 1–5 âyetlerini de Konu Fihristi’nde okuyabilirsiniz.": "See also Ad-Dukhan 3–6 and Al-Qadr 1–5 under Fasting in the topic index.",
+  "Konu Fihristi’nde Oruç": "Fasting in the topic index",
+  "ON BİR AYIN SULTANI": "THE BLESSED MONTH",
+  "RAMAZAN REHBERİ": "RAMADAN GUIDE",
+  "İftar": "Iftar",
+  "Gün": "Day",
+  "Kur’an’da Ramazan": "Ramadan in the Qur’an",
+  "Oruç, dua ve Kadir Gecesi": "Fasting, supplication and the Night of Decree",
+  "Hadislerde Ramazan": "Ramadan in the Hadith",
+  "Sahurdan bayrama Sahîh-i Buhârî’den rivayetler": "From suhoor to Eid in Sahih al-Bukhari",
+  "Konum seçilmedi": "No location selected",
+  "Vakitler henüz alınamadı": "Times not available yet",
+  "Vakitler yükleniyor…": "Loading times…",
+  "Bu günün vakitleri alınamadı.": "Could not load times for this day.",
+  "Kayıtlar okunamadı. Mevcut verilerinizin üzerine yazılmadı.": "Could not read your entries. Existing data was left unchanged.",
+  "Gelecek bir gün için yalnızca oruç planlayabilirsiniz.": "For a future date, you can only plan a fast.",
+  "Kayıt saklanamadı. Lütfen cihaz depolama alanını kontrol edin.": "Could not save your entry. Check your device storage.",
+  "Kayıt silindi.": "Entry deleted.",
+  "Oruç kaydınız kaydedildi.": "Fasting entry saved.",
+  "Henüz kayıt yok.": "No entries yet.",
+  "Henüz işaretlenmedi": "Not marked yet",
+  "Ramazan günleri henüz yayımlanmadı": "Ramadan dates have not been published yet",
+  "Oruç Günlüğü": "Fasting journal",
+  "Orucun zamanı ve yükümlülüğü": "Who must fast and when",
+  "Oruca niyet": "Intention to fast",
+  "Kaza orucu": "Making up missed fasts",
+  "Oruç fidyesi": "Fidyah for missed fasts",
+  "TDV İslâm Ansiklopedisi · Oruç": "TDV Encyclopaedia of Islam · Fasting",
+  "Diyanet · Oruca niyet": "Diyanet · Intention to fast",
+  "Diyanet · Kaza orucunun zamanı": "Diyanet · When to make up fasts",
+  "Diyanet · Fidye nedir?": "Diyanet · What is fidyah?",
+  "Diyabet, kalp veya böbrek hastalığınız varsa, düzenli ilaç kullanıyorsanız, hamileyseniz ya da emziriyorsanız oruç tutmadan önce hekiminizle görüşün. İlaç dozunu veya saatini kendi başınıza değiştirmeyin.": "If you have diabetes, heart or kidney disease, take regular medication, are pregnant or are breastfeeding, speak to your doctor before fasting. Do not change your dose or medication schedule on your own.",
+  "Sahuru atlamamaya çalışın. Örneğin yumurta veya yoğurdun yanında tam tahıllı ekmek ve taze sebze tercih edebilirsiniz. Çok tuzlu yiyecekler gün içinde susamanıza yol açabilir.": "Try not to skip suhoor. You could have eggs or yoghurt with wholegrain bread and fresh vegetables. Very salty foods may make you thirsty during the day.",
+  "Su ve hafif bir çorbayla başlayıp ana yemeğe geçmeden kısa bir ara verebilirsiniz. Yavaş yiyin, tek seferde büyük porsiyonlar yerine öğünüze küçük miktarlarla başlayın.": "You can start with water and a light soup, then pause briefly before the main course. Eat slowly and begin with small portions.",
+  "Su içmeyi geceye yayın. Lif almak için sebze, meyve, tam tahıl ve kuru baklagillere yer verin. Hekiminiz sıvı kısıtlaması önerdiyse size verilen plana uyun.": "Drink water throughout the evening. Include vegetables, fruit, whole grains and pulses for fibre. If your doctor has advised restricting fluids, follow their plan.",
+  "Orucun amacı ve kolaylık": "The purpose of fasting and concessions",
+  "Oruç emrinin takvâ ile ilişkisini ve hastalık veya yolculuk hâlinde tanınan kolaylığı okuyun.": "Read how fasting relates to mindfulness of Allah and what concessions apply during illness or travel.",
+  "Oruç ve takvâ": "Fasting and mindfulness of Allah",
+  "Sayılı günler, kaza ve fidye": "Prescribed days, make-up fasts and fidyah",
+  "Ramazan ayı, Kur’an ve kolaylık": "Ramadan, the Qur’an and ease",
+  "Dua, sahur ve iftar": "Supplication, suhoor and iftar",
+  "Dua ve Allah’a yakınlık": "Supplication and closeness to Allah",
+  "Fecrin başlangıcından geceye kadar oruç": "Fasting from dawn until nightfall",
+  "Kadr sûresinin beş âyetini sırasıyla okuyarak Kur’an’ın indirildiği gecenin anlamını takip edin.": "Read the five verses of Al-Qadr in order to explore the meaning of the night the Qur’an was revealed.",
+  "Kur’an’ın indirildiği gece": "The night of revelation",
+  "Kadir Gecesi’nin değeri": "The significance of the Night of Decree",
+  "Bin aydan hayırlı gece": "A night better than a thousand months",
+  "Meleklerin ve Ruh’un inişi": "The descent of the angels and the Spirit",
+  "Tan yerinin ağarmasına kadar esenlik": "Peace until dawn",
+  "Ramazan’a giriş ve niyet": "Beginning Ramadan and forming an intention",
+  "Hilâlin görülmesi, Ramazan’ın gelişi ve oruç tutarken gözetilen niyet.": "Sighting the crescent, welcoming Ramadan and the intention behind fasting.",
+  "Hilâl ve oruca başlama": "The crescent and the start of fasting",
+  "Ramazan geldiğinde": "When Ramadan begins",
+  "İman ve sevabını Allah’tan umarak oruç tutmak": "Fasting with faith and hope of reward from Allah",
+  "Sahur ve iftar": "Suhoor and iftar",
+  "Sahur sofrasından güneşin batışına kadar bir oruç gününün vakitleri.": "The times of a fasting day, from the pre-dawn meal to sunset.",
+  "Sahurun bereketi": "The blessing of suhoor",
+  "Sahur ile sabah namazı arasındaki süre": "The time between suhoor and Fajr",
+  "Güneşin batışı ve iftar": "Sunset and iftar",
+  "İftarı geciktirmemek": "Breaking the fast without delay",
+  "Orucun ahlâkı ve fazileti": "Conduct and virtues of fasting",
+  "Orucun kişinin sözlerine ve davranışlarına nasıl yansıdığına dair rivayetler.": "Narrations about the effect of fasting on speech and behaviour.",
+  "Oruç bir kalkandır": "Fasting is a shield",
+  "Yalandan ve kötü davranıştan uzak durmak": "Avoiding lies and misconduct",
+  "Oruçluların gireceği Reyyân kapısı": "The gate of Ar-Rayyan for those who fast",
+  "Günlük hayatta oruç": "Fasting in daily life",
+  "Unutma, yolculukta güçlük ve daha sonra tutulan kaza oruçlarıyla ilgili örnekler.": "Examples of forgetfulness, hardship on a journey and making up missed fasts.",
+  "Unutarak yemek veya içmek": "Eating or drinking forgetfully",
+  "Yolculukta güçlük çeken oruçlu": "Hardship while fasting on a journey",
+  "Hz. Âişe’nin kaza oruçları": "How Aisha made up missed fasts",
+  "Kur’an, cömertlik ve gece ibadeti": "The Qur’an, generosity and night worship",
+  "Resûlullah’ın Ramazan’da Kur’an okuyuşu, paylaşması ve geceleri değerlendirmesi.": "How the Prophet recited the Qur’an, gave generously and spent the nights of Ramadan.",
+  "Cebrâil ile Kur’an müzakeresi ve cömertlik": "Reviewing the Qur’an with Gabriel and giving generously",
+  "Ramazan gecelerini ihya etmek": "Worship on the nights of Ramadan",
+  "Ramazan’da umrenin fazileti": "The merit of Umrah in Ramadan",
+  "Son on gün ve Kadir Gecesi": "The last ten days and the Night of Decree",
+  "Ramazan’ın son günlerinde ibadete ayrılan vakit ve itikâf.": "Worship and spiritual retreat during the final days of Ramadan.",
+  "Son on gecede ailece ibadet": "Family worship during the last ten nights",
+  "Kadir Gecesi’ni aramak": "Seeking the Night of Decree",
+  "Kadir Gecesi’ni ihya etmek": "Worship on the Night of Decree",
+  "Son on günün itikâfı": "Spiritual retreat in the last ten days",
+  "Fitre ve bayram": "Zakat al-Fitr and Eid",
+  "Fıtır sadakasının kimler için verildiği ve bayram namazıyla ilişkisi.": "Who Zakat al-Fitr is paid for and how its timing relates to the Eid prayer.",
+  "Fıtır sadakası": "Zakat al-Fitr",
+  "Fitrenin verilme vakti": "When to give Zakat al-Fitr",
+  "Oruç âyetlerinin arasında dua ve Allah’a yakınlık anlatılır. Devamında orucun başlangıcı, bitişi ve itikâfın sınırları açıklanır.": "The fasting verses describe prayer and closeness to Allah, then explain when fasting begins and ends and the boundaries of spiritual retreat.",
+  "Kadr 97/": "Al-Qadr 97/",
+  "Bakara 2/": "Al-Baqarah 2/",
+  "Sahîh-i Buhârî ·": "Sahih al-Bukhari ·",
+  "Miraç Kandili": "Night of Ascension",
+  "Berat Kandili": "Mid-Sha’ban",
+  "Ramazan Başlangıcı": "Start of Ramadan",
+  "Kadir Gecesi": "Night of Decree",
+  "Ramazan Bayramı Arefesi": "Eve of Eid al-Fitr",
+  "Ramazan Bayramı": "Eid al-Fitr",
+  "Kurban Bayramı Arefesi": "Day of Arafah",
+  "Kurban Bayramı": "Eid al-Adha",
+  "Hicri Yılbaşı": "Hijri New Year",
+  "Aşure Günü": "Day of Ashura",
+  "Mevlid Kandili": "Mawlid",
+  "Üç Ayların Başlangıcı ve Regaib Kandili": "Start of the three months and Laylat al-Raghaib",
+  "Üç Ayların Başlangıcı": "Start of the three months",
+  "Regaib Kandili": "Laylat al-Raghaib",
+  "Yılbaşı": "New Year’s Day",
+  "Ulusal Egemenlik ve Çocuk Bayramı": "National Sovereignty and Children’s Day",
+  "Emek ve Dayanışma Günü": "Labour and Solidarity Day",
+  "Atatürk'ü Anma, Gençlik ve Spor Bayramı": "Commemoration of Atatürk, Youth and Sports Day",
+  "Demokrasi ve Millî Birlik Günü": "Democracy and National Unity Day",
+  "Zafer Bayramı": "Victory Day",
+  "Cumhuriyet Bayramı": "Republic Day",
+  "Bakara 183 · Âyeti oku →": "Al-Baqarah 183 · Read verse →",
+  "Bakara 184 · Âyeti oku →": "Al-Baqarah 184 · Read verse →",
+  "Bakara 185 · Âyeti oku →": "Al-Baqarah 185 · Read verse →",
+  "Bakara 186 · Âyeti oku →": "Al-Baqarah 186 · Read verse →",
+  "Bakara 187 · Âyeti oku →": "Al-Baqarah 187 · Read verse →",
+  "Pzt": "Mon",
+  "Pzt.": "Mon",
+  "Sal": "Tue",
+  "Sal.": "Tue",
+  "Çar": "Wed",
+  "Çar.": "Wed",
+  "Per": "Thu",
+  "Per.": "Thu",
+  "Cum": "Fri",
+  "Cum.": "Fri",
+  "Cmt": "Sat",
+  "Cts.": "Sat",
+  "Paz": "Sun",
+  "Paz.": "Sun",
+  "Kıssalar ve Öğütler": "Stories and lessons",
+  "Kur'an ve Vahiy": "Qur’an and revelation",
+  "Sakınılanlar": "Actions to avoid",
+  "Diyanet — Âl-i İmrân 7": "Diyanet — Ali Imran 7",
+  "Diyanet — Kadir 4–5": "Diyanet — Al-Qadr 4–5",
+  "Diyanet — Hucurât 6": "Diyanet — Al-Hujurat 6",
+  "Diyanet — İsrâ 36": "Diyanet — Al-Isra 36",
+  "Diyanet — Nûr 27–29": "Diyanet — An-Nur 27–29",
+  "Diyanet — Nûr 58–59": "Diyanet — An-Nur 58–59",
+  "Diyanet — Hucurât 13": "Diyanet — Al-Hujurat 13",
+  "Diyanet — Nisâ 58": "Diyanet — An-Nisa 58",
+  "Diyanet — Bakara 282": "Diyanet — Al-Baqarah 282",
+  "Diyanet — Tevbe sûresi açıklaması": "Diyanet — Introduction to At-Tawbah",
+  "TDV — Ashâbü’r-Res": "TDV — People of Rass",
+  "TDV — Tübba‘": "TDV — Tubba",
+  "TDV — Zıhâr": "TDV — Zihar",
+  "TDV — Liân": "TDV — Lian",
+  "Telefonun standart sesi": "Default phone sound",
+  "TERCİHLERİNİZ": "YOUR PREFERENCES",
+  "Önizlemedeki saatler örnektir. Telefonda konumunuzun güncel vakitleri gösterilir. Üç renkli temada da tüm vakitler dar görünümde yer alır. Kartı kapatmak için yukarıdaki anahtarı kullanın. Görünüm Android sürümüne göre değişebilir.": "The preview uses sample times. Your phone shows local prayer times. All three colour themes show all times in compact view. Use the switch above to disable the card. Appearance varies by Android version.",
+  "Tasarım seçiminiz bu cihazda kaydedilir; bildirim paneli Android uygulamasında kullanılabilir.": "Your choice is saved on this device. The notification panel is available in the Android app.",
+  "Dakik alarm izni açıkken vakitler Android alarmı olarak kurulur; telefonun alarm göstergesinde görünebilir. Zorla durdurma bildirimleri durdurur. Uzun süre açılmayan uygulamada hazır vakit planının bitiş tarihini kontrol edin.": "With exact alarm permission, prayer times may appear as Android alarms. Force-stopping the app stops alerts. If you rarely open the app, check when the schedule ends.",
+  "Ana Ekran Widget’ları": "Home screen widgets",
+  "Eklemek istediğiniz widget’a dokunun.": "Tap a widget to add it.",
+  "Ana ekrana uzun basın → Widget’lar → Salât. Görünüm telefonunuzun ana ekran düzenine göre boyutlanır.": "Touch and hold the home screen → Widgets → Salât. Widgets adjust to your home screen layout.",
+  "Sessiz günlük kart · Ezan bildirimlerini değiştirmez": "Silent daily card · Does not affect adhan notifications",
+  "Sade liste": "Simple list",
+  "Günün vakitleri iki satırda": "Today's times in two rows",
+  "Vakit tablosu": "Prayer timetable",
+  "Altı vakit ayrı kutucuklarda": "Six times in separate boxes",
+  "Sıradaki vakit": "Next prayer",
+  "Kalan süre ön planda": "Highlights the countdown",
+  "Seçili bildirim tasarımının önizlemesi": "Selected notification preview",
+  "Profilim": "My profile",
+  "Bu cihazda kullanılıyor": "On this device",
+  "Kur’an, zikir, oruç ve eğitim ilerlemenize uygulama ve sitede aynı hesapla devam edin.": "Use one account to continue your Qur’an reading, dhikr, fasting and lessons in the app and on the website.",
+  "Hesabınıza Bağlanın": "Sign in to your account",
+  "Hesap işlemi": "Account action",
+  "Giriş yap": "Sign in",
+  "Hesap oluştur": "Create account",
+  "Kullanıcı adı": "Username",
+  "E-posta": "Email",
+  "Şifre": "Password",
+  "Hesabınıza e-posta adresiniz ve şifrenizle giriş yapın.": "Sign in with your email address and password.",
+  "Şifreyi tekrar yazın": "Confirm password",
+  "Şifremi unuttum": "Forgot password",
+  "Hesap açmadan da kullanabilirsiniz. Misafir ilerlemeniz bu cihazda saklanır.": "You can continue as a guest. Your progress stays on this device.",
+  "Profil Bilgilerim": "Profile details",
+  "Bu ad profilinizde görünür. Giriş için e-posta adresinizi kullanırsınız.": "This name appears on your profile. Use your email to sign in.",
+  "Profilimi kaydet": "Save profile",
+  "E-posta Doğrulaması": "Email verification",
+  "İlerlemenizi hesabınızda saklamak için e-postanıza gelen doğrulama bağlantısını açın.": "Open the verification link in your email to save progress to your account.",
+  "Doğrulamayı kontrol et": "Check verification",
+  "Doğrulama e-postasını tekrar gönder": "Resend verification email",
+  "İlerlemem ve Bulut Kaydım": "Progress and cloud sync",
+  "Bağlantınız varken değişiklikler otomatik eşitlenir. Çevrimdışı ilerlemeniz bu cihazda korunur.": "Changes sync automatically when online. Offline progress stays on this device.",
+  "Kur’an ayracı ve notlarım": "Qur’an bookmark and notes",
+  "Mushaf’ta kaldığım sayfa": "Last page in the Mushaf",
+  "Zikirlerim ve geçmiş oturumlarım": "Dhikr and past sessions",
+  "Eğitim ilerlemem": "Learning progress",
+  "Hatimlerim, cüz notlarım ve kaldığım ayet": "Khatm progress, juz notes and last verse read",
+  "Oruç günlüğüm": "Fasting journal",
+  "Şimdi eşitle": "Sync now",
+  "Misafir ilerlememi aktar": "Import guest progress",
+  "Misafir kayıtları onayınızla aktarılır. Konum, bildirim izinleri ve indirilen dosyalar cihaza özeldir.": "Guest records are imported with your approval. Location, notification permissions and downloads stay on this device.",
+  "Hesap Güvenliği": "Account security",
+  "Şifrenizi yenilemek için hesabınızın e-posta adresine sıfırlama bağlantısı gönderebilirsiniz.": "You can send a password reset link to your account email.",
+  "Şifre sıfırlama e-postası gönder": "Send password reset email",
+  "Hesaptan çıkış yap": "Sign out",
+  "Çıkış yaptığınızda bu cihazdaki misafir ilerlemenize dönersiniz.": "Signing out restores your guest progress on this device.",
+  "Hesap durumu": "Account status",
+  "Güncel kayıtları aç": "Open latest records",
+  "Kayıt Seçimi": "Choose a version",
+  "Aynı kayıt iki cihazda değişmiş. Hangi sürümle devam etmek istediğinizi seçin.": "The same record changed on two devices. Choose which version to keep.",
+  "Bu cihazdaki kaydı kullan": "Use device version",
+  "Buluttaki kaydı kullan": "Use cloud version",
+  "Bildirim ayarları": "Notification settings",
+  "Bildirimleri aç / kapat": "Turn notifications on or off",
+  "Alarm, pil ve arka plan": "Alarms, battery and background activity",
+  "Pil ve arka plan ayarları": "Battery and background settings",
+  "Dakik alarm iznini ayarla": "Manage exact alarms",
+  "HTML ön izlemede ayarlar kaydedilir. Ekran kapalıyken bildirimler Android uygulamasında çalışır.": "The preview saves your settings. Screen-off notifications work in the Android app.",
+  "Bildirim Sesleri": "Notification sounds",
+  "Dinlemek için bir sese dokunun. Seçiminizi kaydetmek için Uygula’ya dokunun.": "Tap a sound to preview it. Tap Apply to save your choice.",
+  "Uygulama güncellemeleri": "App updates",
+  "Güncelleme": "Update",
+  "Sürüm Notları": "Release notes",
+  "Sürüm bilgisi Android uygulamasında görünür.": "Version details are available in the Android app.",
+  "Güncellemeleri kontrol et": "Check for updates",
+  "Güncelleme bağlantısı kontrol ediliyor…": "Checking update link…",
+  "Güncellenirken ayarlarınız korunur.": "Your settings are kept during updates.",
+  "Güncelleme nasıl yapılır?": "How do updates work?",
+  "Uygulama açıldığında yeni sürümler kontrol edilir. Hesap veya test kodu gerekmez. Güncellemeyi seçtiğinizde APK indirilir ve Android onayınızla kurulur.": "The app checks for updates at startup. No account or test code is required. Choosing an update downloads the APK. Android asks for approval before installation.",
+  "Etkin konum": "Active location",
+  "Otomatik konumu kullan": "Use automatic location",
+  "Ek konumlarım": "Saved locations",
+  "Sık kullandığınız il ve ilçeleri buraya ekleyebilirsiniz.": "Save frequently used provinces and districts here.",
+  "Yeni konum ekle": "Add location",
+  "Konumu güncelle": "Update location",
+  "Ek konum olarak kaydet": "Save as another location",
+  "İl ve ilçe listesi alınamadı.": "Could not load provinces and districts.",
+  "E-posta veya şifre doğru değil.": "Incorrect email or password.",
+  "Bu e-postayla hesap oluşturulamadı. Giriş yapmayı veya şifre sıfırlamayı deneyin.": "Could not create an account with this email. Try signing in or resetting your password.",
+  "Daha güçlü bir şifre seçin; en az 8 karakter kullanın.": "Choose a stronger password with at least 8 characters.",
+  "Çok fazla deneme yapıldı. Bir süre sonra tekrar deneyin.": "Too many attempts. Try again later.",
+  "Çevrimdışısınız. Bu cihazdaki ilerlemeniz korunuyor; bağlantı gelince yeniden eşitlenecek.": "You are offline. Your progress is safe on this device and will sync when you reconnect.",
+  "Bulut erişimi reddedildi. E-postanızı doğrulayın; sorun sürerse hesap hizmetini kontrol edin.": "Cloud access denied. Verify your email. If the issue persists, check the account service.",
+  "İşlem tamamlanamadı. Yeniden deneyin; bu cihazdaki kayıtlarınız korunuyor.": "Could not complete the action. Try again. Your records are safe on this device.",
+  "E-posta doğrulandı": "Email verified",
+  "Doğrulama bekleniyor": "Awaiting verification",
+  "Misafir · Bu cihazda": "Guest · On this device",
+  "Kayıtlarınız bu cihazda": "Your records are on this device",
+  "Giriş yap / Hesabım": "Sign in / My account",
+  "İlerleme cihazda saklandı ancak hesap önbelleği kaydedilemedi. Boş alanı kontrol edin.": "Progress saved locally. Could not save the account cache. Check available storage.",
+  "Cihaz verileri temizlendi. Hesap verilerini tekrar yüklemek için yeniden giriş yapın.": "Device data cleared. Sign in again to restore your account data.",
+  "Aynı kayıt iki cihazda değişmiş. Kullanılacak sürümü seçin; diğer kayıtlar birleştirilecek.": "The same record changed on two devices. Choose a version. Other records will be merged.",
+  "Diğer cihazınızdaki yeni ilerleme hazır. Okumanızı bitirince güncel kayıtları açabilirsiniz.": "New progress from your other device is ready. Open the latest records when you finish reading.",
+  "Eşitleme sırasında kayıt değişti. İki sürüm de korundu; yeniden eşitleyin.": "The record changed during sync. Both versions were kept. Sync again.",
+  "E-postanıza gelen doğrulama bağlantısını açın; ardından “Doğrulamayı kontrol et” seçeneğine dokunun.": "Open the link in your email, then tap “Check verification”.",
+  "Misafir olarak bu cihazda devam edebilirsiniz.": "You can continue as a guest on this device.",
+  "Şifreler aynı değil. Lütfen tekrar kontrol edin.": "Passwords do not match. Please check them again.",
+  "Profilinizde görünecek kullanıcı adını yazın.": "Enter the username to display on your profile.",
+  "Hesabınıza bağlanın": "Sign in to your account",
+  "Profil bilgilerim": "Profile details",
+  "İlerlemem ve bulut kaydım": "Progress and cloud sync",
+  "Hesap güvenliği": "Account security",
+  "Neler eşitlenir?": "What gets synced?",
+  "En az 8 karakterli bir şifre belirleyin. Kullanıcı adınız profilinizde görünür.": "Choose a password with at least 8 characters. Your username appears on your profile.",
+  "Önce geçerli e-postanızı yazın.": "Enter a valid email address first.",
+  "Bu adres için işlem yapılabiliyorsa şifre sıfırlama e-postası gönderildi. Gelen kutunuzu kontrol edin.": "If this address is eligible, a password reset email has been sent. Check your inbox.",
+  "Kullanıcı adınızı yazın.": "Enter your username.",
+  "Profiliniz kaydedildi.": "Profile saved.",
+  "Bu cihazdaki misafir ilerlemesi hesabınızdaki kayıtlara eklensin mi? Çakışmalar varsa seçim sorulacak.": "Add guest progress from this device to your account? You will be asked to resolve any conflicts.",
+  "Misafir ve hesap kayıtlarında aynı alanlar farklı. Misafir kayıtları korunuyor; otomatik aktarılmadı.": "Guest and account records conflict. Guest records were kept and were not imported automatically.",
+  "Kapat ×": "Close ×",
+  "Hesap hizmeti bağlantısı henüz tamamlanmadı. Mevcut cihaz kayıtlarınız korunuyor.": "Account service is not connected yet. Your records are safe on this device.",
+  "Doğrulama e-postası gönderildi.": "Verification email sent.",
+  "E-posta henüz doğrulanmadı. Gelen kutunuzu kontrol edin.": "Email not verified yet. Check your inbox.",
+  "Şifre sıfırlama bağlantısı hesabınızın e-posta adresine gönderildi.": "A password reset link was sent to your account email.",
+  "Telefonunuzu yere paralel tutun ve Kâbe işaretini üstteki altın göstergeyle hizalayın.": "Hold your phone flat and align the Kaaba with the gold marker at the top.",
+  "Canlı kıble pusulası": "Live Qibla compass",
+  "Kıble yönü": "Qibla direction",
+  "KÂBE": "KAABA",
+  "TELEFON YÖNÜ": "HEADING",
+  "KIBLE AÇISI": "QIBLA ANGLE",
+  "Konum bilgisi bekleniyor…": "Waiting for location…",
+  "Başlat düğmesine dokunduğunuzda yön sensörü izni istenebilir.": "Tapping Start may prompt you for sensor access.",
+  "Sekiz çizme rehberi ve yeniden başlatma": "Figure-eight guide and restart",
+  "Hizalanınca sesli uyarı": "Play sound when aligned",
+  "Yön sabit kaldığında kısa bir ses duyulur.": "A short tone plays when the direction is steady.",
+  "Telefonunuzu havada yavaşça sekiz çizer gibi birkaç kez hareket ettirin. Ardından yere paralel tutun.": "Slowly move your phone in a figure eight a few times, then hold it flat.",
+  "Mıknatıslı kılıf ve metal eşyalardan uzaklaşın. Bu işlem için cihazın pusula sensörü gerekir; uygulama donanımı sıfırlamaz.": "Move away from magnetic cases and metal objects. Calibration requires a compass sensor. The app cannot reset the hardware.",
+  "Hazırım · Pusulayı Yeniden Başlat": "Ready · Restart compass",
+  "KALBİN ZİKRİ": "REMEMBRANCE OF THE HEART",
+  "AKTİF TESBİH": "ACTIVE DHIKR",
+  "Bugün başlayıp yarım kalan bir tesbih bulunmuyor.": "No unfinished sessions today.",
+  "Bugün tamamlanan bir tesbih henüz bulunmuyor.": "No completed sessions today.",
+  "Bu ay başlayıp yarım kalan bir tesbih bulunmuyor.": "No unfinished sessions this month.",
+  "Bu ay tamamlanan bir tesbih henüz bulunmuyor.": "No completed sessions this month.",
+  "Günün duası, günün ayeti ve diğer uygulama bildirimleri.": "Daily prayer, daily verse and other app notifications.",
+  "Vakit öncesi hatırlatma için kullanılacak ses.": "Sound for reminders before prayer.",
+  "Namaz vakti geldiğinde kullanılacak ses.": "Sound at prayer time.",
+  "Uygula": "Apply",
+  "Ezan Vakti": "Adhan",
+  "Ezan Öncesi": "Pre-adhan",
+  "Bildirim Sesi": "Notification sound",
+  "Ses kaydı açılamadı.": "Could not open the recording.",
+  "Ses önizlemesi bu cihazda oynatılamadı.": "Could not preview this sound on your device.",
+  "Seçim kaydedilemedi.": "Could not save your selection.",
+  "Güncelleme kontrolü Android uygulamasında kullanılabilir.": "Check for updates in the Android app.",
+  "Güncellemeler kontrol ediliyor…": "Checking for updates…",
+  "Güncelleme bağlantısı henüz etkinleştirilmedi.": "The update link is not active yet.",
+  "Güncel Salât sürümünü kullanıyorsunuz.": "Salât is up to date.",
+  "Yeni sürüm hazır. Güncelleme ekranından devam edebilirsiniz.": "A new version is ready. Continue on the update screen.",
+  "Güncelleme işlemi zaten açık.": "An update is already open.",
+  "Güncellemeleri kontrol edebilirsiniz.": "You can check for updates.",
+  "Sıradaki Vakit": "Next prayer",
+  "Günün Vakitleri": "Today's prayer times",
+  "Günün Ayeti": "Verse of the day",
+  "Kaldığın Yerden": "Continue reading",
+  "Ana ekran widget’ları Android uygulamasında kullanılabilir.": "Home screen widgets are available in the Android app.",
+  "Henüz konum seçilmedi.": "No location selected yet.",
+  "Yalnızca seçili vakitlerin girişinde bildirimler etkin.": "Notifications are on only at the selected prayer times.",
+  "Bildirim kurulumu tamamlanamadı. Uygulama yeniden açıldığında tekrar denenecek.": "Notification setup failed. The app will retry at next launch.",
+  "Bildirim planı kapalı.": "Notifications are off.",
+  "Gelecek vakitler için hazır plan yok. Konumunuzu ve internet bağlantısını kontrol edin.": "No upcoming alerts scheduled. Check your location and connection.",
+  "Güncel vakitler alındığında bildirim planı burada görünecek.": "Your alert schedule will appear when prayer times are available.",
+  "Bildirim gönderilecek vakitler güncellendi.": "Prayer alerts updated.",
+  "Konum izni kontrol ediliyor…": "Checking location permission…",
+  "Konum bulundu. Namaz vakitleri alınıyor…": "Location found. Getting prayer times…",
+  "Otomatik konum ve namaz vakitleri güncellendi.": "Automatic location and prayer times updated.",
+  "Konum bulundu ancak bugünün vakitleri alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.": "Location found, but today's prayer times are unavailable. Check your connection and retry.",
+  "Konum izni verilmedi. Manuel seçim yapabilirsiniz.": "Location permission denied. You can select a location manually.",
+  "Uygulama izinlerini aç": "Open app permissions",
+  "Konum ayarlarını aç": "Open location settings",
+  "Telefon ayarlarını kontrol edip tekrar deneyin.": "Check your phone settings and try again.",
+  "İl listesi alınamadı": "Could not load provinces",
+  "İlçe listesi alınamadı": "Could not load districts",
+  "Lütfen il ve ilçe seçin.": "Choose a province and district.",
+  "Namaz vakitleri güncelleniyor…": "Updating prayer times…",
+  "Konum ve namaz vakitleri güncellendi.": "Location and prayer times updated.",
+  "Çok fazla istek gönderildi. Biraz sonra tekrar deneyin.": "Too many requests. Try again shortly.",
+  "Namaz vakitleri alınamadı. Lütfen tekrar deneyin.": "Could not load prayer times. Please try again.",
+  "İlk konum seçiminizi yapın.": "Choose your first location.",
+  "Mevcut konum": "Current location",
+  "Canlı yönlendirme için Pusulayı Başlat düğmesine dokunun.": "Tap Start compass for live guidance.",
+  "Kıble açısı için önce konumunuzu belirleyin.": "Set your location to find the Qibla angle.",
+  "Kayıtlı konumun koordinatı alınamadı. Konumu Ayarlar bölümünden güncelleyin.": "Coordinates unavailable. Update your location in Settings.",
+  "Kıble yönü hizalandı.": "Aligned with the Qibla.",
+  "Kâbe işaretini üstteki altın göstergeye getirmek için telefonu sağa çevirin.": "Turn right to align the Kaaba with the gold marker.",
+  "Kâbe işaretini üstteki altın göstergeye getirmek için telefonu sola çevirin.": "Turn left to align the Kaaba with the gold marker.",
+  "Sensör izni kontrol ediliyor…": "Checking sensor permission…",
+  "Bu cihaz yön sensörü verisini tarayıcıya sunmuyor.": "Your device does not provide orientation data to the browser.",
+  "Yön sensörü izni verilmedi. Tarayıcı ayarlarından hareket ve yön erişimini açın.": "Sensor permission denied. Enable motion and orientation access in browser settings.",
+  "Yön sensörü için uygulamayı güvenli HTTPS bağlantısıyla açın.": "Open the app over HTTPS to use the orientation sensor.",
+  "Kıble açısı hesaplanıyor…": "Calculating Qibla angle…",
+  "Pusula Çalışıyor": "Compass active",
+  "Telefonu yere paralel tutun ve sekiz çizerek sensörü kalibre edin.": "Hold your phone flat and move it in a figure eight to calibrate.",
+  "Yön bilgisi alınamadı. Tarayıcı sensör iznini kontrol edin ve uygulamayı HTTPS üzerinden açın.": "Direction unavailable. Check sensor permissions and open the app over HTTPS.",
+  "Pusula başlatılamadı.": "Could not start the compass.",
+  "Tamamlandı": "Completed",
+  "Serbest zikir": "Free dhikr",
+  "Bu ay": "This month",
+  "İlçe listesi alınamadı.": "Could not load districts.",
+  "Etkin konumunuz değişmeden deftere kaydedilir.": "Save without changing your active location.",
+  "Vakitler seçtiğiniz konuma göre güncellenir. Otomatik konum takibi durur.": "Prayer times will use this location. Automatic tracking will stop.",
+  "Konum listesi kaydedilemedi.": "Could not save locations.",
+  "Konum seçin": "Choose location",
+  "Konumu yenile": "Refresh location",
+  "Konum listeden silindi.": "Location removed.",
+  "Eklemek istediğiniz il ve ilçeyi seçin.": "Choose a province and district to add.",
+  "Bu konum zaten kayıtlı.": "Location already saved.",
+  "Konumunuz aranıyor…": "Finding your location…",
+  "Konum hizmetini açmak için telefonunuzdaki isteği onaylayın.": "Approve the prompt on your phone to enable location services.",
+  "Konum alınamadı. Açık bir alanda tekrar deneyin veya il ve ilçenizi seçin.": "Could not find your location. Try outdoors or choose a province and district.",
+  "Konum henüz bulunamadı. Tekrar deneniyor…": "Location not found yet. Retrying…",
+  "Telefon izinleri Android uygulamasında kontrol edilir.": "Check phone permissions in the Android app.",
+  "Seçili bildirim kanalı telefon ayarlarında kapalı.": "The selected notification channel is disabled in phone settings.",
+  "Android vakit alarmı kullanılıyor.": "Using Android prayer alarms.",
+  "Dakik alarm izni · Android uygulamasında": "Exact alarm permission · Android app",
+  "Güncelleme kontrolü tamamlanamadı.": "Update check failed.",
+  "Güncelleme kontrol edilemedi. Daha sonra tekrar deneyin.": "Could not check for updates. Try later.",
+  "Bu sürümde güncelleme bağlantısı hazır değil.": "The update link is unavailable in this version.",
+  "Ayrıntılı izin kontrolü için bu değişikliği içeren APK gereklidir.": "Update the app to check detailed permissions.",
+  "Bildirim: açık": "Notifications on",
+  "Bildirim: kapalı": "Notifications off",
+  "Dakik alarm: açık": "Exact alarms on",
+  "Dakik alarm: kapalı — vakitler gecikebilir": "Exact alarms off — alerts may be delayed",
+  "Pil optimizasyonu: etkin": "Battery optimisation enabled",
+  "Pil optimizasyonu: kısıtlama dışında": "Battery optimisation unrestricted",
+  "Arka plan kısıtı: var": "Background activity restricted",
+  "Arka plan kısıtı: Android tarafından bildirilmedi": "No background restriction reported by Android",
+  "Rahatsız Etmeyin: etkin": "Do Not Disturb on",
+  "Rahatsız Etmeyin: kapalı": "Do Not Disturb off",
+  "Vakit bildirimleri kapalı. Tercihleriniz korunuyor.": "Prayer notifications off. Your preferences are saved.",
+  "Bildirim almak için en az bir vakit seçin.": "Select at least one prayer time for alerts.",
+  "← İbadet Rehberi": "← Worship guide",
+  "← Liste": "← List",
+  "← Siyer ana sayfası": "← Biography home",
+  "Bölüm başlıkları":"Chapters","İslam tarihi dönem okuma sayfası":"Islamic history reader","TARİH YOLCULUĞU":"THROUGH THE CENTURIES",
+  "TEFSİR GELENEĞİ":"THE TAFSIR TRADITION",
+  "Tefsir Mirasını Tanıyın":"Meet the scholars",
+  "Müfessirleri ve dört Sünnî fıkıh mezhebinin imamlarını; hayatları, yöntemleri, eserleri ve ilmî miraslarıyla keşfedin.":"Explore the lives and works of Qur’an commentators and the four imams of Sunni law.",
+  "kaynaklı biyografi":"scholar profiles",
+  "Âlim, eser veya mezhep ara…":"Search by scholar, work or school…",
+  "Tefsir yaklaşımına göre filtrele":"Filter by approach",
+  "Aramanızla eşleşen müfessir bulunamadı.":"No scholars match your search.",
+  "Müfessir biyografisi":"Scholar profile",
+  "KİMDİR?":"BIOGRAPHY",
+  "BAŞLICA ESERLERİ":"MAJOR WORKS",
+  "Biyografi ve eser bilgileri TDV İslâm Ansiklopedisi esas alınarak hazırlanmıştır.":"Biographies and bibliographies draw on the TDV Encyclopaedia of Islam.",
+  "Müfessirler": "Commentators",
+  "Müfessirler listesine dön": "Back to commentators",
+  "Listeye dön": "Back to list",
+  "Önceki başlık": "Previous topic",
+  "Tüm başlıklar": "All topics",
+  "Başlık veya kelime ara": "Search titles or keywords",
+  "Başlık veya kelime ara…": "Search titles or keywords…",
+  "Arama alanı": "Search in",
+  "Başlık ve içerik": "Titles and content",
+  "Yalnız başlıklar": "Titles only",
+  "Aramayı temizle": "Clear search",
+  "Konu seçimi": "Topic selection",
+  "Kronolojik": "Chronological",
+  "Alfabetik": "Alphabetical",
+  "Anlık hava durumu": "Current weather",
+  "Aylık imsakiyeyi aç": "Open monthly timetable",
+  "Aylık imsakiyeyi kapat": "Close monthly timetable",
+  "Profilinizde görünecek ad": "Profile display name",
+  "E-posta adresiniz": "Your email address",
+  "Dua veya konu ara…": "Search prayers or topics…",
+  "Kaynak veya müellif ara…": "Search sources or authors…",
+  "Âlim, eser veya mezhep ara…": "Search scholars, works or schools…",
+  "Tesbih, anlam veya kaynak ara…": "Search dhikr, meanings or sources…",
+  "Dönem veya başlık ara…": "Search periods or topics…",
+  "Bu güne ait notunuz": "Your note for this day",
+  "Peygamber adı ara…": "Search by prophet’s name…",
+  "Konu veya kaynak ara…": "Search topics or sources…",
+  "İsim veya anlam ara…": "Search names or meanings…",
+  "Bir konu veya bölüm sorun…": "Ask about a topic or section…",
+  "Gönder": "Send",
+  "Sohbeti kapat": "Close chat",
+  "Yardımcı olabilir miyim? Salât ile sohbeti aç": "How can I help? Chat with Salât",
+  "Hikâyeleri kapat": "Close stories",
+  "Hikâyeyi beğen": "Like story",
+  "Hikâyeyi paylaş": "Share story",
+  "Önceki Hicri ay": "Previous Hijri month",
+  "Sonraki Hicri ay": "Next Hijri month",
+  "Önceki gün": "Previous day",
+  "Sonraki gün": "Next day",
+  "Önceki ay": "Previous month",
+  "Sonraki ay": "Next month",
+  "Şimdi yenile": "Refresh now",
+  "Dönem veya olay ara…": "Search periods or events…",
+  "Âdet veya davranış ara…": "Search customs or practices…",
+  "Ayet, görev veya özellik ara…": "Search verses, duties or attributes…",
+  "Konu, sûre veya ayet ara…": "Search topics, surahs or verses…",
+  "İbadet": "Worship",
+  "İbadetler": "Acts of worship",
+  "İnanç ve Maneviyat": "Faith and spirituality",
+  "Peygamberler": "Prophets",
+  "Aile ve Toplum": "Family and society",
+  "Kâinat": "Universe",
+  "Hükümler ve Günlük Hayat": "Rulings and daily life",
+  "Ahlak": "Ethics",
+  "Dua ve Yakarış": "Prayer and supplication",
+  "Ahiret Hayatı": "The afterlife",
+  "Ekonomi ve Paylaşım": "Economics and giving",
+  "Bilgi ve İletişim": "Knowledge and communication",
+  "Kur’an ve Vahiy": "Qur’an and revelation",
+  "Siyer ve Tarih": "Prophetic biography and history",
+  "← Önceki adım":"← Previous step","Sonraki adım ›":"Next step ›","Dersi tamamla":"Complete lesson","Tekrarı bitir":"Finish review","Kaynak":"Source","Eğitim seç":"Select a course",
+  "Öğrenme yoluna dön":"Back to learning path","Ayetlere geri dön ›":"Back to verses ›","Dönem karnesine dön ›":"Back to report ›",
+  "Sûreler": "Surahs",
+  "Konu Fihristi": "Topic Index",
+  "Sûre ara: Fâtiha, Bakara, Yâsîn…": "Search surahs: Al-Fatihah, Al-Baqarah…",
+  "Sûre adıyla ara": "Search by surah name",
+  "114 SÛRE": "114 SURAHS",
+  "Sûre sıralaması": "Surah order",
+  "İniş": "Revelation",
+  "Sûreler Mushaf sırasına göre gösteriliyor.": "Surahs are in mushaf order.",
+  "Sûreler iniş (nüzul) sırasına göre gösteriliyor.": "Surahs are in order of revelation.",
+  "Sûreler yükleniyor…": "Loading surahs…",
+  "Konu ara…": "Search topics…",
+  "Kur'an konularında ara": "Search Qur’an topics",
+  "Kur'an gezinme biçimi": "Browse the Qur’an",
+  "Konu kategorileri": "Topic categories",
+  "Kur’an okuma biçimi": "Reading mode",
+  "Kur’an Oku": "Read Qur’an",
+  "Diyanet mushafı": "Diyanet mushaf",
+  "Sûrelere dön": "Back to surahs",
+  "Sûre hakkında": "About this surah",
+  "Kaldığım yer": "Bookmark",
+  "Sûreler arasında gezinme": "Surah navigation",
+  "← Önceki sûre": "← Previous surah",
+  "Sonraki sûre →": "Next surah →",
+  "Sûre bilgisi": "Surah info",
+  "Ayet okuma ekranına dön": "Back to verse",
+  "Ayetler arasında sağa veya sola kaydırabilirsiniz.": "Swipe left or right to change verses.",
+  "Okuma araçları": "Reading tools",
+  "Not": "Note",
+  "Kopyala": "Copy",
+  "Paylaş": "Share",
+  "Okuma ayarları": "Reading settings",
+  "Kapat": "Close",
+  "Metin büyüklüğü": "Text size",
+  "Arapça metin": "Arabic text",
+  "Ayetin Arapça aslını göster": "Show the original Arabic verse",
+  "Ayet notu": "Verse note",
+  "Bu ayetle ilgili notunuzu yazın…": "Write a note about this verse…",
+  "Notu kaydet": "Save note",
+  "Sûre ve ayete git": "Go to surah and verse",
+  "Okumak istediğiniz bölümü doğrudan açın.": "Choose where to start reading.",
+  "Sûre": "Surah",
+  "Sûre seçin": "Select a surah",
+  "Ayet seçin": "Select a verse",
+  "Meal kaynağı seçin": "Choose a translation",
+  "Fihriste dön": "Back to index",
+  "Konu değiştir": "Change topic",
+  "KONU FİHRİSTİ · İNİŞ SIRASI": "TOPIC INDEX · REVELATION ORDER",
+  "Konu": "Topic",
+  "İlgili ayetler hazırlanıyor…": "Loading related verses…",
+  "Konu fihristine git": "Go to topic index",
+  "Kategori ve konuyu hızlıca değiştirin.": "Choose a category and topic.",
+  "Kategori": "Category",
+  "Konu kategorisi seçin": "Select a topic category",
+  "Konu başlığı": "Topic title",
+  "Konu seçin": "Select a topic",
+  "Konuyu aç": "Open topic",
+  "Tümü": "All",
+  "Tüm kategoriler": "All categories",
+  "Konu kategorisi": "Topic category",
+  "Konularda harfle hızlı geçiş": "Jump to a letter",
+  "İniş sırası": "Revelation order",
+  "Mushaf sırası": "Mushaf order",
+  "SÛRE BAŞLANGICI": "START OF SURAH",
+  "Seçilen meâl kaynakları yüklenemedi.": "Could not load the selected translations.",
+  "Ayet ve meal kopyalandı.": "Verse and translation copied.",
+  "Kopyalama desteklenmiyor.": "Copying is unavailable.",
+  "Paylaşım desteklenmiyor.": "Sharing is unavailable.",
+  "Paylaşım desteklenmedi; metin kopyalandı.": "Sharing is unavailable. Text copied.",
+  "Not kaydedildi.": "Note saved.",
+  "Not silindi.": "Note deleted.",
+  "Kaldığım yer işareti kaldırıldı.": "Bookmark removed.",
+  "Kaldığınız ayet işaretlendi.": "Verse bookmarked.",
+  "En az bir metin görünür olmalıdır.": "Keep at least one text visible.",
+  "İlgili sûre açılamadı.": "Could not open this surah.",
+  "İlgili âyet açılamadı.": "Could not open this verse.",
+  "Kaldığım yer işaretini kaldır": "Remove bookmark",
+  "Bu ayeti kaldığım yer olarak işaretle": "Bookmark this verse",
+  "Meâller yükleniyor…": "Loading translations…",
+  "Ayetler yükleniyor…": "Loading verses…",
+  "Ayetler şu anda alınamadı. Lütfen biraz sonra tekrar deneyin.": "Could not load verses. Try again later.",
+  "Aramanıza uygun sûre bulunamadı.": "No matching surahs.",
+  "Sûre listesi alınamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.": "Could not load surahs. Check your connection and try again.",
+  "Aramanızla eşleşen bir konu bulunamadı.": "No matching topics.",
+  "İlgili ayetler şu anda yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.": "Could not load related verses. Check your connection and try again.",
+  "İlgili konular ve kaynak bilgisi": "Related topics and sources",
+  "Diyanet tefsiri ↗": "Diyanet commentary ↗",
+  "Sûrede oku": "Read in surah",
+  "Tefsir Oku": "Read commentary",
+  "← Geri": "← Back",
+  "Geri": "Back",
+  "Geri dön": "Go back",
+  "Geri gel": "Go back",
+  "← Geri dön": "← Back",
+  "Sûre bilgisine dön": "Back to surah info",
+  "Sûreye hızlı geçiş": "Jump to surah",
+  "Sûreye geç": "Go to surah",
+  "Kaldığım sayfa": "Resume",
+  "Sayfa": "Page",
+  "Mushaf sayfası": "Mushaf page",
+  "Cüz": "Juz",
+  "Cüz seçin": "Select juz",
+  "Sayfayı küçült": "Zoom out",
+  "Sayfayı büyüt": "Zoom in",
+  "Sığdır": "Fit",
+  "Tam sayfa": "Full page",
+  "Tam sayfa okumadan çık": "Exit full page",
+  "Mushaf sayfaları": "Mushaf pages",
+  "← Önceki": "← Previous",
+  "Sonraki →": "Next →",
+  "Yeniden dene": "Retry",
+  "Kur’an mushaf okuyucusu": "Qur’an reader",
+  "Diyanet İşleri Başkanlığı · Yayın No: 949 · 2018": "Diyanet · Publication No. 949 · 2018",
+  "Sayfa açıldı; okuma konumu bu cihazda kaydedilemedi.": "Page opened. Could not save your reading position.",
+  "Mushaf sayfası hazırlanıyor…": "Loading page…",
+  "Sayfa açılamadı. Yeniden deneyin.": "Could not open page. Try again.",
+  "Mushaf açılıyor…": "Opening mushaf…",
+  "Mushaf açılamadı. Yeniden deneyin.": "Could not open mushaf. Try again.",
+  "Hutbe listesine dön": "Back to sermons",
+  "Hutbelere dön": "Back to sermons",
+  "Dualara dön": "Back to prayers",
+  "Kaynaklara dön": "Back to sources",
+  "Kaynağa dön": "Back to source",
+  "Bugüne dön": "Today",
+  "Tarih dönemlerine dön": "Back to historical periods",
+  "Müfessir listesine dön": "Back to commentators",
+  "Eğitimlere dön": "Back to courses",
+  "Ders listesine dön": "Back to lessons",
+  "Tesbihat listesine dön": "Back to tasbihat",
+  "Siyer listesine dön": "Back to the biography",
+  "← Konulara dön": "← Back to topics",
+  "← İçeriklere dön": "← Back to articles",
+  "İsimler listesine dön": "Back to names",
+  "İsimlere dön": "Back to names",
+  "Bu aya dön": "Current month",
+  "Konu fihristine dön": "Back to topic index",
+  "Ramazan’a dön": "Back to Ramadan",
+  "Siyer’e dön": "Back to the biography",
+  "Önceki": "Previous",
+  "Sonraki": "Next",
+  "‹ Önceki": "‹ Previous",
+  "Sonraki ›": "Next ›",
+  "İptal": "Cancel",
+  "← Öğrenme Yolu": "← Learning path",
+  "← Çalışmalarım": "← My studies",
+  "← Gelişimim": "← My progress",
+  "← Sertifikalar": "← Certificates",
+  "Öğren": "Learn",
+  "Çalışmalarım": "My studies",
+  "Gelişimim": "My progress",
+  "İleri": "Next",
+  "Devam et": "Continue",
+  "Geri al": "Undo",
+  "↶ Geri al": "↶ Undo",
+  "↺ Başa dön": "↺ Restart",
+  "Eğitim Merkezi": "Learning Centre",
+  "Günlük hedefim": "Daily goal",
+  "Profil ve eşitleme ›": "Profile and sync ›",
+  "Hesabım": "My account",
+  "Misafir": "Guest",
+  "KUR'AN OKUYUCU": "QUR’AN READER",
+  "Pusulayı Başlat": "Start compass",
+  "Pusulayı Kalibre Et": "Calibrate compass",
+  "Sıfırla": "Reset",
+  "Günlük": "Daily",
+  "Aylık": "Monthly",
+  "Serbest Zikir": "Free dhikr",
+  "Artırmak için dokunun": "Tap to count",
+  "Serbest hedef": "No target",
+  "Sayacı sıfırla": "Reset counter",
+  "Bir azalt": "Subtract one",
+  "Tesbih sayısını artır": "Increase count",
+  "Tamamlanan": "Completed",
+  "Devam eden": "In progress",
+  "Toplam tekrar": "Total repetitions",
+  "Başlayıp Bitmeyenler": "In progress",
+  "Tamamlananlar": "Completed",
   "Bir meal seçin": "Select a translation",
   "Mealinizi seçin": "Choose your translation",
   "MEAL KAYNAĞI": "TRANSLATION",
@@ -169,7 +978,7 @@
   "DİNİ GÜNLER": "HOLY DAYS",
   "HİCRİ TAKVİM": "HIJRI CALENDAR",
   "GÜNÜN DUASI": "DAILY SUPPLICATION",
-  "GÜNÜN HADİSİ": "DAILY HADITH",
+  "GÜNÜN HADİSİ": "HADITH REFLECTION",
   "SİYER": "THE PROPHET’S LIFE",
   "TESBİHAT": "DHIKR",
   "KIBLE": "QIBLA",
@@ -233,16 +1042,52 @@
   "Önceki günün vakitlerini göster ve aylık imsakiyeyi aç": "Show yesterday’s times and open the monthly timetable",
   "Sonraki günün vakitlerini göster ve aylık imsakiyeyi aç": "Show tomorrow’s times and open the monthly timetable"
 });
- let lang='tr';
- try{if(localStorage.getItem(storageKey)==='en')lang='en';}catch{}
- const t=key=>lang==='en'&&Object.hasOwn(en,key)?en[key]:key;
- const locale=()=>lang==='en'?'en-GB':'tr-TR';
+ // Register only languages with a working interface and a matching content catalogue.
+ const languages=Object.freeze({
+  tr:{name:'Türkçe',locale:'tr-TR',system:'Sistem dilini kullan',summary:'Sistem'},
+  en:{name:'English',locale:'en-GB',system:'Use device language',summary:'Device language',messages:en}
+ });
+ const supported=code=>Object.hasOwn(languages,code);
+ function detect(tags){
+  for(const tag of tags){
+   const code=String(tag).trim().toLowerCase().replaceAll('_','-');
+   if(supported(code))return code;
+   const base=code.split('-')[0];
+   if(supported(base))return base;
+  }
+  return 'en';
+ }
+ const browserLanguage=()=>detect(navigator.languages?.length?navigator.languages:[navigator.language]);
+ let preference='system',device=browserLanguage();
+ try{
+  const saved=localStorage.getItem(storageKey);
+  if(supported(saved))preference=saved;
+ }catch{}
+ const effective=()=>preference==='system'?device:preference;
+ let lang=effective();
+ const t=key=>{
+  const messages=languages[lang].messages;
+  return messages&&Object.hasOwn(messages,key)?messages[key]:key;
+ };
+ const locale=()=>languages[lang].locale;
  const bindings=[];
  function bind(root){
   const selectors=[
+   '#islam-history-page .quran-title-badge',
+   '#mufassirs-page :is(.quran-title-badge,.mufassir-intro *,#mufassir-empty,.mufassir-source-note,.mufassir-reader-section>h5)',
+   '#prophets-page :is(.quran-title-badge,.prophet-intro,.prophet-count span:not([id]),.prophets-note,.prophet-paper h3,.prophet-paper small,#prophets-period-source,#prophets-siyer),#siyer-page :is(.quran-title-badge,.siyer-intro *,#siyer-empty)',
+   '#ilmihal-guide,#ilmihal-sections .ih-label,#ilmihal-sections .ih-note,#ilmihal-page .quran-title-badge,#ilmihal-sections-back,#ilmihal-empty,#ilmihal-differences h3',
+   ':is(#esma-page,#duas-page,#tasbihat-page) :is(.quran-title-badge,.esma-intro *,.esma-source-note span,.esma-reader-note span,.esma-swipe-hint,.esma-reader-head small,.dua-index-head h4,.dua-reading-label,.dua-reader-hero small,.tasbihat-intro *,.tasbihat-label,.tasbihat-reader-note,button,.empty-state,#esma-empty,#dua-empty,#tasbihat-empty)',
+   '[data-template-id=header-kicker],#extra-menu-panel h2,#extra-menu-panel h3,#week-heading,#story-group-announcement span,#quran-order-note,.home-widget[data-home-widget=mufassirs] .home-widget-meta',
+   ':is(#hijri-page,#religious-days-page,#fasting-page,#ramadan-page,#monthly-prayer-modal) :is(button,span,small,summary,h2,h3,p,label,option,a,th,strong,b,legend,div):not(.fasting-record)', '.home-widget[data-home-widget=hijri] .home-widget-meta',
+   '#quran-page :is(button,button>span,button>small,.quran-list-heading span,.quran-list-heading h3,.quran-intro-copy h4,.quran-swipe-hint,.quran-tool-heading h3,.quran-tool-heading p,.quran-font-setting>span,.quran-jump-fields label>span,#quran-bookmark-ribbon strong,#quran-topic-reader-jump small,#quran-topic-reader-short,.quran-loading)',
+   '#nur-mushaf :is(button,label,small,.mushaf-source,#mushaf-surah option:first-child)',
+   'button[id$="-back"],button[id$="-back"] span,.sermon-reader-close span,button[data-today],#prophets-prev,#prophets-next,#dhikr-page :is(button,span,strong,h3,small,p),#qibla-page button',
+
    '#quran-first-meal-title','#quran-first-meal-description','#quran-first-meal-form label span','#quran-first-meal-continue',
    '#quran-source-storage label span','#quran-source-storage label strong','#quran-source-note','.quran-jump-source-field>span',
    '.quran-compare-field legend','.quran-compare-help','#quran-jump-go','.quran-toggle-row strong','.quran-toggle-row small',
+   '.hl-search-label,.hl-search-tools :is(label,button,option),.hl-sort-buttons button,#hl-sort option,#agenda-refresh,.quran-topic-reader-hero>span,.quran-topic-jump-fields label>span',
    '.bottom-nav-item > span','#menu-edit-hint','.page-heading .quran-title-line h2','.page-heading .quran-title-eyebrow',
    '#settings-back span','#settings-hub .settings-category-copy strong','#settings-hub .salat-settings-group h3',
    '#settings-hub .settings-category-copy small:not([id])','.settings-return-label','#settings-language-panel p',
@@ -263,8 +1108,10 @@
   for(const el of root.querySelectorAll(selectors.join(','))){
    for(const node of el.childNodes){
     if(node.nodeType!==3)continue;
+    if(registered.has(node))continue;
     const original=node.data,key=original.trim();
     if(!Object.hasOwn(en,key))continue;
+    registered.add(node);
     bindings.push(()=>{if(node.isConnected)node.data=original.replace(key,()=>t(key));});
    }
   }
@@ -273,32 +1120,146 @@
    if(name&&Object.hasOwn(en,name))bindings.push(()=>el.setAttribute('aria-label',t(name)));
   }
  }
+ const registered=new WeakSet();
+ function bindControls(root){
+  bind(root);
+  for(const el of root.querySelectorAll('[aria-label],[placeholder]')){
+   for(const attr of ['aria-label','placeholder']){
+    const key=el.getAttribute(attr);
+    if(key&&Object.hasOwn(en,key))bindings.push(()=>el.setAttribute(attr,t(key)));
+   }
+  }
+  apply();
+ }
+ function updateReturns(){
+  // Back buttons are recreated after returning from another reader.
+  for(const el of document.querySelectorAll('button[id$="-back"],button[id$="-back"] span,.siyer-doors-back')){
+   for(const node of el.childNodes){
+    if(node.nodeType!==3)continue;
+    const key=node.data.trim();
+    const value=lang==='en'?t(key):({'Back to the biography':'Siyer’e dön','Back to Ramadan':'Ramazan’a dön','Back to prayers':'Dualara dön','Surah info':'Sûre bilgisi','Back to source':'Kaynağa dön','Back to topic index':'Konu fihristine dön','← Biography home':'← Siyer ana sayfası'})[key];
+    if(value&&value!==key)node.data=node.data.replace(key,value);
+   }
+  }
+ }
+ const originals=new WeakMap();
+ const panels='#settings-page,#qibla-page,#dhikr-page,#location-onboarding,#location-status,[data-template-id=city-name]';
+ const protectedText='input,textarea,style,script,svg,[lang=ar],[contenteditable],option:not([value]),#account-name,#account-email-label,#account-avatar,#profile-menu-summary,#nur-release-list,#saved-places-list strong,#saved-places-list small,#dhikr-selected-title,.dhikr-history-copy strong';
+ function label(key,el){
+  if(el.matches('.qibla-direction'))return ({K:'N',D:'E',G:'S',B:'W'})[key]||key;
+  if(Object.hasOwn(en,key))return en[key];
+  if(key.endsWith(' seçimi kaydedildi.'))return t(key.slice(0,-' seçimi kaydedildi.'.length))+' saved.';
+  if(key.includes('\n'))return key.split('\n').map(line=>label(line,el)).join('\n');
+  return key.replace(/^(Bildirim Sesi|Ezan Öncesi|Ezan Vakti) (\d+)( seçimi kaydedildi\.)?$/,(_,name,n,saved)=>en[name]+' '+n+(saved?' saved.':''))
+   .replace(/^(\d+) tekrar · Serbest hedef$/,'$1 counts · No target')
+   .replace(/^(\d+ \/ \d+) hedef$/,'$1 target')
+   .replace(/^Hedef (\d+)$/,'Target $1')
+   .replace(/^Yüklü sürüm: /,'Installed version: ')
+   .replace(/^Son gecikmiş bildirim atlandı: /,'Last delayed notification skipped: ')
+   .replace(/^Seçili vakitlerde ve (\d+) dakika öncesinde bildirimler etkin\.$/,'Alerts enabled at selected prayer times and $1 minutes before.')
+   .replace(/ kaydedildi\. Etkin konum değişmedi\.$/,' saved. Active location unchanged.')
+   .replace(/ · yaklaşık konum$/,' · approximate location');
+ }
+ function localizeText(node){
+  const el=node.parentElement;
+  if(!el||!node.data.trim()||el.closest(protectedText))return;
+  const prior=originals.get(node);
+  if(prior&&node.data===prior.output){
+   if(lang==='tr'){originals.delete(node);node.data=prior.input;}
+   return;
+  }
+  originals.delete(node);
+  if(lang!=='en')return;
+  const input=node.data,key=input.trim(),value=label(key,el);
+  if(value===key)return;
+  const output=input.replace(key,()=>value);
+  originals.set(node,{input,output});node.data=output;
+ }
+ function refreshPanel(root){
+  if(root.nodeType===3)return localizeText(root);
+  if(root.nodeType!==1)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  for(let node;node=walker.nextNode();)localizeText(node);
+ }
+ // Only observe changing control labels inside these panels, never reader content.
+ const changes=new MutationObserver(records=>{
+  if(lang!=='en')return;
+  for(const entry of records){
+   if(entry.type==='characterData')localizeText(entry.target);
+   else entry.addedNodes.forEach(refreshPanel);
+  }
+ });
+ document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll(panels).forEach(root=>{
+   refreshPanel(root);
+   changes.observe(root,{subtree:true,childList:true,characterData:true});
+  });
+ });
  function apply(){
   document.documentElement.lang=lang;
   bindings.forEach(fn=>fn());
-  document.querySelectorAll('[name=salat-ui-language]').forEach(el=>el.checked=el.value===lang);
-  document.getElementById('salat-language-summary').textContent=lang==='en'?'English':'Türkçe';
+  updateReturns();
+  document.querySelectorAll(panels).forEach(refreshPanel);
+  updateLanguageControls();
   const title=document.querySelector('#settings-page .page-heading h2');
   const active=document.querySelector('#settings-page .settings-detail:not([hidden])');
   if(title&&active)title.textContent=document.querySelector('[data-settings-panel="'+active.id.slice(9,-6)+'"] strong')?.textContent||t('Ayarlar');
  }
- function set(next){
-  if(!['tr','en'].includes(next)||lang===next)return;
-  try{localStorage.setItem(storageKey,next);}catch{
-   apply();document.getElementById('salat-language-status').textContent=lang==='tr'?'Dil seçimi kaydedilemedi.':'Could not save language.';return;
-  }
+ function updateLanguageControls(){
+  document.querySelectorAll('[name=salat-ui-language]').forEach(el=>el.checked=el.value===preference);
+  const active=languages[lang];
+  document.getElementById('salat-system-language').textContent=active.system+' · '+languages[device].name;
+  document.getElementById('salat-language-summary').textContent=preference==='system'?active.summary+' · '+active.name:active.name;
+ }
+ function refreshLanguage(){
+  const next=effective();
+  // A change of preference alone must not close an open reader.
+  if(lang===next){updateLanguageControls();return;}
   lang=next;apply();
   window.dispatchEvent(new CustomEvent('salat-language-change',{detail:{language:lang}}));
  }
- window.SalatUI=Object.freeze({t,locale,set,get language(){return lang;}});
+ function set(next){
+  if(next!=='system'&&!supported(next))return;
+  try{localStorage.setItem(storageKey,next);}catch{
+   updateLanguageControls();document.getElementById('salat-language-status').textContent=lang==='tr'?'Dil seçimi kaydedilemedi.':'Could not save language.';return;
+  }
+  document.getElementById('salat-language-status').textContent='';
+  preference=next;
+  refreshLanguage();
+  if(next==='system')syncDevice();
+ }
+ let nativeLocale,request=0;
+ async function syncDevice(){
+  const id=++request;
+  let next=browserLanguage();
+  if(nativeLocale){
+   try{
+    const {tags}=await nativeLocale.read();
+    if(tags)next=detect(tags.split(','));
+   }catch{/* An older native shell can still use the WebView language list. */}
+  }
+  if(id!==request||next===device)return;
+  device=next;
+  refreshLanguage();
+ }
+ window.SalatUI=Object.freeze({t,locale,set,bindControls,get language(){return lang;},get preference(){return preference;}});
  document.documentElement.lang=lang;
  document.addEventListener('DOMContentLoaded',()=>{
-  bind(document);apply();
+  bindControls(document);
   window.addEventListener('salat-language-change',()=>{
    const summary=document.getElementById('profile-menu-summary');
    const key='Giriş, hesap oluşturma ve ortak ilerleme';
    if(summary&&[key,en[key]].includes(summary.textContent))summary.textContent=t(key);
   });
   document.querySelectorAll('[name=salat-ui-language]').forEach(el=>el.addEventListener('change',()=>{if(el.checked)set(el.value);}));
+  const cap=window.Capacitor;
+  if(cap?.getPlatform?.()==='android'){
+   const register=window.capacitorExports?.registerPlugin||cap.registerPlugin;
+   nativeLocale=cap.Plugins?.SalatLocale||register?.('SalatLocale');
+   nativeLocale?.addListener?.('localeChanged',syncDevice)?.catch?.(()=>{});
+  }
+  window.addEventListener('languagechange',syncDevice);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncDevice();});
+  syncDevice();
  });
 })();

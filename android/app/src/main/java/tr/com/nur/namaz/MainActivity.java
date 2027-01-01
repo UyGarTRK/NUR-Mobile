@@ -48,6 +48,8 @@ public class MainActivity extends BridgeActivity {
         // later theme switch after the ActionBar may already exist.
         setTheme(R.style.AppTheme_NoActionBar);
         registerPlugin(ReligiousCalendarPlugin.class);
+        registerPlugin(SalatLocalePlugin.class);
+        registerPlugin(TilavetPlugin.class);
         registerPlugin(NurWidgetsPlugin.class);
         registerPlugin(NurLocationAccessPlugin.class);
         registerPlugin(NurUpdatesPlugin.class);
@@ -248,3 +250,4 @@ public class MainActivity extends BridgeActivity {
         super.onDestroy();
     }
 }
+

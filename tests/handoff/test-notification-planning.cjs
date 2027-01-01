@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
 const html=fs.readFileSync(path.resolve(__dirname,'../../src/index.html'),'utf8');
 for(const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){if(!/application\/json|src=/.test(match[1]))new vm.Script(match[2]);}
-const source=html.slice(html.indexOf('    function buildAdhanPlan('),html.indexOf('    function syncAdhanNotificationBridge('));
+const source=html.slice(html.indexOf('    function buildAdhanPlan('),html.indexOf('    function renderAlertSchedule('));
 const settings={enabled:true,leadMinutes:5,sound:false,vibration:true,prayers:{Fajr:true}};
 const context=vm.createContext({adhanNotificationSettings:settings,prayerCalendarDays:new Map([['2030-01-02',[{key:'Fajr',label:'İmsak',time:'00:03'}]]])});
 vm.runInContext(source,context);

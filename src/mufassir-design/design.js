@@ -5,6 +5,8 @@
  const hero=document.createElement('div');hero.className='mb-hero';
  const badge=document.createElement('div');badge.className='mb-medallion';badge.setAttribute('aria-hidden','true');hero.append(badge,title,top,document.getElementById('mufassir-reader-tags'));profile.prepend(hero);
  const back=document.getElementById('mufassir-reader-back');back.setAttribute('aria-label','Müfessirler listesine dön');const label=document.createElement('span');label.textContent='Müfessirler';back.append(label);
+ function localizeBack(){label.textContent=SalatUI.t('Müfessirler');back.setAttribute('aria-label',SalatUI.t('Müfessirler listesine dön'))}
+ localizeBack();window.addEventListener('salat-language-change',localizeBack);
  const panels=[document.getElementById('mufassir-reader-bio').closest('section'),document.getElementById('mufassir-reader-importance').closest('section'),document.getElementById('mufassir-reader-works').closest('section')];
  const tabs=document.createElement('div');tabs.className='mb-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Biyografi bölümleri');hero.after(tabs);
  const labels=['Hayatı','Yöntemi','Eserleri'];let active=0;

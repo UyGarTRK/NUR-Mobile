@@ -15,17 +15,57 @@ view.innerHTML=`<header class="mushaf-header"><button id="mushaf-back" type="but
 </div><button id="mushaf-full-exit" type="button" hidden aria-label="Tam sayfa okumadan çık">✕</button><p class="mushaf-source">Diyanet İşleri Başkanlığı · Yayın No: 949 · 2018</p>
 <nav class="mushaf-nav" aria-label="Mushaf sayfaları"><button id="mushaf-previous" type="button">← Önceki</button><output id="mushaf-position"></output><button id="mushaf-next" type="button">Sonraki →</button></nav>`;
 document.body.append(view);
-function saved(){try{const v=JSON.parse(localStorage.getItem(key));return v?.edition===metadata?.edition&&Number.isInteger(v.page)&&v.page>=0&&v.page<=604?v:null;}catch{return null;}}
+const ui=window.SalatUI;
+const english=()=>ui.language==='en';
+ui.bindControls(view);
+window.addEventListener('salat-language-change',()=>{
+ if(meal.open)meal.close();
+ byId('mushaf-page').options[0].textContent=english()?'Al-Fatihah':'Fâtiha';
+ if(metadata)updateNames();
+ if(opened){byId('mushaf-position').textContent=label(page);updateMark();}
+});
+function updateNames(){
+ const names=JSON.parse(document.getElementById('nur-surah-about').textContent).surahs;
+ const select=byId('mushaf-surah');
+ for(let n=1;n<=114;n++){
+  const title=english()?window.salatSurahName?.(n)||String(n):names[String(n)].name;
+  if(select.options[n])select.options[n].textContent=n+'. '+title;
+  else select.add(new Option(n+'. '+title,String(n)));
+ }
+}
+function saved(){try{const v=JSON.parse(localStorage.getItem(key));return v?.edition===(metadata?.edition||'diyanet-949-2018-v1')&&Number.isInteger(v.page)&&v.page>=0&&v.page<=604?v:null;}catch{return null;}}
 async function load(){
  if(!layout){const rows=await (await fetch(new URL('layout.json',base))).json();if(rows.length!==605)throw Error();layout=rows;}
- if(!metadata){const r=await fetch(new URL('manifest.json',base));if(!r.ok)throw Error('Mushaf dizini açılamadı.');metadata=await r.json();const names=JSON.parse(document.getElementById('nur-surah-about').textContent).surahs;for(let n=1;n<=114;n++)byId('mushaf-surah').add(new Option(n+'. '+names[String(n)].name,String(n)));byId('mushaf-surah').disabled=false;}
+ if(!metadata){const r=await fetch(new URL('manifest.json',base));if(!r.ok)throw Error('Mushaf dizini açılamadı.');metadata=await r.json();updateNames();byId('mushaf-surah').disabled=false;}
  if(!documentPromise){documentPromise=(async()=>{const lib=await import('./vendor/pdf.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.mjs',base).href;const result=await lib.getDocument({url:new URL('diyanet-949-2018.pdf',base).href,standardFontDataUrl:new URL('vendor/standard_fonts/',base).href,wasmUrl:new URL('vendor/wasm/',base).href,isEvalSupported:false,enableXfa:false}).promise;if(result.numPages!==metadata.pdfPageCount)throw Error('Mushaf sürümü doğrulanamadı.');return result;})().catch(e=>{documentPromise=null;throw e;});}
  pdf=await documentPromise;return pdf;
 }
 function controls(){const selection=byId('mushaf-surah');if(metadata){const selected=Number(selection.value);if(!selected||Number(metadata.surahStarts[String(selected)])!==page){const current=Object.entries(metadata.surahStarts).filter(([,start])=>Number(start)<=page).sort((a,b)=>Number(b[1])-Number(a[1])||Number(b[0])-Number(a[0]))[0];if(current)selection.value=current[0];}}byId('mushaf-page').value=String(page);byId('mushaf-juz').value=String(page===0?1:Math.min(30,Math.floor((page-1)/20)+1));byId('mushaf-previous').disabled=page===0;byId('mushaf-next').disabled=page===604;byId('mushaf-minus').disabled=zoom<=1;byId('mushaf-plus').disabled=zoom>=2;}
-function label(n){return n===0?'Fâtiha':`Sayfa ${n} / 604`;}
+function label(n){return n===0?(english()?'Al-Fatihah':'Fâtiha'):ui.t('Sayfa')+' '+n+' / 604';}
+const mark=byId('mushaf-resume');
+let noticeTimer;
+function updateMark(){
+ const active=saved()?.page===renderedPage;
+ mark.hidden=false;
+ mark.disabled=renderedPage===null||page!==renderedPage||sheet.hidden;
+ mark.setAttribute('aria-pressed',String(active));
+ mark.setAttribute('aria-label',english()?(active?'Remove page bookmark':'Bookmark this page'):(active?'Sayfa işaretini kaldır':'Bu sayfayı işaretle'));
+}
+mark.onclick=()=>{
+ if(!opened||renderedPage===null||renderedPage!==page||sheet.hidden)return;
+ const removing=saved()?.page===page,state=byId('mushaf-state');
+ clearTimeout(noticeTimer);
+ try{
+  if(removing)localStorage.removeItem(key);
+  else localStorage.setItem(key,JSON.stringify({edition:metadata.edition,page,updatedAt:Date.now()}));
+  updateMark();
+  window.dispatchEvent(new Event('salat-mushaf-bookmark'));
+  state.textContent=english()?(removing?'Bookmark removed.':'Page bookmarked.'):(removing?'Sayfa işareti kaldırıldı.':'Kaldığınız sayfa işaretlendi.');
+ }catch{state.textContent=english()?'Could not update bookmark.':'Sayfa işareti güncellenemedi.';}
+ noticeTimer=setTimeout(()=>state.textContent='',1600);
+};
 function recordVisible(n){
-  try{localStorage.setItem(key,JSON.stringify({edition:metadata.edition,page:n,updatedAt:Date.now()}));}catch{byId('mushaf-state').textContent='Sayfa açıldı; okuma konumu bu cihazda kaydedilemedi.';}
+  updateMark();
   window.dispatchEvent(new CustomEvent('nur-mushaf-page-visible',{detail:{edition:metadata.edition,page:n,pdfPage:n+2}}));
 }
 function frame(w,h,dpr){
@@ -58,7 +98,7 @@ function paintPage(pdfPage,n){
  const targetWidth=fitWidth()*zoom,ratio=Math.min(Math.max(2,devicePixelRatio),3,Math.sqrt((fullPage&&zoom===1?2200000:4500000)/(w*h*zoom*zoom)))*zoom;
  const canvas=document.createElement('canvas'),src=document.createElement('canvas');
  canvas.width=Math.floor(w*ratio);canvas.height=Math.floor(canvas.width/pageRatio);
- canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Diyanet mushafı — '+label(n));
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label',ui.t('Diyanet mushafı')+' — '+label(n));
  const density=scale*ratio;
  src.width=Math.ceil(width*density);src.height=Math.ceil(height*density);
  const job=pdfPage.render({canvasContext:src.getContext('2d'),viewport:pdfPage.getViewport({scale:density}),transform:[1,0,0,1,-left*density,-top*density]});
@@ -104,7 +144,7 @@ meal.id='mushaf-meal';
 meal.setAttribute('aria-labelledby','mushaf-meal-title');
 meal.innerHTML='<button type="button" aria-label="Kapat">×</button><h2 id="mushaf-meal-title"></h2><strong></strong><p aria-live="polite" translate="no"></p>';
 view.append(meal);
-meal.querySelector('button').onclick=()=>meal.close();
+meal.querySelector('button').setAttribute('aria-label',ui.t('Kapat'));meal.querySelector('button').onclick=()=>meal.close();
 meal.onclick=e=>{const r=meal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)meal.close();};
 let request=0;
 async function tapAt({clientX,clientY}){
@@ -114,7 +154,7 @@ async function tapAt({clientX,clientY}){
  const hit=c.hits.find(a=>x>=a.l&&x<a.r&&y>=a.t&&y<a.b);
  if(!hit)return;
  const {s,v}=hit,select=byId('quran-translation-select'),source=select.value,id=++request;
- const en=source.startsWith('en.'),text=meal.querySelector('p');
+ const en=english(),text=meal.querySelector('p');
  byId('mushaf-meal-title').textContent=byId('mushaf-surah').options[s].textContent+' · '+(en?'Verse '+v:v+'. ayet');
  meal.querySelector('strong').textContent=select.selectedOptions[0]?.textContent||'';
  text.textContent=en?'Loading…':'Meâl yükleniyor…';
@@ -127,7 +167,7 @@ async function tapAt({clientX,clientY}){
  }
 }
 async function show(n,{resetScroll=true}={}){
- if(!opened||!Number.isInteger(n)||n<0||n>604)return;resetTurns();page=n;const current=++token;renderTask?.cancel();renderTask=null;controls();byId('mushaf-retry').hidden=true;const keepPage=!resetScroll&&renderedPage===n&&byId('mushaf-sheet').firstChild;byId('mushaf-state').textContent=keepPage?'':'Mushaf sayfası hazırlanıyor…';byId('mushaf-position').textContent=label(page);byId('mushaf-sheet').hidden=!keepPage;if(resetScroll)clearGesture();
+ if(!opened||!Number.isInteger(n)||n<0||n>604)return;clearTimeout(noticeTimer);mark.disabled=true;resetTurns();page=n;const current=++token;renderTask?.cancel();renderTask=null;controls();byId('mushaf-retry').hidden=true;const keepPage=!resetScroll&&renderedPage===n&&byId('mushaf-sheet').firstChild;byId('mushaf-state').textContent=keepPage?'':ui.t('Mushaf sayfası hazırlanıyor…');byId('mushaf-position').textContent=label(page);byId('mushaf-sheet').hidden=!keepPage;if(resetScroll)clearGesture();
  try{
   await load();if(current!==token||!opened)return;
   const pdfPage=await pdf.getPage(n+2);if(current!==token||!opened)return;
@@ -137,18 +177,18 @@ async function show(n,{resetScroll=true}={}){
   if(resetScroll){byId('mushaf-viewport').scrollTop=0;byId('mushaf-viewport').scrollLeft=fullPage?Math.max(0,(targetWidth-byId('mushaf-viewport').clientWidth)/2):0;}
   recordVisible(n);
   pdfPage.cleanup();renderTask=null;prepareNeighbors();
- }catch(e){if(current!==token||!opened||e.name==='RenderingCancelledException')return;byId('mushaf-state').textContent='Sayfa açılamadı. Yeniden deneyin.';byId('mushaf-retry').hidden=false;}
+ }catch(e){if(current!==token||!opened||e.name==='RenderingCancelledException')return;byId('mushaf-state').textContent=ui.t('Sayfa açılamadı. Yeniden deneyin.');byId('mushaf-retry').hidden=false;}
 }
-async function open(surah){if(opened)return;opened=true;const opening=++token;pendingSurah=surah;renderedPage=null;lastWidth=0;returnFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';view.hidden=false;byId('mushaf-back').focus();zoom=1;byId('mushaf-state').textContent='Mushaf açılıyor…';
- try{await load();if(!opened||opening!==token)return;const position=saved();byId('mushaf-resume').hidden=false;byId('mushaf-resume').disabled=!position;byId('mushaf-resume').onclick=()=>{if(position){zoom=1;show(position.page);}};pendingSurah=null;await show(Number(metadata.surahStarts[String(surah)])||0);}catch{if(!opened||opening!==token)return;byId('mushaf-state').textContent='Mushaf açılamadı. Yeniden deneyin.';byId('mushaf-retry').hidden=false;}
+async function open(surah,resume=false,startPage=null){if(opened)return;opened=true;const opening=++token;pendingSurah={surah,resume,startPage};renderedPage=null;lastWidth=0;returnFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';view.hidden=false;byId('mushaf-back').focus();zoom=1;byId('mushaf-state').textContent=ui.t('Mushaf açılıyor…');
+ try{await load();if(!opened||opening!==token)return;pendingSurah=null;await show(startPage??(resume?saved()?.page:null)??(Number(metadata.surahStarts[String(surah)])||0));}catch{if(!opened||opening!==token)return;byId('mushaf-state').textContent=ui.t('Mushaf açılamadı. Yeniden deneyin.');byId('mushaf-retry').hidden=false;}
 }
-function close(restore=true){if(meal.open){meal.close();if(restore)return;}if(!opened)return;setFullPage(false,false);opened=false;clearGesture();renderedPage=null;pendingSurah=null;++token;clearTimeout(resizeTimer);renderTask?.cancel();renderTask=null;view.hidden=true;byId('mushaf-sheet').replaceChildren();document.body.style.overflow=previousOverflow;if(restore)returnFocus?.focus({preventScroll:true});}
-window.NurMushaf={open,close,isOpen:()=>opened,resume:async()=>{await load();const position=saved();await open(1);if(position)await show(position.page);}};
-for(let n=0;n<=604;n++)byId('mushaf-page').add(new Option(n===0?'Fâtiha':String(n),String(n)));
+function close(restore=true){if(meal.open){meal.close();if(restore)return;}if(!opened)return;setFullPage(false,false);opened=false;clearTimeout(noticeTimer);mark.disabled=true;clearGesture();renderedPage=null;pendingSurah=null;++token;clearTimeout(resizeTimer);renderTask?.cancel();renderTask=null;view.hidden=true;byId('mushaf-sheet').replaceChildren();document.body.style.overflow=previousOverflow;if(restore)returnFocus?.focus({preventScroll:true});view.dispatchEvent(new CustomEvent("mushafclosed",{detail:restore}));}
+window.NurMushaf={open,openJuz:n=>{if(Number.isInteger(n)&&n>=1&&n<=30)return open(1,false,n===1?0:(n-1)*20+1)},close,isOpen:()=>opened,saved,resume:()=>open(1,true)};
+for(let n=0;n<=604;n++)byId('mushaf-page').add(new Option(n===0?(english()?'Al-Fatihah':'Fâtiha'):String(n),String(n)));
 for(let n=1;n<=30;n++)byId('mushaf-juz').add(new Option(String(n),String(n)));
 byId('mushaf-surah').onchange=e=>{const n=Number(e.target.value);if(!Number.isInteger(n)||n<1||n>114||!metadata)return;pendingSurah=null;zoom=1;show(Number(metadata.surahStarts[String(n)]));};
 byId('mushaf-back').onclick=()=>close();byId('mushaf-page').onchange=e=>show(Number(e.target.value));byId('mushaf-juz').onchange=e=>show((Number(e.target.value)-1)*20+1);
-byId('mushaf-previous').onclick=()=>show(page-1);byId('mushaf-next').onclick=()=>show(page+1);byId('mushaf-retry').onclick=()=>{if(pendingSurah!==null){const surah=pendingSurah;close(false);open(surah);}else show(page);};
+byId('mushaf-previous').onclick=()=>show(page-1);byId('mushaf-next').onclick=()=>show(page+1);byId('mushaf-retry').onclick=()=>{if(pendingSurah!==null){const {surah,resume,startPage}=pendingSurah;opened=false;document.body.style.overflow=previousOverflow;open(surah,resume,startPage);}else show(page);};
 const viewport=byId('mushaf-viewport'),sheet=byId('mushaf-sheet');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const neighbors=new Map();

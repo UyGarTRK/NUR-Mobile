@@ -7,6 +7,9 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.media.Ringtone;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.media.RingtoneManager;
 import android.os.Build;
 import android.os.PowerManager;
@@ -22,6 +25,18 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "NurNotificationAccess")
 public class NurNotificationAccessPlugin extends Plugin {
     private Ringtone preview;
+    private MediaPlayer bundledPreview;
+
+    static AudioAttributes notificationAudio() {
+        return new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+    }
+
+    static int soundResource(Context context, String file) {
+        if (!file.matches("nur_(ezan_oncesi|ezan_vakti|bildirim_sesi)_[0-9]+[.]mp3")) return 0;
+        return context.getResources().getIdentifier(file.substring(0, file.length()-4), "raw", context.getPackageName());
+    }
 
     @PluginMethod public void sermonAlerts(PluginCall call) {
         try {
@@ -36,6 +51,8 @@ public class NurNotificationAccessPlugin extends Plugin {
     }
 
     private void stopPreview() {
+        if (bundledPreview != null) bundledPreview.release();
+        bundledPreview = null;
         if (preview != null) preview.stop();
         preview = null;
     }
@@ -50,13 +67,31 @@ public class NurNotificationAccessPlugin extends Plugin {
             try {
                 stopPreview();
                 if (Boolean.TRUE.equals(call.getBoolean("play", false))) {
+                    String file = call.getString("nativeFile", "");
+                    if (!file.isEmpty()) {
+                        int id = soundResource(getContext(), file);
+                        if (id == 0) { call.reject("Ses bulunamadı"); return; }
+                        bundledPreview = MediaPlayer.create(getContext(), id, notificationAudio(), AudioManager.AUDIO_SESSION_ID_GENERATE);
+                        if (bundledPreview == null) { call.reject("Ses açılamadı"); return; }
+                        bundledPreview.setOnCompletionListener(player -> {
+                            if (player == bundledPreview) stopPreview();
+                        });
+                        bundledPreview.setOnErrorListener((player, what, extra) -> {
+                            if (player == bundledPreview) stopPreview();
+                            return true;
+                        });
+                        bundledPreview.start();
+                        call.resolve();
+                        return;
+                    }
                     preview = RingtoneManager.getRingtone(getContext(), Settings.System.DEFAULT_NOTIFICATION_URI);
                     if (preview == null) { call.reject("Ses bulunamadı"); return; }
+                    preview.setAudioAttributes(notificationAudio());
                     if (Build.VERSION.SDK_INT >= 28) preview.setLooping(false);
                     preview.play();
                 }
                 call.resolve();
-            } catch (RuntimeException e) { call.reject("Ses oynatılamadı", e); }
+            } catch (RuntimeException e) { stopPreview(); call.reject("Ses oynatılamadı", e); }
         });
     }
 

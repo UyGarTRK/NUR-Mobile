@@ -68,8 +68,8 @@ const path=require('node:path');
    }
    if(id==='quran'){
     await page.locator('#quran-first-meal-select').selectOption('tr.diyanet');await page.locator('#quran-first-meal-continue').click();await page.locator('#quran-offline-offer [data-later]').click();
-    await page.locator('[data-quran-order="mushaf"]').click();
-    await page.locator('#quran-surah-list button').first().click();await page.locator('#quran-start-reading').click();
+    await page.click('#quran-start-reading');await page.locator('[data-quran-order="mushaf"]').click();
+    await page.locator('#quran-surah-list button').first().click();await page.click('#quran-open-selected');
     await page.locator('#site-ayah-pager').waitFor({state:'visible'});
     for(const width of [1440,390]){
      await page.setViewportSize({width,height:900});
@@ -94,8 +94,8 @@ const path=require('node:path');
     await page.waitForFunction(()=>document.getElementById('quran-reader-progress').textContent==='Test 2 · 1/2');
     assert.equal(await page.locator('#site-next-surah').isVisible(),false);
     await page.evaluate(()=>window.NurAppBridge.navigate({page:'quran'}));
-    await page.locator('[data-quran-order="revelation"]').click();
-    await page.locator('#quran-surah-list button').first().click();await page.locator('#quran-start-reading').click();
+    await page.click('#quran-start-reading');await page.locator('[data-quran-order="revelation"]').click();
+    await page.locator('#quran-surah-list button').first().click();await page.click('#quran-open-selected');
     await page.locator('#site-ayah-pager [data-direction="1"]').click();await page.locator('#site-next-surah').click();
     await page.waitForFunction(()=>document.getElementById('quran-reader-progress').textContent==='Test 113 · 1/2');
     // Last surah in the selected order must not loop back to the first.

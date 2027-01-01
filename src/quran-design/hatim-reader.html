@@ -1,0 +1,33 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Salât · Hatim</title><style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;background:#fff4d5;color:#14334b;font:15px system-ui,sans-serif}
+button{cursor:pointer;border:1px solid #d6ba7b;border-radius:12px}
+#folio{position:relative;flex:1;min-height:0;overflow:hidden;display:grid;place-items:center}
+#folio canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#folio i{position:absolute;pointer-events:none;background:#ffd45488;mix-blend-mode:multiply;border-radius:5px;box-shadow:0 0 0 1px #b57c2480}
+#hud,#dock{display:flex;gap:8px;align-items:center;background:#102e44;color:#fff4d5;padding:7px 10px;font-size:13px}
+#hud{padding-top:max(7px,env(safe-area-inset-top))}#dock{padding-bottom:max(7px,env(safe-area-inset-bottom))}
+#hud strong{flex:1;text-align:center;font:700 17px Georgia}#hud button,#dock button{width:auto;min-height:42px;background:#fff8ea;color:#12344a;padding:6px 10px;font-size:14px}
+#dock div{flex:1}#dock small{display:block;color:#f6d18e}#dock #status{font-size:12px;margin:0;text-align:left;color:#fff8df}
+
+#complete{width:min(88%,348px);border:1px solid #c09648;border-radius:22px;padding:22px 16px 16px;text-align:center;background:url(corner.svg) right top/64px no-repeat,linear-gradient(145deg,#fffef9,#fff3da);color:#123149;box-shadow:0 16px 50px #071f3550}
+#complete::backdrop{background:#04192bc2}
+#complete .seal{display:grid;place-items:center;margin:auto;width:46px;height:46px;background:#12364a;border:4px double #efc777;color:#f3d082;border-radius:50%;font-size:24px}
+#complete h2{font:700 23px 'Playfair Display',Georgia,serif;margin:10px 0 5px}
+#complete p{margin:14px 0;font-size:15px;line-height:1.45}
+#complete small{color:#75511b;font-size:13px}
+#complete div:last-child{display:flex;gap:8px}
+#complete button{flex:1;width:auto;min-height:44px;background:#fffbf2;color:#795218;border:1px solid #cba967;border-radius:12px;font:600 14px 'DM Sans',sans-serif}
+#complete button:focus-visible{outline:2px solid #ca9b4b;outline-offset:2px}#complete #nextPart{color:#fffaf0;background:#103248}
+#complete [hidden]{display:none}
+
+</style><body>
+<div id="hud"><button id="return">← Hatim</button><strong id="verseTitle"></strong><span id="juzLabel"></span></div>
+<div id="folio"></div>
+<div id="dock"><div><small id="readerName"></small><div id="status" role="status"></div></div><button id="play" disabled>Dinle</button></div>
+<dialog id="complete" aria-labelledby="doneTitle" aria-describedby="doneQuestion">
+ <div class="seal" aria-hidden="true">✓</div><h2 id="doneTitle"></h2><small id="saveStatus"></small><p id="doneQuestion"></p>
+ <div><button id="later"></button><button id="nextPart"></button></div>
+</dialog>
+<script src="hatim-reader.js"></script></body></html>

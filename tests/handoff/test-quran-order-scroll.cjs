@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  await page.evaluate(()=>{document.getElementById('location-onboarding').hidden=true;document.body.style.overflow='';document.getElementById('nur-greeting').hidden=true;document.getElementById('nur-native-splash')?.remove();window.NurAppBridge.navigate({page:'quran'});});
 
  await page.locator('#quran-first-meal-select').selectOption('tr.diyanet');await page.locator('#quran-first-meal-continue').click();await page.locator('#quran-offline-offer').waitFor({state:'visible'});
- await page.locator('[data-later]').click();
+ await page.locator('[data-later]').click();await page.click('#quran-start-reading');
  await page.locator('#quran-surah-list button').first().waitFor();
  await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(650);
  for(const [width,height] of [[390,844],[320,640],[844,390],[768,1024]]){

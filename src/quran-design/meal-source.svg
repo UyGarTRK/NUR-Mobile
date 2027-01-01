@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<defs>
+<linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#99651f"/><stop offset=".35" stop-color="#ffdf85"/><stop offset=".65" stop-color="#c28a32"/><stop offset="1" stop-color="#86521c"/></linearGradient>
+<linearGradient id="navy" x2=".45" y2="1"><stop stop-color="#255473"/><stop offset="1" stop-color="#081d32"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#ba8540"/><stop offset=".35" stop-color="#fff4ce"/><stop offset=".75" stop-color="#ecd098"/><stop offset="1" stop-color="#b67d35"/></linearGradient>
+<g id="book" stroke-linejoin="round">
+<path d="M9 43Q3 48 9 58L45 74 88 50 87 36Z" fill="url(#navy)" stroke="#724518" stroke-width="2"/>
+<path d="M45 72L85 49Q82 44 85 38L45 59Z" fill="url(#paper)" stroke="#a67430"/>
+<path d="M49 63L82 45M50 67L83 48" stroke="#be883f" opacity=".65"/>
+<path d="M10 43L45 59V73L10 57Q5 50 10 43Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="2"/>
+<path d="M15 46Q12 53 15 59M19 48Q16 55 19 61M38 56Q35 63 38 69" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<path d="M9 43L51 20 88 36 45 60Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="2.6"/>
+<path d="M16 43L51 24 81 36 45 56Z" fill="none" stroke="#e6bd6f" stroke-width="1.4"/>
+</g></defs>
+<ellipse cx="46" cy="79" rx="36" ry="6" fill="#845524" opacity=".13"/>
+<use href="#book" transform="translate(1 14)"/>
+<use href="#book" transform="translate(-1 -3)"/>
+<g transform="translate(47 37) skewX(-16) scale(1 .59)">
+<path d="M0-19L6-13 14-14 13-6 20 0 13 6 14 14 6 13 0 19-6 13-14 14-13 6-20 0-13-6-14-14-6-13Z" fill="url(#gold)" stroke="#ffe29b" stroke-width="1.5"/>
+<circle r="10" fill="#144d4a" stroke="#ffeaa4" stroke-width="2"/><path d="M0-8L2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#ffe9a3"/></g>
+<path d="M61 54L70 49 71 71 66 68 61 75Z" fill="#13705d" stroke="#d9a447" stroke-width="1.6"/>
+</svg>

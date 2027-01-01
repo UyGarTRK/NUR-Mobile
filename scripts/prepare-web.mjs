@@ -29,8 +29,7 @@ if(!site){
  await mkdir(resolve(root,'android/app/src/main/res/raw'),{recursive:true});
  await writeFile(resolve(root,'android/app/src/main/res/raw/salat_icon_days.properties'),dates.join('\n')+'\n');
 }
-if(site) html=html.replace('<link rel="stylesheet" href="classic/home.css">','');
-else await cp(resolve(root,'src/classic'),resolve(output,'classic'),{recursive:true,filter:file=>!file.endsWith('.png')&&!file.endsWith('.js')});
+await cp(resolve(root,'src/classic'),resolve(output,'classic'),{recursive:true,filter:file=>!file.endsWith('.png')&&!file.endsWith('.js')});
 const history=await releaseHistory.createHistory();
 const historyTag=/<script type="application\/json" id="nur-release-history">[\s\S]*?<\/script>/;
 if(!historyTag.test(html))throw new Error('Sürüm notları alanı bulunamadı');
@@ -62,19 +61,22 @@ const requirements=html.match(/<script type="application\/json" id="nur-native-r
 if(requirements&&!site){const silent=JSON.parse(requirements[1]).silentAudio;if(silent)await writeFile(resolve(root,"android/app/src/main/res/raw/nur_silent.wav"),Buffer.from(silent.base64,'base64'));}
 
 await cp(resolve(root,"src/quran-offline.js"),resolve(output,"quran-offline.js"));
+await cp(resolve(root,"src/tilavet"),resolve(output,"tilavet"),{recursive:true});
 await cp(resolve(root,"src/widgets"),resolve(output,"widgets"),{recursive:true});
-if(!site){
+{
  for(const kind of ['next','times','verse','dhikr','reading']){
   const preview='nur_widget_preview_'+kind+'.png';
   await cp(resolve(root,'android/app/src/main/res/drawable-nodpi',preview),resolve(output,'widgets',preview));
  }
 }
-for(const name of ["ui-language.js","prophets.css","prophets-medallions.png","ilmihal.css","ilmihal.png","ilmihal-topics.png","fasting.js","fasting.css","fasting-medallions.png"]) await cp(resolve(root,"src",name),resolve(output,name));
+for(const name of ["ui-language.js","devotions-en.js","worship-en.js","prophetic-en.js","quran-topics-en.js","prophets.css","prophets-medallions.png","ilmihal.css","ilmihal.png","ilmihal-topics.png","fasting.js","fasting.css","fasting-medallions.png"]) await cp(resolve(root,"src",name),resolve(output,name));
 await cp(resolve(root,"src/mufassir-design"),resolve(output,"mufassir-design"),{recursive:true});
 const assets=resolve(output,"assets");
 await mkdir(assets,{recursive:true});
 await cp(resolve(root,"src/mushaf"),resolve(output,"mushaf"),{recursive:true});
 if(!site){
+await cp(resolve(root,"src/education"),resolve(output,"education"),{recursive:true});
+html=html.replace("frame-src 'none'","frame-src 'self'").replace('</head>','<script src="education/catalog.js"></script><script src="education/host.js"></script></head>');
 for(const [name,source] of [["capacitor.js","@capacitor/core/dist/capacitor.js"],["capacitor-app.js","@capacitor/app/dist/plugin.js"],["capacitor-synapse.js","@capacitor/synapse/dist/synapse.js"],["capacitor-geolocation.js","@capacitor/geolocation/dist/plugin.js"]]){
   await cp(resolve(root,"node_modules",source),resolve(assets,name));
 }

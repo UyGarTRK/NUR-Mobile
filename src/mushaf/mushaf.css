@@ -41,6 +41,21 @@
 #nur-mushaf .mushaf-header>button{grid-row:1;z-index:1;border-color:var(--mushaf-gold);border-radius:.7rem;padding:.45rem .7rem;display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;background:#fffaf0;min-height:44px}
 #nur-mushaf #mushaf-back{grid-column:1;justify-self:start}
 #nur-mushaf #mushaf-resume{grid-column:2;justify-self:end}
+#nur-mushaf #mushaf-resume[aria-pressed=true]{background:#102e46;color:#fffaf0}
+#nur-mushaf #mushaf-resume[aria-pressed=true] svg{fill:#dfb45f;stroke:#dfb45f}
+#reading-choices{box-sizing:border-box;width:min(92vw,410px);max-height:86vh;margin:auto;padding:1rem;border:1px solid #c69d4c;border-radius:1.25rem;background:var(--paper,#fbf7ed);color:var(--ink,#10253f);text-align:center;box-shadow:0 12px 38px #051c3540}
+#reading-choices::backdrop{background:#04182daf}
+#reading-choices h3{font:700 1.15rem/1.35 'Playfair Display',serif;margin:.25rem 0 1rem}
+#reading-choices>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#reading-choices button{font:inherit;cursor:pointer;color:inherit;min-height:44px}
+#reading-choices [data-reading]{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.8rem .25rem;border:1px solid #d1b274;border-radius:1rem;background:linear-gradient(#fffefa,#faf0dd);overflow-wrap:anywhere}
+#reading-choices [data-reading=mushaf]{background:linear-gradient(135deg,#0b263d,#193d50);color:#fffaf0}
+#reading-choices img{width:3rem;height:3rem;object-fit:contain}
+#reading-choices strong{font:700 1.08rem 'Playfair Display',serif}
+#reading-choices span{font-size:.78rem}
+#reading-choices small{font-size:.72rem;font-weight:700;margin-top:auto;padding-top:.35rem;color:#805914}
+#reading-choices [data-reading=mushaf] small{color:#f8d592}
+#reading-choices [data-dismiss]{background:none;border:0;font-size:.85rem;margin-top:.5rem}
 #nur-mushaf [hidden]{display:none!important}
 #nur-mushaf button svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #nur-mushaf .mushaf-surah-heading{grid-column:1/-1;grid-row:2;position:relative;display:flex;gap:0;margin:.1rem .65rem 0;padding:.15rem 1.5rem .35rem;border:1px solid var(--mushaf-gold);border-radius:.9rem;background:linear-gradient(115deg,#0c2c40,#143b4b);box-shadow:0 0 0 2px #fbf7ed,0 0 0 3px #c7a159;z-index:1}

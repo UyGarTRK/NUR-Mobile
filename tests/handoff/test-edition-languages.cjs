@@ -24,10 +24,10 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  await page.locator('[data-all]').evaluate(b=>b.click());
  await page.waitForFunction(()=>document.querySelector('[data-download="en.yusufali"]').textContent==='Downloaded');
  assert.deepEqual(fullCalls,['quran-simple','tr.diyanet','en.pickthall','en.sahih','en.yusufali']);
- await page.locator('#quran-surah-list button').first().click();await page.click('#quran-start-reading');
+ assert(await page.isDisabled('#quran-choose-tafsir'));await page.click('#quran-start-reading');await page.locator('#quran-surah-list button').first().click();await page.click('#quran-open-selected');
  await page.waitForSelector('#quran-reader-view');
  assert.match(await page.innerText('#quran-ayah-card'),/en.pickthall offline/);
- await page.click('#quran-reader-back');await page.click('#quran-bookmark-ribbon');
+ await page.click('#quran-reader-back');await page.click('#quran-intro-back');await page.click('#quran-bookmark-ribbon');
  await page.waitForFunction(()=>document.querySelector('#quran-ayah-card').textContent.includes('en.pickthall offline 2'));
  await page.click('#quran-reader-jump');
  assert.deepEqual(await page.locator('#quran-jump-source option').evaluateAll(es=>es.map(e=>e.value)),en);

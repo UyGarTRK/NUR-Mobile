@@ -1,0 +1,31 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
+(async()=>{const types={'.svg':'image/svg+xml','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.pdf':'application/pdf','.wasm':'application/wasm','.woff2':'font/woff2'};const server=require('http').createServer((q,r)=>{try{const file=path.resolve(process.env.NUR_TEST_WEB_TARGET||'www','.'+(q.url==='/'?'/index.html':decodeURIComponent(q.url.split('?')[0])));r.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');r.end(fs.readFileSync(file));}catch{r.statusCode=404;r.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({channel:'msedge',headless:true});try{
+ const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('https://**/*',r=>r.abort());
+ await page.route('https://api.alquran.cloud/v1/surah',r=>r.fulfill({json:{data:Array.from({length:114},(_,i)=>({number:i+1,englishName:'Sûre '+(i+1),name:'سورة',numberOfAyahs:2,revelationType:'Meccan'}))}}));
+ await page.route('https://api.quran.com/api/v4/chapters?language=tr',r=>r.fulfill({json:{chapters:Array.from({length:114},(_,i)=>({id:i+1,revelation_order:i+1,name_simple:'Sûre '+(i+1)}))}}));
+ await page.route('https://api.alquran.cloud/v1/surah/*/editions/*',r=>r.fulfill({json:{data:['quran-simple','tr.diyanet'].map(identifier=>({edition:{identifier},ayahs:[1,2].map(n=>({number:n,numberInSurah:n,text:'Test '+n}))}))}}));
+ await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.NurAppBridge&&window.NurMushaf);
+ await page.evaluate(()=>{document.getElementById('location-onboarding').hidden=true;document.body.style.overflow='';document.getElementById('nur-greeting').hidden=true;document.getElementById('nur-native-splash')?.remove();window.NurAppBridge.navigate({page:'quran'});});
+ await page.locator('#quran-first-meal-select').selectOption('tr.diyanet');await page.locator('#quran-first-meal-continue').click();await page.locator('#quran-offline-offer [data-later]').click();
+page.setDefaultTimeout(6500);
+const $=s=>page.locator(s),click=s=>$(s).click(),home=()=>page.evaluate(()=>window.NurAppBridge.navigate({page:'home'})),shortcut='[data-home-widget="quran"]';
+const choices=async expected=>{
+ await home();await click(shortcut);
+ assert.deepEqual(await $('[data-reading]').evaluateAll(bs=>bs.map(b=>b.dataset.reading)),expected);
+ assert(await $('#reading-choices').isVisible());
+ console.log('choices',expected);
+};
+const rendered=async n=>page.waitForFunction(n=>document.querySelector('#mushaf-sheet canvas')&&!document.querySelector('#mushaf-sheet').hidden&&+document.querySelector('#mushaf-page').value===n&&!document.querySelector('#mushaf-resume').disabled,n,{timeout:25000});
+await home();await click(shortcut);await $('#quran-surahs-view').waitFor({state:'visible'});assert(!await $('#reading-choices').isVisible());
+await click('#quran-modes-back');await click('#quran-choose-mushaf');await $('#quran-surah-list button').first().click();await click('#quran-open-selected');await rendered(0);
+await click('#mushaf-resume');assert.equal(await page.evaluate(()=>NurMushaf.saved().page),0);
+await $('#mushaf-page').selectOption('604');await rendered(604);assert.equal(await page.evaluate(()=>NurMushaf.saved().page),0);
+await click('#mushaf-back');await click('#quran-intro-back');await click('#mushaf-bookmark-ribbon');await rendered(0);await click('#mushaf-back');await choices(['list','mushaf']);await click('[data-reading=mushaf]');await rendered(0);
+await $('#mushaf-page').selectOption('604');await rendered(604);await click('#mushaf-resume');await click('#mushaf-back');
+await choices(['list','mushaf']);await click('[data-reading=list]');await $('#quran-surah-list button').first().click();await click('#quran-open-selected');await click('#quran-bookmark-action');
+await choices(['meal','mushaf']);await click('[data-reading=meal]');await $('#quran-reader-view').waitFor({state:'visible'});
+await page.reload();await page.waitForFunction(()=>window.NurAppBridge&&window.NurMushaf);
+await page.evaluate(()=>{for(const id of ['location-onboarding','nur-greeting','nur-native-splash'])document.getElementById(id)?.remove();document.body.style.overflow=''});
+await page.setViewportSize({width:320,height:680});await choices(['meal','mushaf']);assert(await $('#reading-choices').evaluate(e=>e.scrollWidth<=e.clientWidth+1));await click('[data-reading=mushaf]');await rendered(604);
+await click('#mushaf-resume');await click('#mushaf-back');await choices(['meal','list']);await click('[data-reading=meal]');await click('#quran-bookmark-action');await home();await click(shortcut);await $('#quran-surahs-view').waitFor({state:'visible'});assert(!await $('#reading-choices').isVisible());assert.deepEqual(errors,[]);console.log('PASS');
+ }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1});
